@@ -1,41 +1,26 @@
 # One local journey: author, run, change and regenerate
 
-This journey uses the maintained [synthetic Account sample](sample-packs/fs-account-servicing/README.md).
-It keeps Knowledge Assist **OFF**; Knowledge Server is not needed. Studio authors
-manifest **2.0** and invokes Engine; saved Studio project **1.4** is a separate
-contract. Use synthetic or approved content only: Studio does not sanitize
-uploads, and project state and exports may retain them.
+Use the maintained [synthetic Account sample](sample-packs/fs-account-servicing/README.md)
+with Studio in **local single-user mode** and Knowledge Assist **off**. This
+walkthrough needs only Studio and Engine, each in its own virtual environment.
+Studio authors manifest **2.0** and invokes Engine. Saved Studio project **1.4**
+is a separate contract. Use synthetic or approved content only. Studio can retain
+unsanitized uploads in project state and exports.
 
 ## Reference and prerequisites
 
-For v5, use the Engine, Studio and Knowledge Server source revisions identified
-by Suite's coordinated release selection. Before publication, the release
-operator uses those exact selected clean checkouts with `edgeforge-suite`
-origins. After verified tags exist, clone each actual repository
-([Engine](https://github.com/edgeforge-suite/EdgeForge),
-[Studio](https://github.com/edgeforge-suite/EdgeForgeStudio),
-[Knowledge Server](https://github.com/edgeforge-suite/EdgeForgeKnowledgeServer))
-and check out its actual `v5.0.0` tag. Final source SHAs are a later Suite
-selection; this guide does not choose them.
+From a directory where you keep checkouts, clone the two released sources side
+by side:
 
-Use Python 3.11, JDK 17 and Maven 3.9+. The
-[earlier S8 receipt](test-results/newcomer-journey-2026-10-09.md) and
-`scripts/newcomer_journey.py` describe their historical pair, including fixed
-Engine `64f51d0bac92b4c70f26c8f5f067888717df7b14`; they do not validate arbitrary
-new refs or final v5 sources. Final acceptance repeats the browser
-author/generate/run/change/regenerate journey below and records its actual
-selected sources, environment and outcomes. No runtime proof is repeated by this
-documentation update.
+```sh
+git clone --branch v5.0.0 --depth 1 https://github.com/edgeforge-suite/EdgeForgeStudio.git
+git clone --branch v5.0.0 --depth 1 https://github.com/edgeforge-suite/EdgeForge.git
+```
 
-The historical reference is local macOS/ARM64 with H2 in memory, not a deployment
-or an all-platform promise. Select `springboot-legacy-compatible` explicitly in
-Step 1 instead of this pack's enterprise/PostgreSQL default. This is a supported
-profile choice in your working project, not a change to the maintained sample.
-
-You need authorized source access and dependency-download access to PyPI and
-Maven repositories. No Docker, PostgreSQL server, KS or image scan is needed.
-Install each repository in its **own** virtual environment; do not borrow
-another task's environment. In Studio:
+Use Python 3.11, JDK 17 and Maven 3.9+, with access to PyPI and Maven
+repositories for dependencies. Select `springboot-legacy-compatible` explicitly
+in Step 1 to use in-memory H2. The maintained sample defaults to an enterprise
+PostgreSQL profile. Use a fresh `.venv` in each checkout. In the Studio checkout:
 
 ```sh
 python3.11 -m venv --copies .venv
@@ -45,7 +30,7 @@ python3.11 -m venv --copies .venv
 .venv/bin/python -m pip check
 ```
 
-In the selected Engine checkout, follow its constrained setup:
+In the sibling Engine checkout, follow its constrained setup:
 
 ```sh
 python3.11 -m venv --copies .venv
@@ -53,15 +38,8 @@ python3.11 -m venv --copies .venv
 .venv/bin/python -m pip check
 ```
 
-Create environments only when `.venv` is absent. Keep Engine, Studio and optional
-KS dependencies in separate environments with no global-package fallback. KS is
-not launched for this KA-OFF journey; any coordinated KS setup follows that
-selected checkout's own constraints. Copied environments support the later Suite
-launch checks; creation alone does not prove interpreter provenance or acceptance.
-
 Check `java -version` and `mvn --version`: **both must use Java 17**. Set
-`JAVA_HOME` and `PATH` to the same installed JDK if they disagree. The receipt
-records actual versions and exact source SHAs, rather than assuming them.
+`JAVA_HOME` and `PATH` to the same installed JDK if they disagree.
 
 ## Start and open
 
@@ -184,11 +162,14 @@ delivery, authorization policies or persistent-database upgrade continuity.
 
 ## Repeatable proof and cleanup
 
-The unchanged helper is for historical S8 reproduction with its recorded Studio
-source and fixed Engine pair, available to authorized private-archive readers.
-It enforces the Engine pin, not an arbitrary v5 selection, and records the Studio
-SHA it actually runs. It is not the final browser acceptance driver. From that
-clean historical Studio checkout with its own installed environment and JDK 17:
+The [October 9, 2026 S8 receipt](test-results/newcomer-journey-2026-10-09.md) and
+`scripts/newcomer_journey.py` describe a historical macOS/ARM64 run with in-memory
+H2, its recorded Studio source and fixed Engine
+`64f51d0bac92b4c70f26c8f5f067888717df7b14`. The original source pair is
+available to authorized private-archive readers.
+The helper enforces that Engine pin and records the Studio SHA it actually runs.
+It supplies historical HTTP evidence. Run it from the recorded Studio checkout
+with its own installed environment and JDK 17:
 
 ```sh
 .venv/bin/python scripts/newcomer_journey.py \
@@ -215,5 +196,5 @@ warning rather than interpreting passing tests as universal compatibility.
 The runner stops its child apps and Studio server on completion/failure. For a
 manual run, stop both Java and Studio. Remove only your own temporary proof/state
 directories when no process uses them. Do not remove the source checkouts or
-another session's data. Final selected Studio/Engine release revisions still need
-applicability review and the relevant journey re-proof; this is not Suite acceptance.
+another session's data. The [published Studio v5.0.0 Release](https://github.com/edgeforge-suite/EdgeForgeStudio/releases/tag/v5.0.0)
+links to the accepted Account walkthrough outcome and its evidence-reuse limits.

@@ -2,24 +2,21 @@
 
 ## Reporting a vulnerability
 
+Use this repository's private GitHub
+[Report a vulnerability](https://github.com/edgeforge-suite/EdgeForgeStudio/security/advisories/new)
+form (sign-in required). You can also email
+[security@edgeforgesuite.com](mailto:security@edgeforgesuite.com).
+
 - **Do not** open a public issue or pull request for an undisclosed
   vulnerability.
-- Use GitHub Private Vulnerability Reporting (PVR)
-  **when available**:
-  [Report a vulnerability](https://github.com/edgeforge-suite/EdgeForgeStudio/security/advisories/new).
-  Confirm that the destination visibly opens a private report.
-- The designated security email is **`security@edgeforgesuite.com`**.
+- Confirm that the GitHub destination opens a private report before submitting.
 - If neither route is available, request a private maintainer channel without
   including vulnerability details in a public issue or PR. Share technical
   details and sensitive logs only through an available private route.
 - Include: affected component (a route/endpoint, a service, the upload path, the
   Engine/KS integration), version/baseline or commit, reproduction steps, and impact.
 
-Reporting-route delivery/reply checks and PVR verification are part of the
-public-cutover requirements in the decision record below; listing a route does
-not establish that those checks have run. No response-time commitment
-or support SLA is set here. Old pre-v5 private issue links are not reporting routes.
-See the [single decision record](docs/publication-preparation.md#remaining-maintainer-decisions).
+No response-time commitment or support SLA is set here.
 
 ## Supported versions
 

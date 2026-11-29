@@ -17,13 +17,11 @@ itself; the Engine owns generation.
 > **Accessibility known limitation:** A11y-01 remains open. In one native Safari/VoiceOver
 > desktop observation, a successful Step 5 save completed visually but its outcome was not spoken;
 > three required cases remain untested. Structural accessibility checks remain mandatory, and no
-> claim of complete or verified accessibility is made. To reproduce, use native Safari with VoiceOver
-> and its Caption Panel in the desktop Step 5 downstream editor, then save a valid interface. The
-> save may succeed without a spoken outcome. [Studio issue #302](https://github.com/santosh-sh/EdgeForgeStudio/issues/302)
-> records the limitation. The pre-v5 issue and PR links refer to the private development archive,
-> accessible only to authorized readers. See the [native observation record](docs/studio-ux-refresh/pr24a-a11y-walkthrough.md#a11y-01-v5-deferral-evidence).
-> The coordinated policy merged in [Studio PR #299](https://github.com/santosh-sh/EdgeForgeStudio/pull/299)
-> and [Engine/Suite PR #313](https://github.com/santosh-sh/EdgeForge/pull/313) makes A11y-01 alone
+> claim of complete or verified accessibility is made. Use the public
+> [native observation record](docs/studio-ux-refresh/pr24a-a11y-walkthrough.md#a11y-01-v5-deferral-evidence)
+> for the observed result and the [native reproduction steps](docs/studio-ux-refresh/pr24a-a11y-walkthrough.md#current-reproduction--a11y-01)
+> to run the four cases. The coordinated policy (historical Studio PR #299 and
+> Engine/Suite PR #313) makes A11y-01 alone
 > non-blocking for publication, tags, releases, and promoted demos. An authorized release or demo
 > must carry an audience-accessible notice of its impact and reproduction. All four native cases
 > remain required for closeout; other acceptance gates remain binding.
