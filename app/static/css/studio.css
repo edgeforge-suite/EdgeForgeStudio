@@ -4,6 +4,7 @@
 
 :root {
   --brand-navy: #1e3a5f;
+  --brand-panel-bg: #0e1c30;
   --rail-bg: linear-gradient(180deg, #24466b, var(--brand-navy));
   --rail-line: #2c5a86;
   --rail-ink: #a9c0dd;
@@ -139,10 +140,18 @@ a:hover { text-decoration: underline; }
   padding: 14px;
   flex-direction: column;
   justify-content: center;
-  border: 1px solid var(--rail-island-border);
+  border: 1px solid var(--rail-line);
   border-radius: 16px;
-  background: var(--rail-island-bg);
+  background: var(--brand-panel-bg);
   box-shadow: var(--shadow-sm);
+}
+
+.sidebar-brand-mark {
+  flex: none;
+  align-self: flex-start;
+  width: auto;
+  height: 26px;
+  margin-bottom: 8px;
 }
 
 .sidebar-brand-title {
@@ -151,12 +160,11 @@ a:hover { text-decoration: underline; }
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  color: var(--text);
+  color: #fff;
 }
 
-.sidebar-brand-ef {
-  color: #0645ad;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+.sidebar-brand-forge {
+  color: var(--rail-bar);
 }
 
 .sidebar-file-icon {
@@ -166,7 +174,7 @@ a:hover { text-decoration: underline; }
 
 .sidebar-brand-tagline {
   margin: 0;
-  color: var(--rail-island-ink);
+  color: var(--rail-ink);
   font-size: 11px;
   letter-spacing: 0.01em;
 }
@@ -3099,6 +3107,8 @@ pre {
   .sidebar-brand {
     height: 88px;
     min-height: 88px;
+    /* Leave room for the full EdgeForge label when scrollbars reserve a gutter. */
+    margin-inline: -12px;
     padding: 8px 4px;
     text-align: center;
   }
@@ -3108,8 +3118,9 @@ pre {
     line-height: 1.2;
   }
 
-  .sidebar-brand-ef {
-    display: block;
+  .sidebar-brand-mark {
+    align-self: center;
+    height: 20px;
   }
 
   .sidebar-brand-studio,
@@ -3165,6 +3176,7 @@ pre {
   .sidebar-brand {
     height: 104px;
     min-height: 104px;
+    margin-inline: 0;
     padding: 14px;
     text-align: left;
   }
@@ -3173,8 +3185,9 @@ pre {
     font-size: 20px;
   }
 
-  .sidebar-brand-ef {
-    display: inline;
+  .sidebar-brand-mark {
+    align-self: flex-start;
+    height: 26px;
   }
 
   .sidebar-brand-studio,

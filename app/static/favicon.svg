@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="EdgeForge Studio">
-  <path fill="#1e3a5f" d="M32 3 61 32 32 61 3 32z"/>
-  <path fill="#7db8ff" d="M32 13 51 32 32 51 13 32z"/>
-  <path fill="#ffffff" d="m32 22 10 10-10 10-10-10z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="EdgeForge">
+  <path d="M220 0H780A220 220 0 0 1 1000 220V780A220 220 0 0 1 780 1000H220A220 220 0 0 1 0 780V220A220 220 0 0 1 220 0Z" fill="#0e1c30"/>
+  <path d="M206 458 L66 318 L66 436.8 L129.2 500 L66 563.2 L66 682 L206 542 Z" fill="#7db8ff"/>
+  <path d="M794 458 L934 318 L934 436.8 L870.8 500 L934 563.2 L934 682 L794 542 Z" fill="#2dd4bf"/>
+  <path d="M500 270 L730 500 L500 730 L270 500 Z" fill="#ffffff"/>
+  <path d="M500 436 L564 500 L500 564 L436 500 Z" fill="#2dd4bf"/>
 </svg>
