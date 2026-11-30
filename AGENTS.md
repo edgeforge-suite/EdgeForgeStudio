@@ -9,6 +9,8 @@ Engine owns generation.
 
 ## Start here
 
+- **Using or evaluating?** Follow the [Studio Account walkthrough](docs/newcomer-journey.md)
+  to author and run the sample.
 - **Authoritative rules — read before changing anything:**
   [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - **Architecture / orientation:** [`docs/studio-architecture.md`](docs/studio-architecture.md)
