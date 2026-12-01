@@ -357,6 +357,7 @@ non-blocking during this handover polish pass.
 
 ## Documentation
 
+- [Studio User Guide](docs/user-guide/README.md) — interactive screen tours and two hands-on Account labs.
 - [One local newcomer journey](docs/newcomer-journey.md) — open a synthetic sample, run it, author an additive change, and prove the supported developer-owned seam survives regeneration.
 - [docs/README.md](docs/README.md) — documentation navigation index
 - [docs/test-results/README.md](docs/test-results/README.md) — dated proof archive index

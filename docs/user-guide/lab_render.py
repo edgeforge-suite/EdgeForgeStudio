@@ -1,0 +1,297 @@
+# ruff: noqa: UP031 -- retain the audited prototype string templates.
+"""Render the lab controls and their dependency graph from validated content."""
+
+import html
+import json
+import re
+
+import labcheck
+
+
+def render(data, screen_link, source_link, extra, status):
+    LAB, SETUP, DERIVED, NAMES, STEPS = (
+        data[k] for k in ("lab", "setup", "derived", "names", "steps")
+    )
+    TOKEN = labcheck.TOKEN
+    PLATFORM = dict(next(s["options"] for s in SETUP if s["key"] == "PLATFORM"))
+
+    def esc(s):
+        return html.escape(s, quote=True)
+
+    def ph(text):
+        """Escaped text with {{KEY}} shown as a named placeholder (the script fills it in)."""
+        return TOKEN.sub(
+            lambda m: '<span class="ph" data-ph="%s">%s</span>' % (m.group(1), m.group(1)),
+            esc(text),
+        )
+
+    def inline(text):
+        """The small inline format, already checked: `code` (literal apart from placeholders), **bold**, {{KEY}}."""
+        out_ = []
+        for i, part in enumerate(text.split("`")):
+            if i % 2:
+                out_.append("<code>%s</code>" % ph(part))
+            else:
+                out_.append(re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", ph(part)))
+        return "".join(out_)
+
+    def fix_html(fix):
+        if isinstance(fix, dict):
+            return "".join(
+                '<span class="plat" data-plat="%s"><span class="plat-tag">%s:</span> %s</span>'
+                % (p, esc(PLATFORM[p]), inline(t))
+                for p, t in fix.items()
+            )
+        return inline(fix)
+
+    def command_html(step_n, ci, cmd):
+        tpl = "\n".join(cmd["lines"])
+        cid = "cmd-%d-%d" % (step_n, ci)
+        note = (
+            '<span class="cmd-note">stops at the first failure</span>'
+            if cmd["mode"] == "chained"
+            else ""
+        )
+        return (
+            '%s<div class="cmd" data-mode="%s">'
+            '<div class="cmd-head"><span class="cmd-meta"><span class="cmd-label" id="%s-label">%s</span>%s</span>'
+            '<button type="button" class="copy" data-copy="%s" hidden>Copy</button></div>'
+            '<pre id="%s" tabindex="0" aria-labelledby="%s-label" data-tpl="%s" data-mode="%s"><code>%s</code></pre>'
+            "</div>"
+            % (
+                ("<p>%s</p>" % inline(cmd["intro"])) if "intro" in cmd else "",
+                cmd["mode"],
+                cid,
+                esc(cmd["label"]),
+                note,
+                cid,
+                cid,
+                cid,
+                esc(tpl),
+                "plain" if cmd["mode"] == "plain" else "shell",
+                ph(tpl),
+            )
+        )
+
+    def step_html(n, st):
+        causes = "".join(
+            '<li><p class="symptom">%s</p><p class="fix">%s</p>%s</li>'
+            % (
+                inline(c["symptom"]),
+                fix_html(c["fix"]),
+                (
+                    '<button type="button" class="goto" data-goto="%s" hidden>Change it in Setup</button>'
+                    % c["action"]
+                )
+                if c.get("action")
+                else "",
+            )
+            for c in st["ifnot"]
+        )
+        cmds = "".join(command_html(n, i, c) for i, c in enumerate(st["commands"]))
+        return (
+            '<li class="step" id="step-%d" data-step="%d">'
+            '<div class="step-head"><span class="step-num" aria-hidden="true">%d</span>'
+            '<h3 tabindex="-1"><span class="sr-only">Step %d of %d: </span>%s</h3>'
+            '<span class="seen-badge" hidden>Marked as seen · your note</span></div>'
+            '<div class="step-body">%s%s%s'
+            '<div class="see"><span class="see-label">You should see</span><p>%s</p></div>'
+            '<div class="check" hidden>'
+            '<button type="button" class="btn-seen" aria-pressed="false">I see this</button>'
+            '<button type="button" class="btn-else" aria-expanded="false" aria-controls="ifnot-%d">Something else happened</button>'
+            "</div>"
+            '<div class="ifnot" id="ifnot-%d"><span class="see-label">If not</span><ul>%s</ul></div>'
+            '<p class="cleared" role="note" hidden></p>'
+            '<p class="src">%s · %s</p>'
+            "</div></li>"
+            % (
+                n,
+                n,
+                n,
+                n,
+                len(STEPS),
+                inline(st["title"]),
+                "".join("<p>%s</p>" % inline(p) for p in st["do"]),
+                cmds,
+                "".join("<p>%s</p>" % inline(p) for p in st.get("after", [])),
+                inline(st["see"]),
+                n,
+                n,
+                causes,
+                screen_link(n),
+                source_link(st["source"]),
+            )
+        )
+
+    def clears_for(key):
+        """Which steps' notes a change to this Setup value clears, as [(step, via)]: via 0 means the step uses the
+        value itself; otherwise it is the first earlier step it needs that is affected. Steps only need earlier
+        steps (labcheck), so one pass in order covers chains of any length."""
+        hit = {}
+        for n, st in enumerate(STEPS, 1):
+            if key in st["needs"]["values"]:
+                hit[n] = 0
+            else:
+                via = [s for s in st["needs"]["steps"] if s in hit]
+                if via:
+                    hit[n] = via[0]
+        return sorted(hit.items())
+
+    def ranges(ns):
+        parts, run = [], []
+        for n in ns:
+            if run and n == run[-1] + 1:
+                run.append(n)
+            else:
+                if run:
+                    parts.append(run)
+                run = [n]
+        if run:
+            parts.append(run)
+        words = []
+        for r in parts:
+            words += ["%d–%d" % (r[0], r[-1])] if len(r) > 2 else [str(n) for n in r]
+        return ("step " if len(ns) == 1 else "steps ") + (
+            ", ".join(words[:-1]) + " and " + words[-1] if len(words) > 1 else words[0]
+        )
+
+    CLEARS = {s["key"]: clears_for(s["key"]) if s["kind"] != "choice" else [] for s in SETUP}
+
+    def clears_help(key):
+        ns = [n for n, _ in CLEARS[key]]
+        return (
+            "Changing it clears your notes on %s, which use it or build on a step that does."
+            % ranges(ns)
+            if ns
+            else "Changing it clears no notes."
+        )
+
+    def setup_html():
+        rows = []
+        for s in SETUP:
+            fid = "setup-" + s["key"]
+            if s["kind"] == "choice":
+                opts = "".join(
+                    '<label class="radio"><input type="radio" name="%s" value="%s"%s> %s</label>'
+                    % (fid, v, " checked" if v == s["default"] else "", esc(lbl))
+                    for v, lbl in s["options"]
+                )
+                rows.append(
+                    '<fieldset class="field" data-key="%s"><legend>%s</legend><div class="radios">%s</div>'
+                    '<p class="help">%s</p><p class="help clears">%s</p></fieldset>'
+                    % (s["key"], esc(s["label"]), opts, esc(s["help"]), esc(clears_help(s["key"])))
+                )
+            else:
+                ex = (' placeholder="%s"' % esc(s["example"])) if s.get("example") else ""
+                mode = (
+                    ' inputmode="numeric" maxlength="5"'
+                    if s["kind"] == "port"
+                    else ' maxlength="300" spellcheck="false" autocapitalize="off" autocomplete="off"'
+                )
+                rows.append(
+                    '<div class="field" data-key="%s"><label for="%s">%s</label>'
+                    '<input id="%s" name="%s" type="text" value="%s"%s%s aria-describedby="%s-help %s-clears %s-err">'
+                    '<p class="help" id="%s-help">%s</p><p class="help clears" id="%s-clears">%s</p><p class="err" id="%s-err" hidden></p></div>'
+                    % (
+                        s["key"],
+                        fid,
+                        esc(s["label"]),
+                        fid,
+                        s["key"],
+                        esc(s["default"]),
+                        ex,
+                        mode,
+                        fid,
+                        fid,
+                        fid,
+                        fid,
+                        esc(s["help"]),
+                        fid,
+                        esc(clears_help(s["key"])),
+                        fid,
+                    )
+                )
+        legend = "".join("<li><code>%s</code>: %s</li>" % (k, esc(v)) for k, v in NAMES.items())
+        return rows, legend
+
+    config = (
+        json.dumps(
+            {
+                "setup": SETUP,
+                "derived": DERIVED,
+                "lab": LAB["id"],
+                "token": TOKEN.pattern,
+                "titles": [st["title"].replace("`", "").replace("**", "") for st in STEPS],
+                "clears": {k: [[n, via] for n, via in v] for k, v in CLEARS.items()},
+            },
+            ensure_ascii=True,
+            separators=(",", ":"),
+        )
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+    )
+    rows, legend = setup_html()
+    steps = "".join(step_html(i + 1, st) for i, st in enumerate(STEPS))
+    before = "".join("<li>%s</li>" % inline(b) for b in LAB["before"])
+
+    body = """<main id="main">
+<section class="intro" aria-labelledby="lab-title">
+  <div class="wrap">
+    <p class="eyebrow">{track} · LAB {num}</p>
+    <h1 id="lab-title">{title}</h1>
+    <p class="goal">{goal}</p>
+    <div class="notes">
+      <p><strong>Run status.</strong> {tested}</p>
+      <p><strong>Private.</strong> This page makes no network requests. What you type stays in this browser.</p>
+      <p><strong>Your own notes.</strong> The guide can't see your machine. A step you mark is your own note, never a verified result.</p>
+    </div>
+  </div>
+</section>
+<div class="wrap body">
+  <section aria-labelledby="before-h" class="card">
+    <h2 id="before-h">Before you start</h2>
+    <ul class="bullets">{before}</ul>
+  </section>
+  <section aria-labelledby="setup-h" class="card setup" id="setup">
+    <h2 id="setup-h">Setup: your values</h2>
+    <p class="nojs">The interactive setup needs JavaScript. The commands below use these names instead:</p>
+    <ul class="nojs legend">{legend}</ul>
+    <form class="fields" hidden novalidate>{rows}</form>
+    <p class="store" id="store-status" role="status"></p>
+  </section>
+  <section aria-labelledby="progress-h" class="progress" hidden>
+    <h2 id="progress-h" class="sr-only">Your progress</h2>
+    <p><span class="prog-text"></span> <a class="resume" href="#step-1">Resume at step 1</a></p>
+  </section>
+  <section aria-labelledby="steps-h">
+    <h2 id="steps-h">Steps</h2>
+    <ol class="steps">{steps}</ol>
+  </section>
+  <section aria-labelledby="done-h" class="card">
+    <h2 id="done-h">What you learned</h2>
+    <p>{learned}</p>{extra}
+  </section>
+</div>
+</main>""".format(
+        num=LAB["number"],
+        track=esc(LAB["track"]),
+        title=esc(LAB["title"]),
+        goal=esc(LAB["goal"]),
+        tested=esc(status),
+        before=before,
+        legend=legend,
+        rows="".join(rows),
+        steps=steps,
+        learned=esc(LAB["learned"]),
+        extra=extra,
+    )
+    return body, config
+
+
+RESET = """    <span class="reset-wrap" hidden>
+      <button type="button" class="reset">Reset</button>
+      <span class="reset-confirm" hidden>Clear your values and notes?
+        <button type="button" class="reset-yes">Clear</button> <button type="button" class="reset-no">Cancel</button></span>
+    </span>
+"""

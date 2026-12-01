@@ -1,0 +1,288 @@
+"""Offline validation for the catalog, captured geometry, citations and generated views."""
+
+import json
+import re
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+
+import labcheck
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def keys(obj, required, optional=""):
+    required, optional = set(required.split()), set(optional.split())
+    require(isinstance(obj, dict), "Expected an object")
+    require(
+        required <= obj.keys() <= required | optional,
+        f"Unknown or missing fields: {sorted(required - obj.keys())}, {sorted(obj.keys() - required - optional)}",
+    )
+
+
+def load(name):
+    data, errors = labcheck.load(HERE / name)
+    require(not errors, f"{name}: {errors}")
+    return data
+
+
+def citation(source):
+    keys(source, "path line snippet")
+    path = (ROOT / source["path"]).resolve()
+    require(path.is_relative_to(ROOT) and path.is_file(), f"Missing source: {source['path']}")
+    lines = path.read_text().splitlines()
+    n, snippet = source["line"], source["snippet"]
+    require(
+        isinstance(n, int) and n > 0 and isinstance(snippet, str) and snippet.strip(), str(source)
+    )
+    if n > len(lines) or snippet not in lines[n - 1]:
+        matches = [i for i, line in enumerate(lines, 1) if snippet in line]
+        raise ValueError(
+            f"{source['path']}:{n}: {snippet!r}; current lines: {matches or 'snippet missing'}"
+        )
+
+
+def validate(labs, catalog, hotspots, pages, status, citations):
+    keys(catalog, "studio_revision screens")
+    keys(hotspots, "studio_revision images")
+    keys(pages, "paths differences untoured docs a11y privacy kafka")
+    keys(status, "runs pending studio_main capture_revision engine_docs capture guide_qa")
+    keys(
+        status["capture"],
+        "mode knowledge_assist date device_scale viewport browser screenshots bytes privacy",
+    )
+    keys(status["guide_qa"], "browser widths modes checks")
+    for key, width in [("paths", 3), ("differences", 4), ("untoured", 2), ("docs", 2)]:
+        require(
+            all(
+                isinstance(row, list)
+                and len(row) == width
+                and all(isinstance(v, str) and v for v in row)
+                for row in pages[key]
+            ),
+            f"Invalid rows in {key}",
+        )
+    for row in status["runs"]:
+        keys(
+            row,
+            "lab date platform architecture python jdk maven browser studio engine profile result actions calls",
+        )
+        require(
+            row["lab"] in labs
+            and all(re.fullmatch(r"[0-9a-f]{40}", row[k]) for k in ("studio", "engine")),
+            "Invalid lab run",
+        )
+    require(
+        catalog["studio_revision"] == hotspots["studio_revision"] == status["capture_revision"],
+        "Screen revisions differ",
+    )
+    refs = set()
+    for name, lab in labs.items():
+        errors = labcheck.check(lab)
+        require(not errors, f"{name}: {errors}")
+        refs.update(s["source"] for s in lab["steps"])
+    require(refs == set(citations), "Lab citations differ from checked snippets")
+    for ref, source in citations.items():
+        require(
+            ref == f"{source['path']}:{source['line']}",
+            f"Citation does not match its location: {ref}",
+        )
+        citation(source)
+    fixture = json.loads((ROOT / "tests/fixtures/guide_anchors.json").read_text())
+    expected = {a for group in fixture.values() for a in group}
+    used = set()
+    screens = catalog["screens"]
+    image_anchors = {}
+    files = set()
+    for image in hotspots["images"]:
+        keys(image, "screen state file viewport boxes")
+        key = (image["screen"], image["state"])
+        file = image["file"]
+        require(
+            re.fullmatch(r"[a-z0-9-]+\.webp", file) and file not in files,
+            "Invalid or repeated image filename",
+        )
+        files.add(file)
+        require(
+            image["viewport"] == {"width": 1440, "height": 900} and image["boxes"],
+            f"Invalid viewport or empty hotspots: {file}",
+        )
+        for a, box in image["boxes"].items():
+            require(len(box) == 4 and all(type(n) is int for n in box), f"Invalid box: {a}")
+            x, y, w, h = box
+            require(
+                x >= 0 and y >= 0 and w > 0 and h > 0 and x + w <= 1441 and y + h <= 901,
+                f"Out of bounds: {file} {a}",
+            )
+        image_anchors.setdefault(key, []).extend(image["boxes"])
+    require(
+        files == {f.name for f in (HERE / "assets/screens").iterdir() if f.is_file()},
+        "Missing or unreferenced screen files",
+    )
+    require(
+        status["capture"]["screenshots"] == len(files)
+        and status["capture"]["bytes"]
+        == sum((HERE / "assets/screens" / f).stat().st_size for f in files),
+        "Update the capture receipt",
+    )
+    states = set()
+    for screen_key, screen in screens.items():
+        keys(
+            screen,
+            "step_id app_type route template title purpose before done next states tour elements mistakes lab_steps notes sources",
+        )
+        require(
+            screen["route"].startswith("/") and (ROOT / screen["template"]).is_file(), screen_key
+        )
+        require(
+            not screen["next"] or screen["next"] in screens, f"Broken next screen: {screen_key}"
+        )
+        for source in screen["sources"]:
+            citation(source)
+        ids = []
+        for element in screen["elements"]:
+            keys(
+                element,
+                "id anchor label kind tip explain enter effect errors when sources",
+                "repeats",
+            )
+            require(
+                all(
+                    isinstance(element[key], str) and element[key].strip()
+                    for key in ("id", "anchor", "label", "kind", "tip", "explain", "effect")
+                ),
+                "Empty element field",
+            )
+            a = element["id"]
+            require(a in expected, f"Unknown anchor: {a}")
+            ids.append(a)
+            used.add(a)
+            keys(element["enter"], "format example required author")
+            require(
+                isinstance(element["enter"]["required"], bool)
+                and element["enter"]["author"] in ("studio", "user"),
+                f"Invalid input ownership: {a}",
+            )
+            keys(element["when"], "app_types ka mode flags patterns")
+            require(
+                element["when"]["ka"] in ("off", "on", "any")
+                and element["when"]["mode"] in ("local", "shared", "any"),
+                a,
+            )
+            require(element["anchor"] == '[data-ef-guide="' + a + '"]', f"Selector mismatch: {a}")
+            require(
+                0 < len(element["tip"]) <= 140 and not re.search(r"[<>]|\*\*|`", element["tip"]),
+                f"Invalid tip (plain text, 1–140 characters): {a}",
+            )
+            require(element["sources"], f"No sources for {a}")
+            for source in element["sources"]:
+                citation(source)
+            for error in element["errors"]:
+                keys(error, "message fix")
+            contract = fixture[a.split(".")[0]][a]
+            require(
+                element.get("repeats", False) == contract.get("repeats", False),
+                f"Repeat mismatch: {a}",
+            )
+        require(
+            set(ids) == set(screen["tour"]) and len(ids) == len(set(ids)) == len(screen["tour"]),
+            f"Invalid tour: {screen_key}",
+        )
+        visible = set()
+        for state in screen["states"]:
+            keys(state, "id title anchors")
+            key = (screen_key, state["id"])
+            require(key not in states and set(state["anchors"]) <= set(ids), f"Bad state: {key}")
+            states.add(key)
+            require(
+                Counter(state["anchors"]) == Counter(image_anchors.get(key, [])),
+                f"Capture does not cover state: {key}",
+            )
+            visible.update(state["anchors"])
+        conditional = {
+            e["id"] for e in screen["elements"] if e["when"]["patterns"] == ["request-reply"]
+        }
+        require(
+            visible | conditional == set(ids) and not visible & conditional,
+            f"Missing or unexpected conditional hotspot: {screen_key}",
+        )
+    require(states == set(image_anchors), "Unexpected capture state")
+    require(used == expected, f"Uncatalogued fixture values: {expected - used}")
+
+
+class ParityParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.names = []
+        self.commands = []
+        self.lines = []
+        self.active = None
+        self.depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "data-tpl" in attrs:
+            self.commands.append(attrs["data-tpl"])
+        if tag == "li" and "data-step" in attrs:
+            self.names.append("step-" + attrs["data-step"])
+        if tag == "details" and "data-element" in attrs:
+            self.names.append(attrs["data-element"])
+        if self.active is not None:
+            self.depth += 1
+        elif tag == "div" and attrs.get("class") == "see":
+            self.active = []
+            self.depth = 1
+
+    def handle_endtag(self, tag):
+        if self.active is not None:
+            self.depth -= 1
+            if self.depth == 0:
+                self.lines.append("".join(self.active).removeprefix("You should see"))
+                self.active = None
+
+    def handle_data(self, data):
+        if self.active is not None:
+            self.active.append(data)
+
+
+def unformat(value):
+    return re.sub(r"\{\{([A-Z0-9_]+)\}\}", r"\1", value.replace("**", "").replace("`", ""))
+
+
+def parity(outputs, labs, screens):
+    combined = ParityParser()
+    combined.feed(outputs["index.html"])
+    for key, screen in screens.items():
+        md = outputs["md/" + key.replace("/", "-") + ".md"]
+        for a in screen["tour"]:
+            anchor = key.replace("/", "-") + "--" + a
+            require(
+                combined.names.count(anchor) == 1 and md.count(f'<a id="{anchor}"></a>') == 1,
+                f"Element parity: {anchor}",
+            )
+    for key, lab in labs.items():
+        doc = ParityParser()
+        doc.feed(outputs[key + ".html"])
+        md = outputs["md/" + key + ".md"]
+        commands = [x for step in lab["steps"] for x in step["commands"]]
+        require(
+            doc.commands == ["\n".join(c["lines"]) for c in commands], f"HTML command parity: {key}"
+        )
+        require(
+            re.findall(r"```(?:sh|text)\n(.*?)\n```", md, re.S) == doc.commands,
+            f"Markdown command parity: {key}",
+        )
+        require(doc.names == re.findall(r'<a id="(step-\d+)"></a>', md), f"Step parity: {key}")
+        checkpoints = [unformat(s["see"]) for s in lab["steps"]]
+        require(
+            doc.lines == checkpoints
+            and [unformat(s) for s in re.findall(r"^\*\*You should see\*\* (.+)$", md, re.M)]
+            == checkpoints,
+            f"Checkpoint parity: {key}",
+        )

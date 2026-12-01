@@ -1,0 +1,72 @@
+body {overflow-wrap:anywhere}
+nav.guide-bar {background:#0e1c30;color:#fff}
+.guide-bar > div,.guide-wrap {max-width:1192px;margin:auto;padding:0 24px}
+.guide-bar > div {display:flex;align-items:center;gap:20px;min-height:66px;flex-wrap:wrap;padding-block:10px}
+.guide-bar a {color:white;text-decoration:none}
+.guide-brand {display:inline-flex;align-items:center;gap:9px;font-size:19px;font-weight:700}
+.guide-brand svg {width:32px;height:auto}
+.guide-brand em {color:#7db8ff;font-style:normal}
+.guide-bar form {margin-left:auto;display:flex;gap:5px;align-items:center;min-width:0}
+.guide-bar input,.guide-bar button,.print-button {font:inherit;border-radius:6px;border:1px solid #7893ad;padding:5px 10px}
+.guide-bar input {min-width:0;width:170px;background:white;color:#14243b}
+.guide-bar button {background:#234566;color:white;cursor:pointer}
+.guide-bar a:hover,.breadcrumb:hover {text-decoration:underline}
+.guide-wrap {padding-block:28px 64px}
+.home-band {padding:38px clamp(18px,4vw,52px);background:#152c46;color:#fff;border-radius:14px}
+.home-band p {max-width:62ch;color:#dae7f5;margin-bottom:0;font-size:1.1rem}
+h1 {color:#172e4a;letter-spacing:-.035em;line-height:1.08;font-size:clamp(2rem,4vw,3.65rem);margin:.35em 0}
+.home-band h1 {color:white}
+h2 {color:var(--head);line-height:1.2;letter-spacing:-.02em}
+.path-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 32px}
+.path-grid a {padding:20px 22px;background:#fff;color:var(--ink);text-decoration:none;border:1px solid #b6c8d8;border-radius:10px}
+.path-grid a:hover {border-color:#23668a}
+.path-grid strong {display:block;color:#174c70;font-size:1.25rem}
+.path-grid span {display:block;margin-top:4px;color:var(--body)}
+.reading {max-width:78ch}
+.guide-rail {display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}
+.guide-rail a,.guide-rail span {display:block;padding:4px 9px;border:1px solid #bac9d8;background:white;border-radius:6px;font-size:.85rem}
+.guide-rail [aria-current] {background:#142e49;color:white}
+.guide-rail span {background:#e6ecf3}
+.figure-scroll {max-width:100%;overflow:auto;border:1px solid #91a9bf;border-radius:8px}
+.shot {position:relative;min-width:900px;margin:0}
+.shot img {width:100%;height:auto;display:block}
+.spot {position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:25px;height:25px;padding:0;background:#0e344e;color:white;border:2px solid white;box-shadow:0 0 0 1px #0e344e;font:700 12px/1 var(--sans);cursor:pointer}
+.spot:hover {background:#00675d}
+figure {margin:22px 0}
+figcaption {margin:0 0 6px;color:var(--head);font-weight:600}
+.tour {padding-left:2em}
+.tour li {margin:.45em 0}
+.tour details {background:white;border:1px solid #b9cadb;border-radius:7px}
+.tour summary {cursor:pointer;padding:.65em 1em;color:#173d5a;font-weight:650}
+.card-body {padding:0 1em 1em}
+table.guide-table {border-collapse:collapse;width:100%;border:1px solid #b9cadb;margin:.7em 0;background:white;font-size:.94rem}
+.guide-table th,.guide-table td {text-align:left;vertical-align:top;border-bottom:1px solid #d4dfe9;padding:7px 9px;overflow-wrap:anywhere}
+.guide-table th {color:#163854;background:#eaf0f6}
+.table-scroll {max-width:100%;overflow-x:auto}
+.badge-guide {display:inline-block;padding:1px 6px;background:#dfebf5;color:#1d405f;border-radius:4px;margin:0 .3em .3em 0;font-size:.8rem;font-weight:600}
+.callout {border-left:4px solid #397190;padding:10px 15px;background:#e6eff7;max-width:85ch}
+.callout.warning {border-color:#976212;background:#fff2cf;color:#49350e}
+.page-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:1.25em 0}
+.print-button {background:white;color:#153550;cursor:pointer}
+.search-results li {margin:5px 0}
+.guide-footer {border-top:1px solid #b9cadb;padding:18px 24px;color:#42546b}
+.guide-footer a {margin-right:14px}
+@media(max-width:640px){
+  .guide-wrap,.guide-bar > div {padding-inline:14px}
+  .guide-bar > div {gap:8px 13px}
+  .guide-bar form {width:100%;margin:0}.guide-bar input {flex:1}
+  .path-grid {grid-template-columns:1fr}
+  .table-scroll > table {min-width:500px}
+  .tour {padding-left:1.5em}
+  .card-body {padding-inline:.6em}
+}
+@media print {
+  [data-page][hidden],.guide-bar,.guide-footer,.guide-rail,.page-actions,.spot,.skip,.reset-wrap {display:none!important}
+  .guide-wrap {max-width:none;padding:0}
+  .figure-scroll {overflow:visible}
+  .shot {min-width:0}
+  .tour details::details-content {display:contents}
+  .tour details {break-inside:avoid}
+}
+
+.tour summary:focus-visible {outline:2px solid #1d4ed8;outline-offset:2px}

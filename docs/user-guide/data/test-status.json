@@ -1,0 +1,218 @@
+{
+  "runs": [
+    {
+      "lab": "lab-1",
+      "date": "2026-12-01",
+      "platform": "macOS 26.7.1 (25G241)",
+      "architecture": "arm64",
+      "python": "3.11.15",
+      "jdk": "Homebrew OpenJDK 17.0.18+0",
+      "maven": "3.9.12",
+      "browser": "Chrome 158.0.8127.89",
+      "studio": "1c19275d2960640105ca28f9a7e17e247833cc61",
+      "engine": "57a59759e968887177e51043a2620ba08bb6858e",
+      "profile": "springboot-legacy-compatible",
+      "result": "Passed",
+      "actions": [
+        "Opened the saved sample",
+        "Write to Disk",
+        "Validate Package",
+        "Generate App",
+        "Build (generated tests skipped)",
+        "Run",
+        "Checked the returned Account fields",
+        "Stop and list temporary workspace"
+      ],
+      "calls": [
+        [
+          "POST",
+          "/accounts",
+          201
+        ],
+        [
+          "GET",
+          "/accounts/ACCT-S8-001",
+          200
+        ],
+        [
+          "GET",
+          "/accounts/ACCT-MISSING",
+          404
+        ]
+      ]
+    },
+    {
+      "lab": "lab-2",
+      "date": "2026-12-01",
+      "platform": "macOS 26.7.1 (25G241)",
+      "architecture": "arm64",
+      "python": "3.11.15",
+      "jdk": "Homebrew OpenJDK 17.0.18+0",
+      "maven": "3.9.12",
+      "browser": "Chrome 158.0.8127.89",
+      "studio": "1c19275d2960640105ca28f9a7e17e247833cc61",
+      "engine": "57a59759e968887177e51043a2620ba08bb6858e",
+      "profile": "springboot-legacy-compatible",
+      "result": "Passed",
+      "actions": [
+        "Authored from the contract files; reopened Entity Model; saved six rules",
+        "Write to Disk",
+        "Validate Package",
+        "Generate App",
+        "Build (generated tests skipped)",
+        "Run",
+        "Checked the returned Account fields",
+        "Stop and list temporary workspace"
+      ],
+      "calls": [
+        [
+          "POST",
+          "/accounts",
+          201
+        ],
+        [
+          "GET",
+          "/accounts/ACCT-S8-001",
+          200
+        ],
+        [
+          "GET",
+          "/accounts/ACCT-MISSING",
+          404
+        ]
+      ]
+    },
+    {
+      "lab": "lab-1",
+      "date": "2026-12-01",
+      "platform": "Debian GNU/Linux 12 (bookworm), Docker, kernel 6.12.76-linuxkit",
+      "architecture": "x86_64",
+      "python": "3.11.15",
+      "jdk": "Debian OpenJDK 17.0.21.1+2-1-deb12u1",
+      "maven": "3.9.16",
+      "browser": "Chromium 156.0.8078.114",
+      "studio": "1c19275d2960640105ca28f9a7e17e247833cc61",
+      "engine": "57a59759e968887177e51043a2620ba08bb6858e",
+      "profile": "springboot-legacy-compatible",
+      "result": "Passed",
+      "actions": [
+        "Created fresh state under /workspace/data/GeneratedApps so the session output satisfied Docker and preview confinement",
+        "Opened the saved sample",
+        "Write to Disk",
+        "Validate Package",
+        "Generate App",
+        "Build (generated tests skipped)",
+        "Run",
+        "Checked the returned Account fields",
+        "Stop and list temporary workspace"
+      ],
+      "calls": [
+        [
+          "POST",
+          "/accounts",
+          201
+        ],
+        [
+          "GET",
+          "/accounts/ACCT-S8-001",
+          200
+        ],
+        [
+          "GET",
+          "/accounts/ACCT-MISSING",
+          404
+        ]
+      ]
+    },
+    {
+      "lab": "lab-2",
+      "date": "2026-12-01",
+      "platform": "Debian GNU/Linux 12 (bookworm), Docker, kernel 6.12.76-linuxkit",
+      "architecture": "x86_64",
+      "python": "3.11.15",
+      "jdk": "Debian OpenJDK 17.0.21.1+2-1-deb12u1",
+      "maven": "3.9.16",
+      "browser": "Chromium 156.0.8078.114",
+      "studio": "1c19275d2960640105ca28f9a7e17e247833cc61",
+      "engine": "57a59759e968887177e51043a2620ba08bb6858e",
+      "profile": "springboot-legacy-compatible",
+      "result": "Passed",
+      "actions": [
+        "Created fresh state under /workspace/data/GeneratedApps so the session output satisfied Docker and preview confinement",
+        "Authored from the contract files; reopened Entity Model; saved six rules",
+        "Write to Disk",
+        "Validate Package",
+        "Generate App",
+        "Build (generated tests skipped)",
+        "Run",
+        "Checked the returned Account fields",
+        "Stop and list temporary workspace"
+      ],
+      "calls": [
+        [
+          "POST",
+          "/accounts",
+          201
+        ],
+        [
+          "GET",
+          "/accounts/ACCT-S8-001",
+          200
+        ],
+        [
+          "GET",
+          "/accounts/ACCT-MISSING",
+          404
+        ]
+      ]
+    }
+  ],
+  "pending": [
+    "Native Safari",
+    "Native Firefox",
+    "Human keyboard and screen-reader pass",
+    "Real print pagination",
+    "Windows labs (including WSL)"
+  ],
+  "studio_main": "fb7c49fe937695025c82a24e86281627387e6bb2",
+  "capture_revision": "4ba50f3de87fb80d55faeb805c5448b46f65908c",
+  "engine_docs": "f4f30081eec421552634b86e63ebabaa1d021ab1",
+  "capture": {
+    "mode": "local",
+    "knowledge_assist": "off",
+    "date": "2026-12-01",
+    "device_scale": 2,
+    "viewport": [
+      1440,
+      900
+    ],
+    "browser": "Chrome 158.0.8127.89",
+    "screenshots": 52,
+    "bytes": 6016478,
+    "privacy": "Passed before saving all 52 images; all images also visually inspected."
+  },
+  "guide_qa": {
+    "browser": "Chrome 158.0.8127.89",
+    "widths": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "modes": [
+      "Opened from disk",
+      "HTTP sub-path /guide/"
+    ],
+    "checks": [
+      "Keyboard and pointer hotspot activation",
+      "Visible keyboard focus",
+      "Back, forward, deep links and search",
+      "Copy and blocked-copy fallback",
+      "Storage-blocked mode and checkpoint dependency clearing",
+      "Print styles and page width",
+      "Computed text contrast at 320 and 1440 pixels",
+      "Local image loads and no external requests or policy violations"
+    ]
+  }
+}
