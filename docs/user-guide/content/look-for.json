@@ -1,0 +1,67 @@
+{
+  "lab-1": {
+    "6": [
+      [
+        "shared-shell-workspace-1.webp",
+        "shell.open-project",
+        "Choose Open Project and select the Account project file."
+      ]
+    ],
+    "7": [
+      [
+        "crud-project-setup-settings-1.webp",
+        "project-setup.runtime-profile",
+        "Choose springboot-legacy-compatible for Java 17 and H2."
+      ],
+      [
+        "crud-project-setup-settings-1.webp",
+        "project-setup.engine",
+        "Paste the path to your Engine checkout."
+      ],
+      [
+        "crud-project-setup-settings-1.webp",
+        "project-setup.output",
+        "Paste the Output Path calculated below, then choose Save & Continue."
+      ]
+    ],
+    "8": [
+      [
+        "crud-entity-model-scope-2.webp",
+        "entity-model.operation",
+        "Keep only createAccount selected."
+      ],
+      [
+        "crud-entity-model-scope-2.webp",
+        "entity-model.save-selection",
+        "Save Selection if you changed the selected operations."
+      ]
+    ],
+    "9": [
+      [
+        "crud-export-build-run-package-1.webp",
+        "export-build-run.write",
+        "Write the package to disk."
+      ],
+      [
+        "crud-export-build-run-package-1.webp",
+        "export-build-run.validate",
+        "Validate the exported package."
+      ],
+      [
+        "crud-export-build-run-package-2.webp",
+        "export-build-run.generate",
+        "Generate the application with the Engine."
+      ],
+      [
+        "crud-export-build-run-built-1.webp",
+        "export-build-run.build",
+        "Build the generated application."
+      ],
+      [
+        "crud-export-build-run-built-1.webp",
+        "export-build-run.run",
+        "Choose Run and wait for the Local app base URL."
+      ]
+    ]
+  }
+}

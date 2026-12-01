@@ -85,7 +85,7 @@
       "docs/newcomer-journey.md"
     ]
   ],
-  "a11y": "A11y-01 remains open. In one native Safari and VoiceOver observation, a successful Step 5 save completed visually without a spoken outcome. Three required cases remain untested. This guide makes no claim of complete accessibility.",
+  "a11y": "Studio can save Step 5 without announcing success to someone using VoiceOver. This happened in one Safari test. Three other cases still need testing. Studio tracks this as A11y-01.",
   "privacy": "Use synthetic or approved content only. Studio does not sanitize uploaded or pasted content. Project state and exported packages can retain the original content.",
   "kafka": "No maintained sample; not lab-tested; values are illustrative."
 }

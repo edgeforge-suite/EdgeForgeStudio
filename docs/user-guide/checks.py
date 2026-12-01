@@ -32,6 +32,31 @@ def load(name):
     return data
 
 
+def validate_figures(looks, labs, images):
+    by_file = {image["file"]: image for image in images}
+    require(isinstance(looks, dict), "Expected lab figures by lab")
+    for lab, steps in looks.items():
+        require(lab in labs and isinstance(steps, dict), f"Unknown lab for figure: {lab}")
+        allowed = {str(n) for n in range(1, len(labs[lab]["steps"]) + 1)}
+        for step, items in steps.items():
+            require(
+                step in allowed and isinstance(items, list) and items,
+                f"Invalid figure: {lab} step {step}",
+            )
+            for item in items:
+                require(
+                    isinstance(item, list)
+                    and len(item) == 3
+                    and all(isinstance(part, str) and part.strip() for part in item),
+                    f"Invalid numbered instruction: {item}",
+                )
+                file, anchor, _ = item
+                require(
+                    file in by_file and anchor in by_file[file]["boxes"],
+                    f"Missing figure anchor {anchor} in {file}",
+                )
+
+
 def citation(source):
     keys(source, "path line snippet")
     path = (ROOT / source["path"]).resolve()
@@ -150,7 +175,7 @@ def validate(labs, catalog, hotspots, pages, status, citations):
             keys(
                 element,
                 "id anchor label kind tip explain enter effect errors when sources",
-                "repeats",
+                "repeats name",
             )
             require(
                 all(

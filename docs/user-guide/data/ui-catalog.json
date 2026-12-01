@@ -744,7 +744,7 @@
           "tip": "Set the directory where Studio writes the exported manifest package.",
           "explain": "Use a writable directory for the exported package. With regeneration preview enabled, Studio confines the path to this session’s workspace.",
           "enter": {
-            "format": "Local directory path",
+            "format": "Choose a local folder. In Lab 1, use the output folder inside the session workspace.",
             "example": "/tmp/guide-demo/workspaces/SESSION/output",
             "required": false,
             "author": "user"
@@ -810,7 +810,7 @@
           "label": "Off",
           "kind": "choice",
           "tip": "Enable local Knowledge Assist for this project, or leave it off to author without it.",
-          "explain": "Leave the switch off for the screen tours and Account labs.",
+          "explain": "The switch shows “Off” in the Account walkthrough.",
           "enter": {
             "format": "Select the displayed option",
             "example": "Off",
@@ -836,7 +836,8 @@
               "line": 109,
               "snippet": "class=\"assist-toggle\""
             }
-          ]
+          ],
+          "name": "Knowledge Assist switch (shows “Off”)"
         },
         {
           "id": "project-setup.save",
@@ -846,12 +847,12 @@
           "tip": "Save the project settings and open the first contract screen.",
           "explain": "Save the project settings and open the first contract screen.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Choose Save & Continue when the project settings are ready.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Sets project identity and runtime configuration for app-definition.yaml.",
+          "effect": "Saves Step 1 and opens the first contract screen.",
           "errors": [],
           "when": {
             "app_types": [

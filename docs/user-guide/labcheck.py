@@ -279,7 +279,7 @@ class Checker:
                     self.bad(w + ".default", "must be one of the options")
                 if s["key"] == "PLATFORM":
                     self.platforms = values
-            elif s["kind"] in ("path", "port"):
+            elif s["kind"] in ("path", "port", "folder"):
                 text_keys.append(s["key"])
                 if "options" in s:
                     self.bad(w, "only a choice has options")
@@ -289,7 +289,11 @@ class Checker:
                     and not (s["default"].isdigit() and 1024 <= int(s["default"]) <= 65535)
                 ):
                     self.bad(w + ".default", "must be empty or a port from 1024 to 65535")
-                if s["kind"] == "path" and s["default"] and not s["default"].startswith("/"):
+                if (
+                    s["kind"] == "path"
+                    and s["default"]
+                    and not s["default"].startswith(("/", "~/", "$HOME/"))
+                ):
                     self.bad(w + ".default", "must be empty or a full path")
             else:
                 self.bad(w + ".kind", "must be choice, path or port")

@@ -11,7 +11,7 @@
   let checked = 0;
   const body = document.body;
   for (const el of body.querySelectorAll('a,button,summary,input,h1,h2,h3,p,li,td,th,span,div,code,label,strong,em,legend,small')) {
-    if (!el.checkVisibility({visibilityProperty:true}) || !el.getClientRects().length ||
+    if (!el.checkVisibility({visibilityProperty:true,opacityProperty:true}) || !el.getClientRects().length ||
         el.closest('.sr-only, [hidden]')) continue;
     const own = [...el.childNodes].filter(n => n.nodeType === Node.TEXT_NODE).map(n => n.textContent.trim()).join('');
     if (!own && !el.matches('input[type=text],input[type=search],input[type=number]')) continue;
@@ -23,12 +23,15 @@
       const c = channels(s.backgroundColor);
       const alpha = c[3] ?? 1;
       bg = bg.map((v,i) => (1-alpha)*v+alpha*c[i]);
-      if (s.backgroundImage.startsWith('linear-gradient')) {
-        const stops = s.backgroundImage.match(/rgba?\([^)]+\)/g);
-        if (stops) {
-          const light = luminance(foreground) > .5;
-          bg = stops.map(channels).sort((a,b) => (light ? -1 : 1)*(luminance(a)-luminance(b)))[0];
-        }
+      // Composite each gradient over lower layers, including translucent grid lines.
+      for (const layer of s.backgroundImage.split(/,\s*(?=(?:linear|radial)-gradient\()/).reverse()) {
+        const stops = layer.match(/rgba?\([^)]+\)/g);
+        if (!stops) continue;
+        const candidates = stops.map(channels).map(c =>
+          bg.map((value, i) => value * (1 - (c[3] ?? 1)) + c[i] * (c[3] ?? 1)));
+        const fg = luminance(foreground);
+        const ratio = rgb => (Math.max(fg,luminance(rgb))+.05)/(Math.min(fg,luminance(rgb))+.05);
+        bg = candidates.sort((a,b) => ratio(a)-ratio(b))[0];
       }
     }
     const size = parseFloat(computed.fontSize);

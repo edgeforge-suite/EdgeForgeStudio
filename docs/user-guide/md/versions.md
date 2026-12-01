@@ -151,4 +151,4 @@ Studio main at fb7c49fe937695025c82a24e86281627387e6bb2. The released v5.0.0 scr
 - Real print pagination
 - Windows labs (including WSL)
 
-A11y-01 remains open. In one native Safari and VoiceOver observation, a successful Step 5 save completed visually without a spoken outcome. Three required cases remain untested. This guide makes no claim of complete accessibility.
+Studio can save Step 5 without announcing success to someone using VoiceOver. This happened in one Safari test. Three other cases still need testing. Studio tracks this as A11y-01.

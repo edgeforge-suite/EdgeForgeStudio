@@ -1,5 +1,6 @@
 """Exercise the shipped pages from disk and at a web sub-path. Requires a local Chrome."""
 
+import argparse
 import functools
 import json
 import subprocess
@@ -10,6 +11,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import design_checks
 from playwright.sync_api import expect, sync_playwright
 
 GUIDE = Path(__file__).resolve().parents[1]
@@ -25,10 +27,10 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 def reference(page, start):
     page.goto(start + "index.html")
-    expect(page.get_by_role("heading", name="EdgeForge Studio User Guide")).to_be_visible()
+    expect(page.get_by_role("heading", name="Learn Studio by running it.")).to_be_visible()
     page.keyboard.press("Tab")
     assert page.evaluate("document.activeElement.matches('.skip:focus-visible')")
-    page.get_by_role("link", name="Studio screens", exact=False).first.click()
+    page.locator(".nav-links").get_by_text("Screens", exact=True).click()
     expect(page.locator("#screens")).to_be_visible()
     page.go_back()
     expect(page.locator("#home")).to_be_visible()
@@ -62,9 +64,13 @@ def reference(page, start):
                 continue
             for img in panel.locator("img").all():
                 assert img.evaluate("img=>img.complete && img.naturalWidth===2880 && !!img.alt")
-            for spot in panel.locator("button[data-card]").all():
+            for spot in panel.locator("button[data-card], .overview button[data-control]").all():
                 markers += 1
-                card = page.locator('[id="' + spot.get_attribute("data-card") + '"]')
+                card = page.locator(
+                    '[id="'
+                    + (spot.get_attribute("data-card") or spot.get_attribute("data-control"))
+                    + '"]'
+                )
                 assert card.count() == 1
                 # Exercise pointer hit-testing and keyboard activation against the rendered geometry.
                 if markers % 2:
@@ -76,7 +82,7 @@ def reference(page, start):
                 expect(card.locator("summary")).to_be_focused()
             page.emulate_media(media="print")
             assert page.locator("[data-page]:visible").count() == 1
-            expect(page.locator(".guide-bar")).to_be_hidden()
+            expect(page.locator(".suite-head")).to_be_hidden()
             page.emulate_media(media="screen")
     return markers, contrast
 
@@ -86,6 +92,8 @@ def labs(page, start, http):
     for k in (1, 2):
         page.goto(start + f"lab-{k}.html#step-3")
         assert page.locator("#step-3").count() == 1
+        if not page.locator(".fields").is_visible():
+            page.locator("#setup summary").click()
         expect(page.locator(".fields")).to_be_visible()
         button = page.locator(".btn-seen").last
         button.focus()
@@ -168,6 +176,9 @@ def observe(page, start):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--design-slice", action="store_true")
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         site = Path(tmp) / "guide"
         subprocess.run([sys.executable, GUIDE / "build.py", "--site", site], check=True)
@@ -185,6 +196,15 @@ def main():
                 )
                 page = ctx.new_page()
                 errors = observe(page, start)
+                if args.design_slice:
+                    count = design_checks.run(page, start, WIDTHS, AUDIT)
+                    assert not errors, errors
+                    print(
+                        f"{'HTTP /guide/' if http else 'file'}: design slice passed at all five widths, {count} text contrast checks.",
+                        flush=True,
+                    )
+                    ctx.close()
+                    continue
                 markers, contrast = reference(page, start)
                 contrast += labs(page, start, http)
                 blocked(browser, start)

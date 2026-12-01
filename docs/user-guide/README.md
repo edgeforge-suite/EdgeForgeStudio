@@ -1,8 +1,16 @@
-# EdgeForge Studio User Guide
+# Learn Studio by running it.
 
-[Interactive guide](index.html) · [Versions and test status](md/versions.md)
+[Start Lab 1: run the sample →](md/lab-1.md)
 
-[Run the sample](md/lab-1.md) — Open the saved Account project and make three calls to its generated app.
+Python 3.11 · JDK 17 · Maven 3.9+ · macOS or Linux
+
+Set up → Open the sample → Generate and call it.
+
+[What you’ll have at the end: the running address](assets/screens/crud-export-build-run-running-1.webp)
+
+## Already in Studio? Find a control
+
+[Find a control in the interactive guide](index.html#search)
 
 [Build your own](md/lab-2.md) — Author the same Account flow from its contracts and compare your result.
 
@@ -10,7 +18,7 @@
 
 [Troubleshooting](md/troubleshooting.md) — Look up a message or a missing result.
 
-## Related documentation
+## Related documents
 
 - [Evaluate Studio in an organization](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/fb7c49fe937695025c82a24e86281627387e6bb2/docs/compliance-and-portability.md)
 - [Local and shared deployment](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/fb7c49fe937695025c82a24e86281627387e6bb2/docs/deployment-model.md)
@@ -19,4 +27,4 @@
 - [Engine glossary](https://github.com/edgeforge-suite/EdgeForge/blob/f4f30081eec421552634b86e63ebabaa1d021ab1/docs/glossary.md)
 - [Engine quickstart](https://github.com/edgeforge-suite/EdgeForge/blob/f4f30081eec421552634b86e63ebabaa1d021ab1/docs/quickstart.md)
 
-A11y-01 remains open. In one native Safari and VoiceOver observation, a successful Step 5 save completed visually without a spoken outcome. Three required cases remain untested. This guide makes no claim of complete accessibility.
+[Accessibility notes and test status](md/versions.md)

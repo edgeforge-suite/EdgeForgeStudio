@@ -122,7 +122,7 @@ def element_card(key, e, n, revision, html):
     if condition:
         rows.append(("Shown when", " · ".join(condition)))
     rows.extend(("Message and fix", f"{x['message']} → {x['fix']}") for x in e["errors"])
-    label = e["label"]
+    label = e.get("name", e["label"])
     if when["patterns"] == ["request-reply"]:
         label += " · not shown"
     if html:

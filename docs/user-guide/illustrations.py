@@ -1,0 +1,166 @@
+"""Render guide illustrations exclusively from measured boxes in the existing captures."""
+
+from collections import defaultdict
+from html import escape
+
+import views
+
+
+class Illustrations:
+    def __init__(self, images, screens):
+        self.images = {i["file"]: i for i in images}
+        self.screens = screens
+        self.css = []
+        self.count = 0
+
+    def name(self, file, anchor):
+        screen = self.screens[self.images[file]["screen"]]
+        element = next(e for e in screen["elements"] if e["id"] == anchor)
+        return element.get("name", element["label"])
+
+    def crop(self, file, numbered, *, compact=False, badges=True):
+        """Clip the original image with a lower pixel-scale bound, including on narrow phones."""
+        image = self.images[file]
+        boxes = [image["boxes"][anchor] for _, anchor in numbered]
+        left = max(0, min(x for x, y, w, h in boxes) - 38)
+        top = max(0, min(y for x, y, w, h in boxes) - 42)
+        right = min(1440, max(x + w for x, y, w, h in boxes) + 20)
+        bottom = min(900, max(y + h for x, y, w, h in boxes) + 17)
+        width = min(right - left, 520) if compact else right - left
+        height = min(bottom - top, 175) if compact else bottom - top
+        self.count += 1
+        ident = f"crop-{self.count}"
+        # cap magnification on large monitors, preserve at least .45 CSS px per 2× image pixel
+        self.css.append(
+            f"#{ident}{{--u:clamp(1px,{100 / width:.6f}cqw,1.8px);--ch:{height};--cx:{left};--cy:{top}}}"
+        )
+        outlines = []
+        for i, ((n, _anchor), (x, y, w, h)) in enumerate(zip(numbered, boxes, strict=True)):
+            self.css.append(f"#{ident}-b{i}{{--x:{x - left};--y:{y - top};--w:{w};--h:{h}}}")
+            badge = f"<b>{n}</b>" if badges else ""
+            outlines.append(
+                f'<span aria-hidden="true" class="crop-box" id="{ident}-b{i}">{badge}</span>'
+            )
+        alt = ", ".join(self.name(file, a) for _, a in numbered)
+        return (
+            f'<div class="crop-frame"><div class="crop-view" id="{ident}"><img src="assets/screens/{file}" '
+            f'alt="{escape(alt)} in Studio." width="2880" height="1800">{"".join(outlines)}</div></div>'
+        )
+
+    def look(self, items, lab, step, html=True):
+        groups = defaultdict(list)
+        instructions = []
+        for n, (file, anchor, instruction) in enumerate(items, 1):
+            groups[file].append((n, anchor))
+            name = self.name(file, anchor)
+            value = ""
+            if (
+                lab == "lab-1"
+                and step == 7
+                and anchor in ("project-setup.engine", "project-setup.output")
+            ):
+                is_path = anchor.endswith(".output")
+                token = "OUTPUT_DIR" if is_path else "ENGINE_DIR"
+                cid = "cmd-7-2" if is_path else "cmd-7-0"
+                value = (
+                    f'<span class="look-value" data-derived="{token}"><code data-ph="{token}"></code>'
+                    f'<button type="button" class="look-copy" data-copy="{cid}">Copy</button>'
+                    + (
+                        '<a href="#inline-WORKSPACE_NAME" class="need-workspace">Enter your session folder ↓</a>'
+                        if is_path
+                        else ""
+                    )
+                    + "</span>"
+                )
+            instructions.append(
+                f"<li><strong>{escape(name)}</strong> {escape(instruction)}{value}</li>"
+                if html
+                else f"{n}. **{name}** — {instruction}"
+            )
+        key = self.images[items[0][0]]["screen"]
+        if not html:
+            return "\n\n".join(
+                [
+                    "**Look for this**",
+                    "\n".join(instructions),
+                    " · ".join(
+                        views.mdlink("Full screenshot " + str(i), "../assets/screens/" + file)
+                        for i, file in enumerate(groups, 1)
+                    ),
+                ]
+            )
+        strips = []
+        for file, controls in groups.items():
+            if len(controls) > 1:
+                strips.append('<div class="wide-crop">' + self.crop(file, controls) + "</div>")
+                strips.append(
+                    '<div class="narrow-crops">'
+                    + "".join(self.crop(file, [c], compact=True) for c in controls)
+                    + "</div>"
+                )
+            else:
+                strips.append(self.crop(file, controls, compact=True))
+        back = f"index.html?from={lab}-step-{step}#{views.slug(key)}"
+        return (
+            '<figure class="look"><figcaption><span class="kicker">Look for this</span> '
+            f"<span>{escape(self.screens[key]['title'])}</span></figcaption>{''.join(strips)}"
+            f'<ol class="look-instructions">{"".join(instructions)}</ol>'
+            f'<a class="inline-link" href="{back}">Open the full screen guide <span aria-hidden="true">↗</span></a></figure>'
+        )
+
+    def kickoff(self, key, screen, status, pages):
+        image = next(im for im in self.images.values() if im["screen"] == key)
+        elements = {e["id"]: e for e in screen["elements"]}
+        marks, rows = [], []
+        for n, anchor in enumerate(screen["tour"], 1):
+            e = elements[anchor]
+            file = image["file"]
+            x, y, w, h = image["boxes"][anchor]
+            eid = views.slug(key) + "--" + anchor
+            mid = "pin-" + anchor.replace(".", "-")
+            self.css.append(
+                f"#{mid}-box,.{mid}-box{{left:{x / 14.4:.4f}%;top:{y / 9:.4f}%;width:{w / 14.4:.4f}%;height:{h / 9:.4f}%}}"
+            )
+            marks.append(
+                f'<div class="pin-box" id="{mid}-box"><button type="button" id="{mid}" aria-label="{n}. {escape(self.name(file, anchor))}" '
+                f'data-control="{eid}">{n}</button></div>'
+            )
+            entry = e["enter"]
+            name = self.name(file, anchor)
+            badge = (
+                "Action"
+                if e["kind"] == "button"
+                else ("Required" if entry["required"] else "Optional")
+            )
+            details = [
+                ("What to enter", entry["format"]),
+                ("Example", entry["example"]),
+                ("Effect", e["effect"]),
+            ]
+            details.extend((error["message"], error["fix"]) for error in e["errors"])
+            fields = "".join(f"<dt>{escape(k)}</dt><dd>{escape(v)}</dd>" for k, v in details if v)
+            rows.append(
+                f'<li><details data-element="{eid}" id="{eid}" data-pin="{mid}"><summary><span class="row-number">{n:02}</span>'
+                f'<span><strong>{escape(name)}</strong><small>{escape(e["tip"])}</small></span><span class="chev" aria-hidden="true"></span></summary>'
+                f'<div class="control-detail"><div class="inline-crop">{self.crop(file, [(n, anchor)], compact=True)}</div>'
+                f'<p class="tags">{badge} · {"You fill this" if entry["author"] == "user" else "Studio fills this"}</p>'
+                f'<dl>{fields}</dl><p class="source-link">{views.sources(e["sources"], status["capture_revision"], True)}</p>'
+                '<button type="button" class="back-shot">Back to screenshot ↑</button></div></details></li>'
+            )
+        return (
+            '<a hidden class="lab-return"></a><p class="kicker ink">Studio screens / CRUD</p>'
+            '<h1 tabindex="-1">Step 1: Project Kickoff</h1><p class="lede">Choose the app type, runtime and folders for your project.</p>'
+            '<div class="inspect"><div class="scene"><div class="frame-head"><strong>Project Kickoff</strong>'
+            f'<button type="button" data-zoom="assets/screens/{file}">View full size ↗</button></div><div class="overview">'
+            f'<img width="2880" height="1800" alt="Studio Project Kickoff, with project settings and the Knowledge Assist switch." src="assets/screens/{file}">'
+            f'{"".join(marks)}</div><button type="button" class="thumb-open" data-zoom="assets/screens/{file}">Open screenshot</button>'
+            '<p class="scene-note">Select a number to inspect its control.</p></div>'
+            '<div class="control-pane"><h2>Controls on this screen</h2><ol class="control-list">'
+            + "".join(rows)
+            + "</ol></div></div>"
+            f"<h2>Before you start</h2><p>{escape(screen['before'])}</p>{views.callout('Data handling', pages['privacy'], True, warning=True)}"
+            f"<h2>Done when</h2><p>{escape(screen['done'])}</p><h2>Common mistakes</h2>{views.bullet([escape(m) for m in screen['mistakes']], True)}"
+            '<p><a href="lab-1.html#step-7">Lab 1 · Set the project paths</a> · <a href="lab-2.html#step-1">Lab 2 · Start a project</a></p>'
+            '<p>Screens from Studio after v5.0.0. In v5.0.0, only the brand panel looks different. <a href="#versions">Test status</a></p>'
+            + views.screen_rail(key, self.screens)
+        )

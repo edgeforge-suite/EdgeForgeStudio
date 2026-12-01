@@ -19,14 +19,16 @@ In the commands below, substitute your own values for the double-braced names. U
 | Name | Meaning | Default |
 | --- | --- | --- |
 | PLATFORM | Your platform. Changes the platform-specific fixes. Commands are the same on both. | mac |
-| WORKDIR | Folder for your checkouts. The full path, starting with /. Step 3 clones the Engine and Studio into it. Tip: echo $HOME prints your home folder. | Set this value |
+| WORKDIR | Folder for your checkouts. Use the suggested folder, a full path, or a path starting with ~/. | $HOME/edgeforge |
 | STUDIO_PORT | Studio port. Where Studio listens on this machine only. Change it if 8080 is taken. | 8080 |
 | STATE_DIR | Studio state folder. Printed in step 5. Copy it exactly. The guide builds commands from it, never a delete command. | Set this value |
 | APP_PORT | App port. Shown by Studio in step 9. This is the generated app's port, not Studio's. | Set this value |
+| WORKSPACE_NAME | Session folder name. Paste the single folder name printed by ls in step 7. | Set this value |
 
 - ENGINE_DIR = {{WORKDIR}}/EdgeForge
 - STUDIO_DIR = {{WORKDIR}}/EdgeForgeStudio
 - SAMPLE_PROJECT = {{STUDIO_DIR}}/docs/sample-packs/fs-account-servicing/project/fs-account-servicing.edgeforge-project.json
+- OUTPUT_DIR = {{STATE_DIR}}/workspaces/{{WORKSPACE_NAME}}/output
 
 A checkpoint records your own observation.
 
@@ -54,7 +56,7 @@ mvn --version
 
 - An older Java or Maven — Install JDK 17 and Maven 3.9 or later. Lab 1 uses the Java 17 profile.
 
-[Studio workspace](shared-shell.md) · [docs/newcomer-journey.md:41](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/docs/newcomer-journey.md#L41)
+[docs/newcomer-journey.md:41](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/docs/newcomer-journey.md#L41)
 
 <a id="step-2"></a>
 
@@ -77,13 +79,13 @@ curl -sSI -o /dev/null -w 'Maven Central: HTTP %{http_code}\n' --max-time 20 htt
 
 - `HTTP 403` or `HTTP 407` — A proxy refused the request or wants you to sign in. Set up pip and Maven for your organization's proxy or mirror, or ask your network team.
 
-[Studio workspace](shared-shell.md) · [docs/newcomer-journey.md:20](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/docs/newcomer-journey.md#L20)
+[docs/newcomer-journey.md:20](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/docs/newcomer-journey.md#L20)
 
 <a id="step-3"></a>
 
 ## 3. Get the Engine and Studio at v5.0.0
 
-Clone both into your checkouts folder at the `v5.0.0` tag, then check the tags. The Knowledge Server, Docker and a database server are not needed.
+The commands create the checkouts folder if needed and clone both projects at the `v5.0.0` tag. Keep the default folder or edit it under **Your values**. Check both tags afterward.
 
 **Any terminal**
 
@@ -113,7 +115,7 @@ git -C {{STUDIO_DIR}} describe --tags --exact-match
 
 - `mkdir` or `cd` fails — The box stopped before cloning anything. In Setup, use a full path to a folder you can write to.
 
-[Studio workspace](shared-shell.md) · [docs/newcomer-journey.md:16](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/docs/newcomer-journey.md#L16)
+[docs/newcomer-journey.md:16](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/docs/newcomer-journey.md#L16)
 
 <a id="step-4"></a>
 
@@ -157,7 +159,7 @@ cd {{ENGINE_DIR}} &&
 
 - `python3.11 -m venv` fails — mac: Reinstall Python 3.11 from a full installer, then repeat this step. · linux: Install the venv module for Python 3.11 (on Debian and Ubuntu, the `python3.11-venv` package), then repeat this step.
 
-[Studio workspace](shared-shell.md) · [docs/newcomer-journey.md:26](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/docs/newcomer-journey.md#L26)
+[docs/newcomer-journey.md:26](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/docs/newcomer-journey.md#L26)
 
 <a id="step-5"></a>
 
@@ -179,9 +181,11 @@ echo "$EDGEFORGE_STUDIO_STATE_DIR" &&
 .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port {{STUDIO_PORT}}
 ```
 
+Keep the folder path printed before Studio starts. Use it for STATE_DIR in steps 7 and 11.
+
 Inside a Linux Docker container, use a fresh writable state folder under the configured Docker output root. With the default root, create the temporary directory with `mktemp -d /workspace/data/GeneratedApps/guide-XXXXXX` before adding `/studio-state`. Keep the Step 1 Output Path inside the resulting session workspace.
 
-**You should see** A line ending `Uvicorn running on http://127.0.0.1:{{STUDIO_PORT}} (Press CTRL+C to quit)`. Copy the folder printed by `echo` into Setup as the Studio state folder.
+**You should see** Terminal 1 prints the state folder, then `Uvicorn running on http://127.0.0.1:{{STUDIO_PORT}}`. Leave this terminal open.
 
 **If not**
 
@@ -191,13 +195,19 @@ Inside a Linux Docker container, use a fresh writable state folder under the con
 
 - `cd` reports `no such file or directory` — The box stopped before starting anything. Check the checkouts folder in Setup, and that step 3 finished.
 
-[Studio workspace](shared-shell.md) · [docs/newcomer-journey.md:49](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/docs/newcomer-journey.md#L49)
+[docs/newcomer-journey.md:49](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/docs/newcomer-journey.md#L49)
 
 <a id="step-6"></a>
 
 ## 6. Open the sample project
 
 Open http://127.0.0.1:{{STUDIO_PORT}} in one browser window. Choose **Open Project** and pick this file:
+
+**Look for this**
+
+1. **Open Project** — Choose Open Project and select the Account project file.
+
+[Full screenshot 1](../assets/screens/shared-shell-workspace-1.webp)
 
 **File to open**
 
@@ -217,17 +227,25 @@ Open http://127.0.0.1:{{STUDIO_PORT}} in one browser window. Choose **Open Proje
 
 <a id="step-7"></a>
 
-## 7. Fill in Studio's Step 1
+## 7. Set the project paths
 
-In Studio's Step 1, choose the profile `springboot-legacy-compatible` (Java 17 with a built-in database), set the Engine path below, and keep Knowledge Assist off.
+In Studio, set Target Profile, EdgeForge Local Repo Path and Output Path. Keep Knowledge Assist off.
 
-The output must go inside this session's workspace. To find it, open a **second terminal**: it needs the state folder again, because terminals don't share variables.
+**Look for this**
+
+1. **Target Profile** — Choose springboot-legacy-compatible for Java 17 and H2.
+2. **EdgeForge Local Repo Path** — Paste the path to your Engine checkout.
+3. **Output Path** — Paste the Output Path calculated below, then choose Save & Continue.
+
+[Full screenshot 1](../assets/screens/crud-project-setup-settings-1.webp)
 
 **Engine path for Step 1**
 
 ```text
 {{ENGINE_DIR}}
 ```
+
+Open a second terminal. List the workspace that Studio created when you opened the project.
 
 **Terminal 2**
 
@@ -236,7 +254,15 @@ export EDGEFORGE_STUDIO_STATE_DIR={{STATE_DIR}} &&
 ls "$EDGEFORGE_STUDIO_STATE_DIR/workspaces"
 ```
 
-Set Step 1 **Output Path** to the folder `ls` listed, inside `workspaces`, plus `/output`. Don't point it at another session or a source checkout. Save Step 1.
+**Output Path for Step 1**
+
+```text
+{{OUTPUT_DIR}}
+```
+
+Use the one folder name printed by ls for WORKSPACE_NAME. Your full Output Path is STATE_DIR/workspaces/WORKSPACE_NAME/output.
+
+Choose **Save & Continue** in Studio.
 
 **You should see** Step 1 saves without an error.
 
@@ -246,7 +272,7 @@ Set Step 1 **Output Path** to the folder `ls` listed, inside `workspaces`, plus 
 
 - The output path is rejected — It must be inside this session's workspace folder: `{{STATE_DIR}}/workspaces/<listed folder>/output`.
 
-- `ls` says `No such file or directory` — Terminal 2 has the wrong state folder. Check that Setup matches what step 5 printed.
+- `ls` says `No such file or directory` — Check the folder entered in step 5 against the path printed in terminal 1.
 
 [Step 1: Project Kickoff](crud-project-setup.md) · [docs/newcomer-journey.md:62](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/docs/newcomer-journey.md#L62)
 
@@ -257,6 +283,13 @@ Set Step 1 **Output Path** to the folder `ls` listed, inside `workspaces`, plus 
 Look through Studio's Steps 2–7: the `Account` entity, the `createAccount` operation, explicit request and response mappings, the staging handoff, the end-of-day file contract and the allowed-status rule.
 
 In Step 3, keep only `createAccount` selected. If you change the selection, choose **Save Selection** before leaving.
+
+**Look for this**
+
+1. **createAccount** — Keep only createAccount selected.
+2. **Save Selection →** — Save Selection if you changed the selected operations.
+
+[Full screenshot 1](../assets/screens/crud-entity-model-scope-2.webp)
 
 **You should see** Each step shows what is listed above, and Step 3 has only `createAccount` selected.
 
@@ -270,9 +303,21 @@ In Step 3, keep only `createAccount` selected. If you change the selection, choo
 
 ## 9. Generate, build and run
 
-In Step 8 choose **Write to Disk**, **Validate Package**, **Generate App**, **Build**, then **Run**. Wait for the Local app base URL. Studio’s Build skips generated tests.
+Complete the five actions in order. Studio’s Build skips the generated tests.
 
-**You should see** Studio shows a running address: `http://127.0.0.1:` and a port. That is the app's port, not Studio's. Copy it into Setup as the App port.
+**Look for this**
+
+1. **Write to Disk** — Write the package to disk.
+2. **Validate Package** — Validate the exported package.
+3. **Generate App** — Generate the application with the Engine.
+4. **Build** — Build the generated application.
+5. **Run** — Choose Run and wait for the Local app base URL.
+
+[Full screenshot 1](../assets/screens/crud-export-build-run-package-1.webp) · [Full screenshot 2](../assets/screens/crud-export-build-run-package-2.webp) · [Full screenshot 3](../assets/screens/crud-export-build-run-built-1.webp)
+
+Read APP_PORT from the Local app base URL and use it in steps 10 and 11.
+
+**You should see** Studio displays the Local app base URL. You will use its port to call the generated app.
 
 **If not**
 
@@ -308,7 +353,7 @@ curl -i http://127.0.0.1:{{APP_PORT}}/accounts/ACCT-MISSING
 
 - Every request gets an HTML page or 404 — You may be calling Studio (port {{STUDIO_PORT}}). Use the app's port from step 9.
 
-[Step 8: Export Package & Run Generated App](crud-export-build-run.md) · [docs/newcomer-journey.md:82](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/docs/newcomer-journey.md#L82)
+[docs/newcomer-journey.md:82](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/docs/newcomer-journey.md#L82)
 
 <a id="step-11"></a>
 

@@ -97,7 +97,7 @@ Use a writable directory for the exported package. With regeneration preview ena
 | Property | Details |
 | --- | --- |
 | Control | field |
-| What to enter | Local directory path |
+| What to enter | Choose a local folder. In Lab 1, use the output folder inside the session workspace. |
 | Example | /tmp/guide-demo/workspaces/SESSION/output |
 | Effect | Sets the local destination for the package and generated app. |
 
@@ -122,11 +122,11 @@ Point Studio at the Engine checkout with its own installed Python environment.
 
 <a id="crud-project-setup--project-setup.knowledge-assist"></a>
 
-### 7. Off
+### 7. Knowledge Assist switch (shows “Off”)
 
 Optional · You fill this
 
-Leave the switch off for the screen tours and Account labs.
+The switch shows “Off” in the Account walkthrough.
 
 | Property | Details |
 | --- | --- |
@@ -148,9 +148,9 @@ Save the project settings and open the first contract screen.
 | Property | Details |
 | --- | --- |
 | Control | button |
-| What to enter | Activate this control. |
+| What to enter | Choose Save & Continue when the project settings are ready. |
 | Example | — |
-| Effect | Sets project identity and runtime configuration for app-definition.yaml. |
+| Effect | Saves Step 1 and opens the first contract screen. |
 
 [app/templates/step1_project.html:193](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step1_project.html#L193)
 

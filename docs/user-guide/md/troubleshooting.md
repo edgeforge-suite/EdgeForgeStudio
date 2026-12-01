@@ -27,7 +27,7 @@
 | A different app name | Another file was chosen. Open the file named above. | [Step 6](lab-1.md#step-6) |
 | The Java 21 / PostgreSQL profile is still selected | The sample's default is Java 21 with PostgreSQL. Choose `springboot-legacy-compatible`. | [Step 7](lab-1.md#step-7) |
 | The output path is rejected | It must be inside this session's workspace folder: `{{STATE_DIR}}/workspaces/<listed folder>/output`. | [Step 7](lab-1.md#step-7) |
-| `ls` says `No such file or directory` | Terminal 2 has the wrong state folder. Check that Setup matches what step 5 printed. | [Step 7](lab-1.md#step-7) |
+| `ls` says `No such file or directory` | Check the folder entered in step 5 against the path printed in terminal 1. | [Step 7](lab-1.md#step-7) |
 | Other operations are selected in Step 3 | Clear them. This lab covers `createAccount` only; the sample's other descriptions are not tested behaviour. | [Step 8](lab-1.md#step-8) |
 | Generate can't find the Engine | Check the Engine path in Studio's Step 1. It should be `{{ENGINE_DIR}}`. | [Step 9](lab-1.md#step-9) |
 | Build fails while downloading | Maven can't download what the build needs. Step 2 only checked that Maven Central answers. Set Maven up for your organization's proxy or mirror, or ask your network team. | [Step 9](lab-1.md#step-9) |

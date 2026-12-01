@@ -11,7 +11,9 @@ from html import escape
 from pathlib import Path
 
 import checks
+import illustrations
 import lab_render
+import shell
 import views as v
 
 HERE = Path(__file__).resolve().parent
@@ -37,11 +39,11 @@ def document(title, body, entries, marker_css, config=None):
     style += (src / "reference.css").read_text() + "\n" + "\n".join(marker_css)
     scripts = [(src / "navigation.js").read_text()]
     data = {"search-index": json_html(entries)}
-    reset = ""
+    style += (src / "suite.css").read_text()
     if config is not None:
         scripts.append((src / "guide.js").read_text())
         data["guide-config"] = config
-        reset = lab_render.RESET
+
     js_hashes = " ".join("'" + digest(t) + "'" for t in [*scripts, *data.values()])
     policy = (
         f"default-src 'none'; script-src {js_hashes}; style-src '{digest(style)}'; "
@@ -54,20 +56,8 @@ def document(title, body, entries, marker_css, config=None):
         (ROOT / "app/templates/base.html").read_text(),
         re.S,
     )[0]
-    top = (
-        f'<a class="skip" href="#main">Skip to content</a><nav class="guide-bar" aria-label="Guide"><div>'
-        f'<a class="guide-brand" href="index.html#home">{mark}<span>Edge<em>Forge</em> Studio Guide</span></a>'
-        '<a href="index.html#screens">Screens</a><a href="index.html#versions">Test status</a>'
-        '<form id="search-form" role="search"><label class="sr-only" for="q">Search the guide</label>'
-        '<input id="q" type="search" placeholder="Search the guide" required><button>Search</button></form>'
-        f"{reset}</div></nav>"
-    )
-    foot = (
-        '<footer class="guide-footer"><a href="index.html#home">Guide home</a>'
-        '<a href="index.html#troubleshooting">Troubleshooting</a>'
-        '<button class="print-button" type="button" data-print>Print this page</button></footer>'
-        '<div class="sr-only" role="status" id="guide-status"></div><div class="sr-only" role="status" id="announce"></div>'
-    )
+    top = shell.header(mark)
+    foot = shell.footer()
     blobs = "".join(
         f'<script id="{k}" type="application/json">{d}</script>' for k, d in data.items()
     )
@@ -80,15 +70,29 @@ def document(title, body, entries, marker_css, config=None):
     )
 
 
+def lab_status(lab, runs):
+    passed = []
+    for run in runs:
+        if run["lab"] != lab or run["result"].lower() != "passed":
+            continue
+        platform = run["platform"]
+        name = platform.split(" (")[0].split(",")[0].replace("Debian GNU/Linux", "Debian")
+        if ", Docker," in platform:
+            name += " in Docker"
+        if name not in passed:
+            passed.append(name)
+    return "Tested on " + " and on ".join(passed) + "." if passed else "No passing run recorded."
+
+
 def lab_screen(key, n, screens):
     ref = f"{key}#step-{n}"
     return next(
         (k for k, s in screens.items() if ref in s["lab_steps"]),
-        "shared/shell" if n <= 6 else "crud/export-build-run",
+        "crud/export-build-run" if (key, n) == ("lab-1", 11) else None,
     )
 
 
-def lab_md(key, lab, pages, citations, status, screens):
+def lab_md(key, lab, pages, citations, status, screens, looks, art):
     info = lab["lab"]
     text = [
         "# " + info["title"],
@@ -111,6 +115,8 @@ def lab_md(key, lab, pages, citations, status, screens):
     ]
     for n, step in enumerate(lab["steps"], 1):
         text.extend([f'<a id="step-{n}"></a>', f"## {n}. {step['title']}", *step["do"]])
+        if items := looks.get(key, {}).get(str(n)):
+            text.append(art.look(items, key, n, False))
         for cmd in step["commands"]:
             if cmd.get("intro"):
                 text.append(cmd["intro"])
@@ -124,6 +130,14 @@ def lab_md(key, lab, pages, citations, status, screens):
                 + "\n"
                 + fence
             )
+        if key == "lab-1" and n in (5, 7, 9):
+            text.append(
+                {
+                    5: "Keep the folder path printed before Studio starts. Use it for STATE_DIR in steps 7 and 11.",
+                    7: "Use the one folder name printed by ls for WORKSPACE_NAME. Your full Output Path is STATE_DIR/workspaces/WORKSPACE_NAME/output.",
+                    9: "Read APP_PORT from the Local app base URL and use it in steps 10 and 11.",
+                }[n]
+            )
         text.extend([*step.get("after", []), "**You should see** " + step["see"], "**If not**"])
         for issue in step["ifnot"]:
             fix = issue["fix"]
@@ -132,8 +146,7 @@ def lab_md(key, lab, pages, citations, status, screens):
             text.append("- " + issue["symptom"] + " — " + fix)
         dest = lab_screen(key, n, screens)
         text += [
-            v.mdlink(screens[dest]["title"], v.screen_url(dest, False))
-            + " · "
+            (v.mdlink(screens[dest]["title"], v.screen_url(dest, False)) + " · " if dest else "")
             + v.sources([citations[step["source"]]], status["capture_revision"], False)
         ]
     text += ["## What you learned", info["learned"]]
@@ -174,9 +187,12 @@ def build():
     checks.validate(labs, catalog, hotspots, pages, status, citations)
     screens, images = catalog["screens"], hotspots["images"]
     out, panels, search, css = {}, [], [], []
+    art = illustrations.Illustrations(images, screens)
+    looks = checks.load("content/look-for.json")
+    checks.validate_figures(looks, labs, images)
 
-    def add_entry(label, text, url):
-        search.append({"label": label, "text": label + " " + text, "href": url})
+    def add_entry(label, text, url, group="Screens & controls"):
+        search.append({"label": label, "text": label + ". " + text, "href": url, "group": group})
 
     def add_page(key, title, html, markdown, styled_title=False):
         h = "" if styled_title else f'<h1 tabindex="-1">{escape(title)}</h1>'
@@ -186,7 +202,8 @@ def build():
             out["md/" + key + ".md"] = (
                 f"# {title}\n\n[Guide home](../README.md)\n\n" + markdown + "\n"
             )
-        add_entry(title, re.sub("<[^>]+>", " ", html), "index.html#" + key)
+        if key in {"screens", "versions", "captures", "home"}:
+            add_entry(title, title, "index.html#" + key)
 
     def docs(html):
         a = v.link if html else v.mdlink
@@ -199,28 +216,27 @@ def build():
         )
         return v.bullet(links, html)
 
-    cards = []
+    add_page("home", "Learn Studio by running it.", shell.home(pages, art, docs(True)), None, True)
     mdhome = [
-        "# EdgeForge Studio User Guide",
-        "[Interactive guide](index.html) · [Versions and test status](md/versions.md)",
+        "# Learn Studio by running it.",
+        "[Start Lab 1: run the sample →](md/lab-1.md)",
+        "Python 3.11 · JDK 17 · Maven 3.9+ · macOS or Linux",
+        "Set up → Open the sample → Generate and call it.",
+        "[What you’ll have at the end: the running address](assets/screens/crud-export-build-run-running-1.webp)",
+        "## Already in Studio? Find a control",
+        "[Find a control in the interactive guide](index.html#search)",
     ]
-    for label, target, desc in pages["paths"]:
-        url = target + ".html" if target in labs else "#" + target
-        cards.append(
-            f'<a href="{url}"><strong>{escape(label)}</strong><span>{escape(desc)}</span></a>'
-        )
-        mdhome.append(v.mdlink(label, "md/" + target + ".md") + " — " + desc)
-    home = (
-        '<div class="home-band"><h1 tabindex="-1">EdgeForge Studio User Guide</h1>'
-        "<p>Run an Account sample, author it from contracts, or look up a control while you work in Studio.</p></div>"
-        '<div class="path-grid">'
-        + "".join(cards)
-        + "</div><h2>Related documentation</h2>"
-        + docs(True)
-        + v.paragraph(pages["a11y"], True)
+    mdhome.extend(
+        v.mdlink(label, "md/" + target + ".md") + " — " + desc
+        for label, target, desc in pages["paths"][1:]
     )
-    add_page("home", "Guide home", home, None, True)
-    mdhome.extend(["## Related documentation", docs(False), pages["a11y"]])
+    mdhome.extend(
+        [
+            "## Related documents",
+            docs(False),
+            "[Accessibility notes and test status](md/versions.md)",
+        ]
+    )
     out["README.md"] = "\n\n".join(mdhome) + "\n"
 
     def screen_list(html):
@@ -261,12 +277,20 @@ def build():
         return "\n\n".join(chunks)
 
     add_page("screens", "Studio screens", screen_list(True), screen_list(False))
+    lab_links = [
+        v.link(lab["lab"]["title"], key + ".html") + " — " + escape(lab["lab"]["goal"])
+        for key, lab in labs.items()
+    ]
+    add_page("labs", "Labs", v.bullet(lab_links, True), None)
     for k, s in screens.items():
         args = (k, s, pages, status, images, screens, css)
-        add_page(v.slug(k), s["title"], v.screen(*args, True), v.screen(*args, False))
+        kickoff = k == "crud/project-setup"
+        rendered = art.kickoff(k, s, status, pages) if kickoff else v.screen(*args, True)
+        add_page(v.slug(k), s["title"], rendered, v.screen(*args, False), kickoff)
+        add_entry(s["title"], s["purpose"], "index.html#" + v.slug(k))
         for e in s["elements"]:
             add_entry(
-                s["title"] + " · " + e["label"],
+                e.get("name", e["label"]) + " · " + s["title"],
                 e["tip"] + " " + e["effect"],
                 "index.html#" + v.slug(k) + "--" + e["id"],
             )
@@ -291,14 +315,16 @@ def build():
     add_page(
         "search",
         "Search results",
-        '<p id="result-count"></p><ul id="results" class="search-results"></ul>',
+        '<p class="search-intro">Find a lab step, Studio control or fix.</p>'
+        + shell.search_form("search-again", "Search the guide", "results-q")
+        + '<p id="result-count"></p><div id="results" class="search-results"></div>',
         None,
     )
     for key, lab in labs.items():
-        add_entry(lab["lab"]["title"], lab["lab"]["goal"], key + ".html")
+        add_entry(lab["lab"]["title"], lab["lab"]["goal"], key + ".html", "Lab steps")
         for n, step in enumerate(lab["steps"], 1):
             add_entry(
-                lab["lab"]["title"] + " · " + step["title"],
+                "Lab {} · Step {} · {}".format(lab["lab"]["number"], n, step["title"]),
                 " ".join(
                     [
                         *step["do"],
@@ -307,18 +333,34 @@ def build():
                     ]
                 ),
                 f"{key}.html#step-{n}",
+                "Lab steps",
             )
+            for i, issue in enumerate(step["ifnot"], 1):
+                fix = issue["fix"]
+                if isinstance(fix, dict):
+                    fix = " ".join(fix.values())
+                add_entry(
+                    issue["symptom"].replace(chr(96), ""),
+                    fix.replace(chr(96), ""),
+                    f"{key}.html#fix-{n}-{i}",
+                    "Troubleshooting",
+                )
     out["index.html"] = document(
         "Guide home",
         '<main id="main" class="guide-wrap">' + "\n".join(panels) + "</main>",
         search,
-        css,
+        css + art.css,
     )
     for key, lab in labs.items():
 
         def screen_link(n, lab_id=key):
             dest = lab_screen(lab_id, n, screens)
-            return v.link(screens[dest]["title"], "index.html#" + v.slug(dest))
+            if not dest or str(n) in looks.get(lab_id, {}):
+                return ""
+            return (
+                v.link(screens[dest]["title"], f"index.html?from={lab_id}-step-{n}#" + v.slug(dest))
+                + " · "
+            )
 
         def source_link(ref):
             return v.sources([citations[ref]], status["capture_revision"], True)
@@ -329,15 +371,12 @@ def build():
             screen_link,
             source_link,
             extra,
-            " · ".join(
-                run["platform"].split(",")[0] + " " + run["result"].lower()
-                for run in status["runs"]
-                if run["lab"] == key
-            )
-            + ". See Test status for the tested tools and revisions.",
+            lab_status(key, status["runs"]),
+            looks.get(key, {}),
+            art,
         )
-        out[key + ".html"] = document(lab["lab"]["title"], body, [], [], config)
-        out["md/" + key + ".md"] = lab_md(key, lab, pages, citations, status, screens)
+        out[key + ".html"] = document(lab["lab"]["title"], body, [], art.css, config)
+        out["md/" + key + ".md"] = lab_md(key, lab, pages, citations, status, screens, looks, art)
     checks.parity(out, labs, screens)
     return out
 

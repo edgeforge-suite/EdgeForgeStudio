@@ -6,9 +6,10 @@ import json
 import re
 
 import labcheck
+import shell
 
 
-def render(data, screen_link, source_link, extra, status):
+def render(data, screen_link, source_link, extra, status, looks, art):
     LAB, SETUP, DERIVED, NAMES, STEPS = (
         data[k] for k in ("lab", "setup", "derived", "names", "steps")
     )
@@ -73,26 +74,76 @@ def render(data, screen_link, source_link, extra, status):
             )
         )
 
+    def value_field(key, label, hint, placeholder):
+        return (
+            f'<div class="step-inline"><label for="inline-{key}">{label}</label>'
+            f'<input id="inline-{key}" data-bind="{key}" aria-describedby="hint-{key} err-{key}" '
+            f'placeholder="{placeholder}" autocomplete="off" spellcheck="false"><small id="hint-{key}">{hint}</small>'
+            f'<small role="alert" id="err-{key}"></small></div>'
+        )
+
     def step_html(n, st):
         causes = "".join(
-            '<li><p class="symptom">%s</p><p class="fix">%s</p>%s</li>'
+            '<li id="fix-%d-%d"><p class="symptom">%s</p><p class="fix">%s</p>%s</li>'
             % (
+                n,
+                ci,
                 inline(c["symptom"]),
                 fix_html(c["fix"]),
                 (
-                    '<button type="button" class="goto" data-goto="%s" hidden>Change it in Setup</button>'
+                    '<button type="button" class="goto" data-goto="%s" hidden>Edit this value</button>'
                     % c["action"]
                 )
                 if c.get("action")
                 else "",
             )
-            for c in st["ifnot"]
+            for ci, c in enumerate(st["ifnot"], 1)
         )
-        cmds = "".join(command_html(n, i, c) for i, c in enumerate(st["commands"]))
+        boxes = [command_html(n, i, c) for i, c in enumerate(st["commands"])]
+        after = "".join("<p>%s</p>" % inline(p) for p in st.get("after", []))
+        figure = art.look(looks[str(n)], LAB["id"], n) if str(n) in looks else ""
+        if LAB["id"] == "lab-1":
+            if n == 5:
+                boxes.append(
+                    value_field(
+                        "STATE_DIR",
+                        "Paste the folder Studio printed",
+                        "Used in steps 7 and 11.",
+                        "/tmp/…/studio-state",
+                    )
+                )
+                after = f'<details class="docker-note"><summary>Running Studio inside Docker?</summary>{after}</details>'
+            elif n == 7:
+                boxes.insert(
+                    -1,
+                    value_field(
+                        "WORKSPACE_NAME",
+                        "Paste the folder name ls printed",
+                        "The Output Path below uses this folder inside your Studio session.",
+                        "Session folder name",
+                    ),
+                )
+            elif n == 9:
+                boxes.append(
+                    value_field(
+                        "APP_PORT",
+                        "Paste the Local app base URL",
+                        "The port fills the commands in steps 10 and 11.",
+                        "http://127.0.0.1:18080",
+                    )
+                )
+        if LAB["id"] == "lab-1" and n == 7:
+            # The figure has Copy buttons. Keep the standalone values available in reading order.
+            boxes[0] = (
+                '<details class="value-alternative"><summary>Show the Engine path as text</summary>'
+                + boxes[0]
+                + "</details>"
+            )
+        cmds = figure + "".join(boxes)
         return (
             '<li class="step" id="step-%d" data-step="%d">'
             '<div class="step-head"><span class="step-num" aria-hidden="true">%d</span>'
-            '<h3 tabindex="-1"><span class="sr-only">Step %d of %d: </span>%s</h3>'
+            '<div><p class="step-ordinal">Step %d · %s</p><h3 tabindex="-1"><span class="sr-only">Step %d of %d: </span>%s</h3></div>'
             '<span class="seen-badge" hidden>Marked as seen · your note</span></div>'
             '<div class="step-body">%s%s%s'
             '<div class="see"><span class="see-label">You should see</span><p>%s</p></div>'
@@ -102,18 +153,20 @@ def render(data, screen_link, source_link, extra, status):
             "</div>"
             '<div class="ifnot" id="ifnot-%d"><span class="see-label">If not</span><ul>%s</ul></div>'
             '<p class="cleared" role="note" hidden></p>'
-            '<p class="src">%s · %s</p>'
+            '<p class="src">%s%s</p>'
             "</div></li>"
             % (
                 n,
                 n,
                 n,
                 n,
+                esc(LAB["track"]),
+                n,
                 len(STEPS),
                 inline(st["title"]),
                 "".join("<p>%s</p>" % inline(p) for p in st["do"]),
                 cmds,
-                "".join("<p>%s</p>" % inline(p) for p in st.get("after", [])),
+                after,
                 inline(st["see"]),
                 n,
                 n,
@@ -248,18 +301,18 @@ def render(data, screen_link, source_link, extra, status):
     </div>
   </div>
 </section>
-<div class="wrap body">
+{layout}<div class="wrap body">
   <section aria-labelledby="before-h" class="card">
     <h2 id="before-h">Before you start</h2>
     <ul class="bullets">{before}</ul>
   </section>
-  <section aria-labelledby="setup-h" class="card setup" id="setup">
-    <h2 id="setup-h">Setup: your values</h2>
+  <details class="card setup" id="setup">
+    <summary>Your values</summary>
     <p class="nojs">The interactive setup needs JavaScript. The commands below use these names instead:</p>
     <ul class="nojs legend">{legend}</ul>
     <form class="fields" hidden novalidate>{rows}</form>
-    <p class="store" id="store-status" role="status"></p>
-  </section>
+    <p class="store" id="store-status" role="status"></p>{reset}
+  </details>
   <section aria-labelledby="progress-h" class="progress" hidden>
     <h2 id="progress-h" class="sr-only">Your progress</h2>
     <p><span class="prog-text"></span> <a class="resume" href="#step-1">Resume at step 1</a></p>
@@ -272,13 +325,16 @@ def render(data, screen_link, source_link, extra, status):
     <h2 id="done-h">What you learned</h2>
     <p>{learned}</p>{extra}
   </section>
-</div>
+</div>{layout_end}
 </main>""".format(
         num=LAB["number"],
         track=esc(LAB["track"]),
         title=esc(LAB["title"]),
         goal=esc(LAB["goal"]),
         tested=esc(status),
+        layout=('<div class="lab-layout">' + shell.lab_nav(STEPS)) if LAB["id"] == "lab-1" else "",
+        layout_end="</div>" if LAB["id"] == "lab-1" else "",
+        reset=RESET,
         before=before,
         legend=legend,
         rows="".join(rows),
@@ -286,6 +342,11 @@ def render(data, screen_link, source_link, extra, status):
         learned=esc(LAB["learned"]),
         extra=extra,
     )
+    if LAB["id"] == "lab-2":
+        body = body.replace(
+            '<details class="card setup" id="setup">',
+            '<details open class="card setup" id="setup">',
+        )
     return body, config
 
 

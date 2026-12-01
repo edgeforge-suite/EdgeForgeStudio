@@ -31,9 +31,15 @@
       if (!/^\d{1,5}$/.test(v) || +v < 1024 || +v > 65535) return { ok: false, msg: 'Use a port number from 1024 to 65535.' };
       return { ok: true, v: String(+v) };
     }
-    if (v.charAt(0) !== '/') return { ok: false, msg: 'Use the full path, starting with /. Tip: echo $HOME prints your home folder.' };
+    if (s.kind === 'folder') {
+      return v !== '.' && v !== '..' && !/[\\/]/.test(v) && v.length <= 255
+        ? {ok:true,v:v} : {ok:false,msg:'Paste one folder name, without a slash.'};
+    }
+    if (!(v.startsWith('/') || v.startsWith('~/') || v.startsWith('$HOME/')))
+      return {ok:false,msg:'Use a full path beginning with / or ~/.'};
     if (v.length > 300) return { ok: false, msg: 'This path is too long.' };
-    if (v.length > 1) v = v.replace(/\/+$/, '');
+    if (v.startsWith('/')) v = v.replace(/\/+$/, '') || '/';
+    else if (v !== '~/' && v !== '$HOME/') v = v.replace(/\/+$/, '');
     return { ok: true, v: v };
   }
 
@@ -88,6 +94,15 @@
   }
   function shq(v) { return /^[A-Za-z0-9_@%+=:,.\/-]+$/.test(v) ? v : "'" + v.replace(/'/g, "'\\''") + "'"; }
 
+  function pathText(v, shell) {
+    if (v.startsWith('~/') || v.startsWith('$HOME/')) {
+      var typedHome=v.startsWith('~/'), tail=v.slice(typedHome ? 2 : 6);
+      if (!shell) return '~/'+tail;
+      var escaped="'"+tail.replace(/'/g,"'\\''")+"'";
+      return '"$HOME"/'+(typedHome ? escaped : shq(tail));
+    }
+    return shell ? shq(v) : v;
+  }
   function fillCommand(pre) {
     var tpl = pre.getAttribute('data-tpl'), shell = pre.getAttribute('data-mode') === 'shell';
     var code = pre.querySelector('code'), missing = [], last = 0, m, re = tokens();
@@ -95,19 +110,39 @@
     while ((m = re.exec(tpl))) {
       code.appendChild(doc.createTextNode(tpl.slice(last, m.index)));
       var v = resolve(m[1]), span = doc.createElement('span');
-      if (v) { span.className = 'val'; span.textContent = shell && isPath(m[1]) ? shq(v) : v; }
+      if (v) { span.className = 'val'; span.textContent = isPath(m[1]) ? pathText(v,shell) : v; }
       else { span.className = 'ph'; span.textContent = m[1]; if (missing.indexOf(m[1]) < 0) missing.push(m[1]); }
       code.appendChild(span);
       last = re.lastIndex;
     }
     code.appendChild(doc.createTextNode(tpl.slice(last)));
     pre.setAttribute('data-missing', missing.join(' '));
+    $$('button[data-copy="'+pre.id+'"]').forEach(button=>button.disabled=missing.length>0);
     var note = pre.parentNode.querySelector('.unset-note');
     if (missing.length) {
       if (!note) { note = doc.createElement('p'); note.className = 'unset-note'; pre.parentNode.appendChild(note); }
       var need = [];
-      missing.forEach(function (k) { baseKeys(k).forEach(function (b) { if (!state.values[b] && need.indexOf(LABEL[b]) < 0) need.push(LABEL[b]); }); });
-      note.textContent = 'Not filled in yet: ' + missing.join(', ') + '. Set ' + need.map(function (l) { return '\u201c' + l + '\u201d'; }).join(' and ') + ' in Setup.';
+      missing.forEach(key => {
+        baseKeys(key).forEach(base => {
+          if (!state.values[base] && !need.includes(base)) need.push(base);
+        });
+      });
+      note.replaceChildren('Enter ');
+      need.forEach((key, index) => {
+        if (index) note.append(' and ');
+        const field = doc.querySelector('#inline-' + key) || doc.getElementById('setup-' + key);
+        const link = doc.createElement('a');
+        link.href = '#' + field.id;
+        const step = field.closest('[data-step]');
+        link.textContent = LABEL[key] + (step ? ' in step ' + step.dataset.step : ' in Your values');
+        link.addEventListener('click', () => {
+          const disclosure = field.closest('details');
+          if (disclosure) disclosure.open = true;
+          field.focus();
+        });
+        note.append(link);
+      });
+      note.append('.');
     } else if (note) note.parentNode.removeChild(note);
   }
   function fillAll() {
@@ -115,8 +150,19 @@
     $$('span[data-ph]').forEach(function (s) {
       if (s.closest('pre')) return;
       var v = resolve(s.getAttribute('data-ph'));
-      s.textContent = v || s.getAttribute('data-ph');
+      s.textContent = v ? pathText(v,false) : s.getAttribute('data-ph');
       s.className = v ? 'ph set' : 'ph';
+    });
+    $$('[data-bind]').forEach(function(el) {
+      if(el===doc.activeElement)return;
+      var key=el.dataset.bind, value=state.values[key] || '';
+      el.value=key==='APP_PORT' && value ? 'http://127.0.0.1:'+value : value;
+    });
+    $$('[data-derived]').forEach(function(box) {
+      const value=resolve(box.dataset.derived), code=box.querySelector('code');
+      code.hidden=!value;code.textContent=value?pathText(value,false):'';
+      box.querySelector('button').hidden=!value;
+      if(box.querySelector('a'))box.querySelector('a').hidden=!!value;
     });
     var plat = state.values.PLATFORM;
     $$('.plat').forEach(function (p) { p.hidden = p.getAttribute('data-plat') !== plat; });
@@ -165,6 +211,9 @@
     li.classList.toggle('is-seen', on);
     p.seen.setAttribute('aria-pressed', on ? 'true' : 'false');
     p.badge.hidden = !on;
+    var jump=doc.querySelector('[data-jump="'+p.n+'"]');
+    if(jump)jump.classList.toggle('seen',on);
+    li.toggleAttribute('data-folded',on && !!doc.querySelector('[data-collapse]:checked'));
   }
   var progText = doc.querySelector('.prog-text'), resume = doc.querySelector('.resume');
   function paintProgress() {
@@ -195,12 +244,17 @@
     });
     paintStep(li);
   });
-  $$('button.copy').forEach(function (b) { b.hidden = false; b.addEventListener('click', function () { copy(b); }); });
+  $$('button[data-copy]').forEach(function (b) { b.hidden = false; b.addEventListener('click', function () { copy(b); }); });
   $$('button.goto').forEach(function (b) {
     b.hidden = false;
     b.addEventListener('click', function () {
-      var key = b.getAttribute('data-goto'), input = doc.getElementById('setup-' + key);
-      input.scrollIntoView({ block: 'center' }); input.focus(); input.select();
+      var key = b.getAttribute('data-goto');
+      const input = doc.getElementById('inline-' + key) || doc.getElementById('setup-' + key);
+      const disclosure = input.closest('details');
+      if (disclosure) disclosure.open = true;
+      input.scrollIntoView({block:'center'});
+      input.focus();
+      input.select();
       announce('Change ' + LABEL[key] + ' here. Changing it clears your notes on the steps that use it or build on one that does.');
     });
   });
@@ -231,6 +285,10 @@
     if (input && input.type === 'text') input.value = r.v;
     if (state.values[key] === r.v) return;
     state.values[key] = r.v;
+    if(key==='STATE_DIR' && SETUP.WORKSPACE_NAME) {
+      state.values.WORKSPACE_NAME='';
+      doc.getElementById('setup-WORKSPACE_NAME').value='';
+    }
     var cleared = [];
     (cfg.clears[key] || []).forEach(function (hit) {
       var n = String(hit[0]), via = hit[1], li = doc.getElementById('step-' + n);
@@ -263,6 +321,43 @@
     }
   });
 
+  function portFromAddress(raw) {
+    if(!raw.trim())return '';
+    if(/[\u0000-\u0020\u007f]/.test(raw))return null;
+    try {
+      const url=new URL(raw);
+      if(!['http:','https:'].includes(url.protocol) || !['127.0.0.1','localhost','[::1]'].includes(url.hostname) || url.username || url.password || url.search || url.hash)return null;
+      const proxy=/^\/export\/generated-app\/(\d{1,5})\/?$/.exec(url.pathname);
+      return proxy ? proxy[1] : (url.pathname==='/' && url.port ? url.port : null);
+    } catch {return null;}
+  }
+  $$('[data-bind]').forEach(function(el) {
+    const key=el.dataset.bind, error=doc.getElementById('err-'+key);
+    function update() {
+      const raw=key==='APP_PORT'?portFromAddress(el.value):el.value;
+      const result=raw===null ? {ok:false,msg:'Paste the full local app address, including its port.'} : validate(key,raw);
+      el.setAttribute('aria-invalid',String(!result.ok));
+      error.textContent=result.ok?'':result.msg;
+      if(result.ok)apply(key,result.v);
+    }
+    el.addEventListener('input',update);
+    el.addEventListener('change',update);
+    el.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();update();}});
+  });
+  const picker=doc.querySelector('.step-picker select');
+  if(picker) {
+    const jumps=$$('[data-jump]');
+    function track() {
+      let active=steps[0];
+      for(const step of steps)if(step.getBoundingClientRect().top <= 170)active=step;
+      picker.value=active.dataset.step;
+      jumps.forEach(a=>{if(a.dataset.jump===picker.value)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');});
+    }
+    picker.addEventListener('change',()=>{location.hash='step-'+picker.value;});
+    doc.querySelector('[data-collapse]').addEventListener('change',()=>steps.forEach(paintStep));
+    window.addEventListener('scroll',track,{passive:true});
+    track();
+  }
   // ---- reset
   var wrap = doc.querySelector('.reset-wrap'), resetBtn = doc.querySelector('.reset'), confirmBox = doc.querySelector('.reset-confirm');
   wrap.hidden = false;

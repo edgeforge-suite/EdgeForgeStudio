@@ -52,9 +52,9 @@
       "kind": "path",
       "label": "Folder for your checkouts",
       "noun": "the checkouts folder",
-      "default": "",
+      "default": "$HOME/edgeforge",
       "example": "/tmp/guide-demo/checkouts",
-      "help": "The full path, starting with /. Step 3 clones the Engine and Studio into it. Tip: echo $HOME prints your home folder."
+      "help": "Use the suggested folder, a full path, or a path starting with ~/."
     },
     {
       "key": "STUDIO_PORT",
@@ -80,12 +80,21 @@
       "noun": "the app port",
       "default": "",
       "help": "Shown by Studio in step 9. This is the generated app's port, not Studio's."
+    },
+    {
+      "key": "WORKSPACE_NAME",
+      "kind": "folder",
+      "label": "Session folder name",
+      "noun": "the session folder name",
+      "default": "",
+      "help": "Paste the single folder name printed by ls in step 7."
     }
   ],
   "derived": {
     "ENGINE_DIR": "{{WORKDIR}}/EdgeForge",
     "STUDIO_DIR": "{{WORKDIR}}/EdgeForgeStudio",
-    "SAMPLE_PROJECT": "{{STUDIO_DIR}}/docs/sample-packs/fs-account-servicing/project/fs-account-servicing.edgeforge-project.json"
+    "SAMPLE_PROJECT": "{{STUDIO_DIR}}/docs/sample-packs/fs-account-servicing/project/fs-account-servicing.edgeforge-project.json",
+    "OUTPUT_DIR": "{{STATE_DIR}}/workspaces/{{WORKSPACE_NAME}}/output"
   },
   "names": {
     "WORKDIR": "your checkouts folder",
@@ -94,7 +103,9 @@
     "SAMPLE_PROJECT": "the sample project file inside your Studio checkout",
     "STUDIO_PORT": "Studio's port (8080 unless you change it)",
     "STATE_DIR": "the Studio state folder printed in step 5",
-    "APP_PORT": "the generated app's port, shown in step 9"
+    "APP_PORT": "the generated app's port, shown in step 9",
+    "WORKSPACE_NAME": "the session folder name from step 7",
+    "OUTPUT_DIR": "the full Output Path for this session"
   },
   "steps": [
     {
@@ -172,7 +183,7 @@
     {
       "title": "Get the Engine and Studio at v5.0.0",
       "do": [
-        "Clone both into your checkouts folder at the `v5.0.0` tag, then check the tags. The Knowledge Server, Docker and a database server are not needed."
+        "The commands create the checkouts folder if needed and clone both projects at the `v5.0.0` tag. Keep the default folder or edit it under **Your values**. Check both tags afterward."
       ],
       "commands": [
         {
@@ -312,7 +323,7 @@
           ]
         }
       ],
-      "see": "A line ending `Uvicorn running on http://127.0.0.1:{{STUDIO_PORT}} (Press CTRL+C to quit)`. Copy the folder printed by `echo` into Setup as the Studio state folder.",
+      "see": "Terminal 1 prints the state folder, then `Uvicorn running on http://127.0.0.1:{{STUDIO_PORT}}`. Leave this terminal open.",
       "ifnot": [
         {
           "symptom": "`Address already in use`",
@@ -381,10 +392,9 @@
       }
     },
     {
-      "title": "Fill in Studio's Step 1",
+      "title": "Set the project paths",
       "do": [
-        "In Studio's Step 1, choose the profile `springboot-legacy-compatible` (Java 17 with a built-in database), set the Engine path below, and keep Knowledge Assist off.",
-        "The output must go inside this session's workspace. To find it, open a **second terminal**: it needs the state folder again, because terminals don't share variables."
+        "In Studio, set Target Profile, EdgeForge Local Repo Path and Output Path. Keep Knowledge Assist off."
       ],
       "commands": [
         {
@@ -400,11 +410,19 @@
           "lines": [
             "export EDGEFORGE_STUDIO_STATE_DIR={{STATE_DIR}} &&",
             "ls \"$EDGEFORGE_STUDIO_STATE_DIR/workspaces\""
-          ]
+          ],
+          "intro": "Open a second terminal. List the workspace that Studio created when you opened the project."
+        },
+        {
+          "label": "Output Path for Step 1",
+          "lines": [
+            "{{OUTPUT_DIR}}"
+          ],
+          "mode": "plain"
         }
       ],
       "after": [
-        "Set Step 1 **Output Path** to the folder `ls` listed, inside `workspaces`, plus `/output`. Don't point it at another session or a source checkout. Save Step 1."
+        "Choose **Save & Continue** in Studio."
       ],
       "see": "Step 1 saves without an error.",
       "ifnot": [
@@ -418,7 +436,7 @@
         },
         {
           "symptom": "`ls` says `No such file or directory`",
-          "fix": "Terminal 2 has the wrong state folder. Check that Setup matches what step 5 printed.",
+          "fix": "Check the folder entered in step 5 against the path printed in terminal 1.",
           "action": "STATE_DIR"
         }
       ],
@@ -426,7 +444,8 @@
       "needs": {
         "values": [
           "WORKDIR",
-          "STATE_DIR"
+          "STATE_DIR",
+          "WORKSPACE_NAME"
         ],
         "steps": [
           6
@@ -458,10 +477,10 @@
     {
       "title": "Generate, build and run",
       "do": [
-        "In Step 8 choose **Write to Disk**, **Validate Package**, **Generate App**, **Build**, then **Run**. Wait for the Local app base URL. Studio’s Build skips generated tests."
+        "Complete the five actions in order. Studio’s Build skips the generated tests."
       ],
       "commands": [],
-      "see": "Studio shows a running address: `http://127.0.0.1:` and a port. That is the app's port, not Studio's. Copy it into Setup as the App port.",
+      "see": "Studio displays the Local app base URL. You will use its port to call the generated app.",
       "ifnot": [
         {
           "symptom": "Generate can't find the Engine",
