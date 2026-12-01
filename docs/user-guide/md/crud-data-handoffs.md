@@ -8,7 +8,7 @@ Describe the staging table and the fields that feed it.
 
 Select Account and save Step 3.
 
-Use synthetic or approved content only. Studio does not sanitize uploaded or pasted content. Project state and exported packages can retain the original content.
+> **Data handling** Use synthetic or approved content only. Studio does not sanitize uploaded or pasted content. Project state and exported packages can retain the original content.
 
 ## Screen tour
 

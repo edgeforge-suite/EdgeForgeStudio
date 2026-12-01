@@ -8,7 +8,7 @@ Read a reviewed OpenAPI document and inspect how its schemas were classified.
 
 Save a CRUD project in Step 1.
 
-Use synthetic or approved content only. Studio does not sanitize uploaded or pasted content. Project state and exported packages can retain the original content.
+> **Data handling** Use synthetic or approved content only. Studio does not sanitize uploaded or pasted content. Project state and exported packages can retain the original content.
 
 ## Screen tour
 

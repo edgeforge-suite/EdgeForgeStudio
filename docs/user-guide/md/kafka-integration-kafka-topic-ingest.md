@@ -8,9 +8,9 @@ Describe the consumer and one topic pair.
 
 Create a new Kafka Integration project through Step 1.
 
-No maintained sample; not lab-tested; values are illustrative.
+> **Kafka reference** No maintained sample; not lab-tested; values are illustrative.
 
-Use synthetic or approved content only. Studio does not sanitize uploaded or pasted content. Project state and exported packages can retain the original content.
+> **Data handling** Use synthetic or approved content only. Studio does not sanitize uploaded or pasted content. Project state and exported packages can retain the original content.
 
 ## Screen tour
 

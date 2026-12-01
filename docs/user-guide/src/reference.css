@@ -70,3 +70,6 @@ table.guide-table {border-collapse:collapse;width:100%;border:1px solid #b9cadb;
 }
 
 .tour summary:focus-visible {outline:2px solid #1d4ed8;outline-offset:2px}
+
+.callout {margin:12px 0;border-radius:0 6px 6px 0}
+.callout p {margin:.2em 0 0}

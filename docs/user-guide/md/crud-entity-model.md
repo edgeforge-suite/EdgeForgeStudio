@@ -8,9 +8,9 @@ Select the canonical entity, identity, operation, example bodies and field mappi
 
 Upload the Account specification or open the Account sample.
 
-Use synthetic or approved content only. Studio does not sanitize uploaded or pasted content. Project state and exported packages can retain the original content.
+> **Data handling** Use synthetic or approved content only. Studio does not sanitize uploaded or pasted content. Project state and exported packages can retain the original content.
 
-The saved Account pack embeds the upstream spec. If Phase 2 warns about a missing spec URL or path, check the Step 8 package validation result before changing the contract.
+> **Authoring note** The saved Account pack embeds the upstream spec. If Phase 2 warns about a missing spec URL or path, check the Step 8 package validation result before changing the contract.
 
 ## Screen tour
 

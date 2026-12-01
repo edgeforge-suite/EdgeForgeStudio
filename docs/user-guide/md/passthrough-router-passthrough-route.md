@@ -8,9 +8,9 @@ Select one inbound operation, route by field value and map flat payload fields.
 
 A raw inbound OpenAPI contract must be present.
 
-Use synthetic or approved content only. Studio does not sanitize uploaded or pasted content. Project state and exported packages can retain the original content.
+> **Data handling** Use synthetic or approved content only. Studio does not sanitize uploaded or pasted content. Project state and exported packages can retain the original content.
 
-After loading or reclassifying the source, check Default Target before saving. Select SPEC_CLAIMS if the selector shows its placeholder.
+> **Authoring note** After loading or reclassifying the source, check Default Target before saving. Select SPEC_CLAIMS if the selector shows its placeholder.
 
 ## Screen tour
 

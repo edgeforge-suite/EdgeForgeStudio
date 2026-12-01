@@ -8,7 +8,7 @@ Choose the project identity, runtime and output location.
 
 Use a fresh local state folder or open your synthetic project.
 
-Use synthetic or approved content only. Studio does not sanitize uploaded or pasted content. Project state and exported packages can retain the original content.
+> **Data handling** Use synthetic or approved content only. Studio does not sanitize uploaded or pasted content. Project state and exported packages can retain the original content.
 
 ## Screen tour
 

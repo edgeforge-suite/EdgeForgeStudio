@@ -8,7 +8,7 @@ Choose the delivery pattern for a saved Kafka route.
 
 Studio requires a saved named topic pair or a named router-pattern model with router configuration. Otherwise Step 3 redirects to Topic Ingest.
 
-No maintained sample; not lab-tested; values are illustrative.
+> **Kafka reference** No maintained sample; not lab-tested; values are illustrative.
 
 ## Screen tour
 
@@ -71,7 +71,7 @@ Select this pattern to configure a request-path router. Each matching row uses t
 
 <a id="kafka-integration-kafka-route-model--kafka-route-model.upstream-reply"></a>
 
-### 4. Upstream Reply Topic
+### 4. Upstream Reply Topic · not shown
 
 Required · You fill this
 
@@ -89,7 +89,7 @@ Specify the topic on which the upstream system receives replies. Each matching r
 
 <a id="kafka-integration-kafka-route-model--kafka-route-model.downstream-reply"></a>
 
-### 5. Downstream Reply Topic
+### 5. Downstream Reply Topic · not shown
 
 Required · You fill this
 
@@ -107,7 +107,7 @@ Specify the topic that supplies downstream replies. Each matching row uses this 
 
 <a id="kafka-integration-kafka-route-model--kafka-route-model.upstream-reply-schema"></a>
 
-### 6. Upstream Reply Schema (JSON)
+### 6. Upstream Reply Schema (JSON) · not shown
 
 Required · You fill this
 
@@ -125,7 +125,7 @@ Describe the upstream reply payload with JSON Schema. Each matching row uses thi
 
 <a id="kafka-integration-kafka-route-model--kafka-route-model.downstream-reply-schema"></a>
 
-### 7. Downstream Reply Schema (JSON)
+### 7. Downstream Reply Schema (JSON) · not shown
 
 Required · You fill this
 
@@ -143,7 +143,7 @@ Describe the downstream reply payload with JSON Schema. Each matching row uses t
 
 <a id="kafka-integration-kafka-route-model--kafka-route-model.correlation-source"></a>
 
-### 8. Correlation Source
+### 8. Correlation Source · not shown
 
 Optional · You fill this
 
@@ -161,7 +161,7 @@ Choose header or payload for the correlation value. Each matching row uses this 
 
 <a id="kafka-integration-kafka-route-model--kafka-route-model.correlation-field"></a>
 
-### 9. Correlation Field
+### 9. Correlation Field · not shown
 
 Required · You fill this
 
@@ -179,7 +179,7 @@ Name the header or field carrying the correlation identifier. Each matching row 
 
 <a id="kafka-integration-kafka-route-model--kafka-route-model.timeout"></a>
 
-### 10. Reply Timeout (ms)
+### 10. Reply Timeout (ms) · not shown
 
 Optional · You fill this
 

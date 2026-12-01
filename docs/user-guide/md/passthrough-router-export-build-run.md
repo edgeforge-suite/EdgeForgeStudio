@@ -8,7 +8,7 @@ Write a package, validate it with the Engine and run its generated app locally.
 
 Resolve manual follow-up items and select a working Engine checkout.
 
-Build and Run are available in local mode. The shared-mode workspace disables these actions.
+> **Shared mode** Build and Run are available in local mode. The shared-mode workspace disables these actions.
 
 ## Screen tour
 

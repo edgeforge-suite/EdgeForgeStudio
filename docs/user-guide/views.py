@@ -44,6 +44,15 @@ def paragraph(text, html):
     return f"<p>{escape(text)}</p>" if html else text
 
 
+def callout(label, text, html, warning=False):
+    if html:
+        style = "callout warning" if warning else "callout"
+        return (
+            f'<aside class="{style}"><strong>{escape(label)}</strong><p>{escape(text)}</p></aside>'
+        )
+    return f"> **{label}** {text}"
+
+
 def doc_url(source, revision):
     return f"{STUDIO}{revision}/{source['path']}#L{source['line']}"
 
@@ -114,6 +123,8 @@ def element_card(key, e, n, revision, html):
         rows.append(("Shown when", " · ".join(condition)))
     rows.extend(("Message and fix", f"{x['message']} → {x['fix']}") for x in e["errors"])
     label = e["label"]
+    if when["patterns"] == ["request-reply"]:
+        label += " · not shown"
     if html:
         grid = table(["Property", "Details"], [[escape(a), escape(b)] for a, b in rows], True)
         status = "".join(f'<span class="badge-guide">{escape(s)}</span>' for s in badges)
@@ -185,17 +196,21 @@ def screen(key, s, pages, status, images, screens, css, html):
     prefix = "" if html else "../"
     items = [p(s["purpose"]), h("Before you start"), p(s["before"])]
     if key.startswith("kafka-"):
-        items.append(p(pages["kafka"]))
+        items.append(callout("Kafka reference", pages["kafka"], html))
     if "uploads" in s["notes"]:
-        items.append(p(pages["privacy"]))
+        items.append(callout("Data handling", pages["privacy"], html, warning=True))
     if "shared-build" in s["notes"]:
         items.append(
-            p(
-                "Build and Run are available in local mode. The shared-mode workspace disables these actions."
+            callout(
+                "Shared mode",
+                "Build and Run are available in local mode. The shared-mode workspace disables these actions.",
+                html,
             )
         )
     items.extend(
-        p(note) for note in s["notes"] if note not in {"uploads", "shared-build", "illustrative"}
+        callout("Authoring note", note, html)
+        for note in s["notes"]
+        if note not in {"uploads", "shared-build", "illustrative"}
     )
     if html:
         items.insert(0, screen_rail(key, screens))

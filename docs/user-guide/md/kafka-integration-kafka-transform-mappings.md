@@ -8,9 +8,9 @@ Describe how an input event maps to an output event. This is registry Step 4.
 
 Studio requires a saved route model. Otherwise Step 4 redirects to Route Model, which sends an empty project to Topic Ingest.
 
-No maintained sample; not lab-tested; values are illustrative.
+> **Kafka reference** No maintained sample; not lab-tested; values are illustrative.
 
-The rail calls this Step 4. The current page heading says “Kafka Integration — Step 3: Transform Mappings”. The reference stops here.
+> **Authoring note** The rail calls this Step 4. The current page heading says “Kafka Integration — Step 3: Transform Mappings”. The reference stops here.
 
 ## Screen tour
 
