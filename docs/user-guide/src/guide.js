@@ -180,7 +180,10 @@
       setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 2000);
     }
     function manual() {
-      var r = doc.createRange(); r.selectNodeContents(pre.querySelector('code'));
+      var visibleValue = btn.closest('.look-value');
+      var source = visibleValue ? visibleValue.querySelector('code') : pre.querySelector('code');
+      var r = doc.createRange();
+      r.selectNodeContents(source);
       var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
       var keys = state.values.PLATFORM === 'mac' ? 'Command-C' : 'Ctrl+C';
       btn.textContent = 'Press ' + keys;

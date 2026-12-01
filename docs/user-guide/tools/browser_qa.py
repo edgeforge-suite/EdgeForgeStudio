@@ -142,6 +142,11 @@ def blocked(browser, start):
     button.click()
     expect(button).to_contain_text("Press")
     assert page.evaluate("String(getSelection()).length>0")
+    # The path also appears in a closed disclosure. Manual copy must select the visible value.
+    value = page.locator("#step-7 .look-value").first
+    value.locator(".look-copy").click()
+    expect(value.locator(".look-copy")).to_contain_text("Press")
+    assert page.evaluate("String(getSelection())") == value.locator("code").inner_text()
     first = page.locator(".btn-seen").first
     first.press("Space")
     expect(first).to_have_attribute("aria-pressed", "true")
