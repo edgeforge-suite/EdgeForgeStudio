@@ -31,7 +31,7 @@ CLIENT = TestClient(app)
 DYNAMIC_HTML_SINK_MANIFEST: dict[str, dict[str, str | int]] = {
     "app/static/js/step3_entities.js": {
         "count": 22,
-        "sha256": "aeead74c0463675b9a98e7de4a09fb08b605562ffc5578f905cff78ff225cfcc",
+        "sha256": "4c7efb4109420c00ec369b72920dfbc3477e5933986f9e96487186c4a8fb7f80",
     },
     "app/static/js/studio.js": {
         "count": 12,
@@ -39,39 +39,39 @@ DYNAMIC_HTML_SINK_MANIFEST: dict[str, dict[str, str | int]] = {
     },
     "app/templates/kafka_step1_topics.html": {
         "count": 1,
-        "sha256": "2eda3618a07484012cc6596b1d9c89cd3d30b2e6a39f39bd4c9a677ab83d49b6",
+        "sha256": "8d11069f5158debc9c833e18d5f0bd500a150c22f15608bd1595681341188eb0",
     },
     "app/templates/kafka_step2_routes.html": {
         "count": 7,
-        "sha256": "83a0370c306d5b254ea269aadef21545c0baa166a4dbcbdeb9c2cd548f01dbdf",
+        "sha256": "500ff1a5ff01ea81c4228e6dce605c22734f10e6354b624c12d6d0712f1df956",
     },
     "app/templates/kafka_step3_transforms.html": {
         "count": 3,
-        "sha256": "7501904a74bb7b83f822f433e22aba0f6277d1a98f5666be13ae34dec0c8ec7d",
+        "sha256": "726084a5a71f2336394219df8d2ce885a53970f1eb59c1d0edd9dccc0d97dc42",
     },
     "app/templates/step2_upstream.html": {
         "count": 12,
-        "sha256": "e124dea15cc8a188767dc9a1eb9e4a13da9fcc711e6040096b51ca54d98a4a91",
+        "sha256": "698238e0ebdf82d9e03ffc74420dddf3118a038e5832457b8622ef422e99d052",
     },
     "app/templates/step3_passthrough.html": {
         "count": 10,
-        "sha256": "e4a83dac979b79fc6989ce5c7af1b8b2cfc7c5c5da99bf534ba088647c586e66",
+        "sha256": "80f14149e8c362888029109a9a78b362f0bbec106ba1cb3e735e866de2e528fc",
     },
     "app/templates/step4_handoffs.html": {
         "count": 4,
-        "sha256": "f902ff46b1bb968d0d763642df8c0fec980283104f6f9d4e8df720ac33799ac2",
+        "sha256": "4221b87b6b29f4974adae5a52b662de82fc3bef042494be1a7e5dbdb6745a21e",
     },
     "app/templates/step5_downstream.html": {
         "count": 18,
-        "sha256": "d610f5466101af178eeb6ddc74c05de4a98f9fe5fa0942db012f42af4f8ffce2",
+        "sha256": "5ae48023337e2234d7cbb1b60e9d657fea050816cb3c84dd8076e3025596dcfd",
     },
     "app/templates/step6_rules.html": {
         "count": 16,
-        "sha256": "6da7b501638762333106f19713a027439c077268630b53cf8884603c6859cd94",
+        "sha256": "46787dded772d99ad6d4d32c0f8ed5e958e0f6b96107d532a2c265685057df49",
     },
     "app/templates/step8_export.html": {
         "count": 10,
-        "sha256": "177a1fe6e59457e23d785e4c9af08bc6e0583d82583a6974cc40a8715ada4c6a",
+        "sha256": "510f284a2bdee9b2955ce654ea9640fe82e32a4f3141d2559c5c41c856965fbc",
     },
 }
 SINK_PATTERN = re.compile(

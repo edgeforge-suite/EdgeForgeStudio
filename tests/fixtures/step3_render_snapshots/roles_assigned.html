@@ -32,7 +32,7 @@
 
 <div class="app-shell">
   <aside class="shell-sidebar">
-    <div class="sidebar-brand">
+    <div data-ef-guide="shell.brand" class="sidebar-brand">
       <svg class="sidebar-brand-mark" viewBox="58 262 884 476" aria-hidden="true" focusable="false">
         <path d="M206 458 L66 318 L66 436.8 L129.2 500 L66 563.2 L66 682 L206 542 Z" fill="#7db8ff"/>
         <path d="M794 458 L934 318 L934 436.8 L870.8 500 L934 563.2 L934 682 L794 542 Z" fill="#2dd4bf"/>
@@ -43,10 +43,10 @@
       <p class="sidebar-brand-tagline">Governed App Modernization Workflow</p>
     </div>
 
-    <nav class="wizard-nav" aria-label="Wizard steps">
+    <nav class="wizard-nav" data-ef-guide="shell.step-rail" aria-label="Wizard steps">
 
 
-        <a
+        <a data-ef-guide="shell.step"
           href="/"
           class="wizard-nav-link is-open"
           data-step-state="open"
@@ -65,7 +65,7 @@
 
 
 
-        <a
+        <a data-ef-guide="shell.step"
           href="/upstream"
           class="wizard-nav-link is-open"
           data-step-state="open"
@@ -84,7 +84,7 @@
 
 
 
-        <a
+        <a data-ef-guide="shell.step"
           href="/entities"
           class="wizard-nav-link is-active"
           data-step-state="active"
@@ -104,7 +104,7 @@
 
 
 
-        <a
+        <a data-ef-guide="shell.step"
           href="/handoffs"
           class="wizard-nav-link is-open"
           data-step-state="open"
@@ -123,7 +123,7 @@
 
 
 
-        <a
+        <a data-ef-guide="shell.step"
           href="/downstream"
           class="wizard-nav-link is-open"
           data-step-state="open"
@@ -142,7 +142,7 @@
 
 
 
-        <a
+        <a data-ef-guide="shell.step"
           href="/rules"
           class="wizard-nav-link is-open"
           data-step-state="open"
@@ -162,7 +162,7 @@
 
 
 
-        <a
+        <a data-ef-guide="shell.step"
           href="/review"
           class="wizard-nav-link is-open"
           data-step-state="open"
@@ -181,7 +181,7 @@
 
 
 
-        <a
+        <a data-ef-guide="shell.step"
           href="/export"
           class="wizard-nav-link is-open"
           data-step-state="open"
@@ -201,19 +201,19 @@
 
     </nav>
 
-    <div class="sidebar-project-file">
+    <div data-ef-guide="shell.project-file" class="sidebar-project-file">
       <p class="sidebar-section-label">Project File</p>
 
       <form method="post" action="/project/save" style="margin-bottom: 8px;">
         <input type="hidden" name="_edgeforge_csrf_token" value="<CSRF>">
-        <button type="submit" class="btn btn-secondary sidebar-file-btn" aria-label="Save Project">
+        <button data-ef-guide="shell.save-project" type="submit" class="btn btn-secondary sidebar-file-btn" aria-label="Save Project">
           <span class="sidebar-file-icon" aria-hidden="true">&#8681;</span> <span class="sidebar-file-btn-label">Save Project</span>
         </button>
       </form>
 
       <form method="post" action="/project/open" enctype="multipart/form-data">
         <input type="hidden" name="_edgeforge_csrf_token" value="<CSRF>">
-        <label
+        <label data-ef-guide="shell.open-project"
           for="project-file-input"
           class="btn btn-secondary sidebar-file-btn"
           title="Upload a previously saved Studio project JSON file"
@@ -234,7 +234,7 @@
   </aside>
 
   <div class="shell-workspace">
-    <header class="shell-header">
+    <header data-ef-guide="shell.project-header" class="shell-header">
       <div class="shell-header-title-group">
         <div class="shell-kicker">Governed authoring workspace</div>
         <h2 class="shell-project-title">Step3 Customer</h2>
@@ -244,11 +244,11 @@
       </div>
 
       <div class="shell-header-meta">
-        <span class="shell-pill">CRUD</span>
-        <span class="shell-pill shell-step-indicator">Step 3 of 8</span>
+        <span data-ef-guide="shell.archetype" class="shell-pill">CRUD</span>
+        <span data-ef-guide="shell.step-indicator" class="shell-pill shell-step-indicator">Step 3 of 8</span>
         <details class="shell-data-handling">
-          <summary class="shell-pill shell-data-handling-toggle">Data handling</summary>
-          <div
+          <summary data-ef-guide="shell.data-handling" class="shell-pill shell-data-handling-toggle">Data handling</summary>
+          <div data-ef-guide="shell.data-notice"
             class="data-handling-notice shell-data-handling-panel"
             id="studio-data-handling-note"
             role="note"
@@ -256,7 +256,7 @@
             Use synthetic or approved content only. Studio does not sanitize uploaded or pasted content. Depending on the workflow, it may be retained in project state, Knowledge Workspace storage, and exported packages.
           </div>
         </details>
-        <button
+        <button data-ef-guide="shell.context-toggle"
           type="button"
           class="btn btn-secondary btn-sm shell-toggle-btn"
           data-shell-toggle="rail"
@@ -323,7 +323,7 @@
 
 
     <li>
-      <input type="checkbox" id="ent-CustomerResponse" value="CustomerResponse"
+      <input data-ef-guide="entity-model.entity" type="checkbox" id="ent-CustomerResponse" value="CustomerResponse"
              class="entity-checkbox"
              data-canonical="Customer"
              checked>
@@ -453,7 +453,7 @@
             <div class="uxr-identity-detail-body">
               <div class="uxr-identity-picker">
                 <label for="uxr-persistence-picker-1">Persistence identity</label>
-                <select id="uxr-persistence-picker-1" data-uxr-persistence-picker data-entity="Customer">
+                <select data-ef-guide="entity-model.persistence-identity" id="uxr-persistence-picker-1" data-uxr-persistence-picker data-entity="Customer">
                   <option value="">No persistence key chosen</option>
                   <option value="customerId" selected>customerId (string)</option><option value="status">status (string)</option><option value="openedDate">openedDate (date)</option><option value="balance">balance (decimal)</option><option value="customField01">customField01 (string)</option>
                 </select>
@@ -813,7 +813,7 @@
         </div>
       </div>
       <div id="identity-role-status" class="alert hidden" role="status" aria-live="polite" aria-atomic="true"></div>
-      <div class="step-actions" style="margin-top:14px"><button type="button" class="btn btn-secondary" onclick="saveIdentityRoles()">Save Role Decisions</button></div>
+      <div class="step-actions" style="margin-top:14px"><button data-ef-guide="entity-model.save-identity" type="button" class="btn btn-secondary" onclick="saveIdentityRoles()">Save Role Decisions</button></div>
 
     </section><!-- Operations -->
 
@@ -829,7 +829,7 @@
     <div id="op-no-entity-hint" class="alert alert-warn" style="display:none">
       Select at least one entity above to see its operations.
     </div>
-    <table id="op-table-wrapper">
+    <table id="op-table-wrapper" data-ef-guide="entity-model.operation-table">
       <thead>
         <tr><th>Include</th><th>Operation</th><th>Method</th><th>Path</th><th>Assign to Entity</th></tr>
       </thead>
@@ -839,7 +839,7 @@
           data-candidates="Customer"
           style="display:none">
         <td>
-          <input type="checkbox" id="op-createCustomer" value="createCustomer"
+          <input data-ef-guide="entity-model.operation" type="checkbox" id="op-createCustomer" value="createCustomer"
                  class="op-checkbox"
                  checked>
         </td>
@@ -847,7 +847,7 @@
         <td><span class="badge badge-entity">POST</span></td>
         <td class="text-muted text-sm">/customers</td>
         <td>
-          <select class="op-entity-select" data-op="createCustomer" style="width:auto">
+          <select class="op-entity-select" data-op="createCustomer" style="width:auto" data-ef-guide="entity-model.operation-entity">
             <option value="">— assign —</option>
 
             <option value="CustomerResponse"
@@ -863,7 +863,7 @@
           data-candidates="Customer"
           style="display:none">
         <td>
-          <input type="checkbox" id="op-getCustomer" value="getCustomer"
+          <input data-ef-guide="entity-model.operation" type="checkbox" id="op-getCustomer" value="getCustomer"
                  class="op-checkbox"
                  checked>
         </td>
@@ -871,7 +871,7 @@
         <td><span class="badge badge-entity">GET</span></td>
         <td class="text-muted text-sm">/customers/{customerId}</td>
         <td>
-          <select class="op-entity-select" data-op="getCustomer" style="width:auto">
+          <select class="op-entity-select" data-op="getCustomer" style="width:auto" data-ef-guide="entity-model.operation-entity">
             <option value="">— assign —</option>
 
             <option value="CustomerResponse"
@@ -888,7 +888,7 @@
 
 
     <div class="step-actions">
-      <button class="btn btn-primary" onclick="saveSelectionPhase1()">Save Selection →</button>
+      <button data-ef-guide="entity-model.save-selection" class="btn btn-primary" onclick="saveSelectionPhase1()">Save Selection →</button>
       <a href="/upstream" class="btn btn-secondary">Previous</a>
     </div>
   </div><!-- /phase1 -->
@@ -921,7 +921,7 @@
     <div id="interface-panels"></div>
 
     <div class="step-actions" style="margin-top:16px">
-      <button class="btn btn-primary" onclick="saveSamplesAndContinue()">Save &amp; Continue to Step 4 →</button>
+      <button data-ef-guide="entity-model.save-mappings" class="btn btn-primary" onclick="saveSamplesAndContinue()">Save &amp; Continue to Step 4 →</button>
       <a href="/upstream" class="btn btn-secondary">Previous</a>
       <button class="btn btn-secondary" onclick="skipSamples()">Skip for now →</button>
     </div>

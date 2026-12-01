@@ -158,7 +158,7 @@
     {% for e in entities %}
     {% if e.classification == 'entity' %}
     <li>
-      <input type="checkbox" id="ent-{{ e.name }}" value="{{ e.name }}"
+      <input data-ef-guide="entity-model.entity" type="checkbox" id="ent-{{ e.name }}" value="{{ e.name }}"
              class="entity-checkbox"
              data-canonical="{{ e.canonical_name or e.name }}"
              {{ 'checked' if e.name in session.selected_entity_names else '' }}>
@@ -307,7 +307,7 @@
             <div class="uxr-identity-detail-body">
               <div class="uxr-identity-picker">
                 <label for="uxr-persistence-picker-{{ loop.index }}">Persistence identity</label>
-                <select id="uxr-persistence-picker-{{ loop.index }}" data-uxr-persistence-picker data-entity="{{ entity.name }}">
+                <select data-ef-guide="entity-model.persistence-identity" id="uxr-persistence-picker-{{ loop.index }}" data-uxr-persistence-picker data-entity="{{ entity.name }}">
                   <option value="">No persistence key chosen</option>
                   {% for field in entity.fields %}<option value="{{ field.name }}"{{ ' selected' if field.current_role == 'persistence_id' else '' }}>{{ field.name }} ({{ field.type }})</option>{% endfor %}
                 </select>
@@ -371,7 +371,7 @@
         </div>
       </div>
       <div id="identity-role-status" class="alert hidden" role="status" aria-live="polite" aria-atomic="true"></div>
-      <div class="step-actions" style="margin-top:14px"><button type="button" class="btn btn-secondary" onclick="saveIdentityRoles()">Save Role Decisions</button></div>
+      <div class="step-actions" style="margin-top:14px"><button data-ef-guide="entity-model.save-identity" type="button" class="btn btn-secondary" onclick="saveIdentityRoles()">Save Role Decisions</button></div>
       {% endif %}
     </section>
     {%- endif -%}
@@ -390,7 +390,7 @@
     <div id="op-no-entity-hint" class="alert alert-warn" style="display:none">
       Select at least one entity above to see its operations.
     </div>
-    <table id="op-table-wrapper">
+    <table id="op-table-wrapper" data-ef-guide="entity-model.operation-table">
       <thead>
         <tr><th>Include</th><th>Operation</th><th>Method</th><th>Path</th><th>Assign to Entity</th></tr>
       </thead>
@@ -400,7 +400,7 @@
           data-candidates="{{ op.entity_candidates | join(',') }}"
           style="display:none">
         <td>
-          <input type="checkbox" id="op-{{ op.name }}" value="{{ op.name }}"
+          <input data-ef-guide="entity-model.operation" type="checkbox" id="op-{{ op.name }}" value="{{ op.name }}"
                  class="op-checkbox"
                  {{ 'checked' if op.name in session.selected_operation_names else '' }}>
         </td>
@@ -408,7 +408,7 @@
         <td><span class="badge badge-entity">{{ op.method }}</span></td>
         <td class="text-muted text-sm">{{ op.path }}</td>
         <td>
-          <select class="op-entity-select" data-op="{{ op.name }}" style="width:auto">
+          <select class="op-entity-select" data-op="{{ op.name }}" style="width:auto" data-ef-guide="entity-model.operation-entity">
             <option value="">— assign —</option>
             {% for e in entities %}{% if e.classification == 'entity' %}
             <option value="{{ e.name }}"
@@ -425,7 +425,7 @@
     {% endif %}
 
     <div class="step-actions">
-      <button class="btn btn-primary" onclick="saveSelectionPhase1()">Save Selection →</button>
+      <button data-ef-guide="entity-model.save-selection" class="btn btn-primary" onclick="saveSelectionPhase1()">Save Selection →</button>
       <a href="/upstream" class="btn btn-secondary">Previous</a>
     </div>
   </div><!-- /phase1 -->
@@ -458,7 +458,7 @@
     <div id="interface-panels"></div>
 
     <div class="step-actions" style="margin-top:16px">
-      <button class="btn btn-primary" onclick="saveSamplesAndContinue()">Save &amp; Continue to Step 4 →</button>
+      <button data-ef-guide="entity-model.save-mappings" class="btn btn-primary" onclick="saveSamplesAndContinue()">Save &amp; Continue to Step 4 →</button>
       <a href="/upstream" class="btn btn-secondary">Previous</a>
       <button class="btn btn-secondary" onclick="skipSamples()">Skip for now →</button>
     </div>

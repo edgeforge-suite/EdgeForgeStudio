@@ -134,7 +134,7 @@ data-decision-semantic="{{ entry.decision_semantic|default('') }}"
       </div>
       <div class="tracepick">
         <label class="tl" for="trace-lens-picker">Trace by entity</label>
-        <select class="entsel" id="trace-lens-picker" data-trace-lens-picker>
+        <select data-ef-guide="review.trace" class="entsel" id="trace-lens-picker" data-trace-lens-picker>
           {% for trace_entity in trace_lens_entities %}
           <option value="{{ trace_entity.entity }}">{{ trace_entity.entity }}</option>
           {% endfor %}
@@ -276,7 +276,7 @@ data-decision-semantic="{{ entry.decision_semantic|default('') }}"
     </div>
 
       <div class="review-posture-actions">
-        <button
+        <button data-ef-guide="review.review-posture"
           id="review-approved-btn"
           type="button"
           class="btn {{ 'btn-secondary' if session.review_approved else 'btn-primary' }}"
@@ -374,9 +374,9 @@ data-decision-semantic="{{ entry.decision_semantic|default('') }}"
 
 {% block drawer_tabs %}
 <div class="tabs shell-drawer-tabs">
-  <button type="button" class="tab-btn">Manifest Diff</button>
-  <button type="button" class="tab-btn">Decision History</button>
-  <button type="button" class="tab-btn">Completeness</button>
+  <button data-ef-guide="review.manifest-tab" type="button" class="tab-btn">Manifest Diff</button>
+  <button data-ef-guide="review.history-tab" type="button" class="tab-btn">Decision History</button>
+  <button data-ef-guide="review.completeness-tab" type="button" class="tab-btn">Completeness</button>
   {% if knowledge_assist_enabled %}
   <button type="button" class="tab-btn">Evidence Trail Links</button>
   {% endif %}
@@ -389,7 +389,7 @@ data-decision-semantic="{{ entry.decision_semantic|default('') }}"
     <h4>{{ manifest_drawer.title }}</h4>
     <p>{{ manifest_drawer.note }}</p>
   </div>
-  <pre id="manifest-preview" class="review-drawer-code">{{ manifest_drawer.content }}</pre>
+  <pre data-ef-guide="review.manifest" id="manifest-preview" class="review-drawer-code">{{ manifest_drawer.content }}</pre>
 
   <section class="review-drawer-section">
     <div class="review-drawer-heading">
@@ -418,7 +418,7 @@ data-decision-semantic="{{ entry.decision_semantic|default('') }}"
   </section>
 </div>
 
-<div class="tab-panel shell-drawer-panel review-drawer-panel">
+<div data-ef-guide="review.history" class="tab-panel shell-drawer-panel review-drawer-panel">
   <div class="review-drawer-heading" data-decision-history>
     <h4>Decision History</h4>
     <p>Decision History shows a mix of current/latest collapsed sections where Studio stores only the latest state and saved review rows where the current data model retains multiple entries. It is not an append-only audit timeline, and it does not claim full manifest-wide provenance coverage.</p>
@@ -907,7 +907,7 @@ data-decision-semantic="{{ entry.decision_semantic|default('') }}"
   </section>
 </div>
 
-<div class="tab-panel shell-drawer-panel review-drawer-panel">
+<div data-ef-guide="review.completeness" class="tab-panel shell-drawer-panel review-drawer-panel">
   <div class="review-drawer-heading">
     <h4>Completeness</h4>
     <p>Detailed completeness items move here to keep the main pane focused on posture and summary.</p>

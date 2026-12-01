@@ -164,7 +164,7 @@ def test_flag_on_unknown_or_absent_focus_renders_board(monkeypatch, focus):
     # <button data-uxr-focus-url>), mirroring Step 2's already-correct
     # precedent -- pin the full tag shape, not just one attribute.
     assert (
-        '<a href="/handoffs?focus=account-stage" class="uxr-board-edit-btn" '
+        '<a data-ef-guide="data-handoffs.edit" href="/handoffs?focus=account-stage" class="uxr-board-edit-btn" '
         'data-uxr-edit-target="account-stage">Edit</a>'
     ) in html
 

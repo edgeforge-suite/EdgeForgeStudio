@@ -20,7 +20,7 @@
   <div id="kafka-routes-status" class="alert hidden" style="margin-top:16px"></div>
 
   <div class="step-actions">
-    <button type="button" class="btn btn-primary" onclick="saveKafkaRoutes()">Save &amp; Continue →</button>
+    <button data-ef-guide="kafka-route-model.save" type="button" class="btn btn-primary" onclick="saveKafkaRoutes()">Save &amp; Continue →</button>
     <a href="/kafka/topics" class="btn btn-secondary">Previous</a>
   </div>
 </div>
@@ -363,15 +363,15 @@ function routeModelTemplate(routeName, index) {
       <div class="field">
         <label>Pattern</label>
         <div class="pattern-toggle-group">
-          <label class="pattern-toggle">
+          <label data-ef-guide="kafka-route-model.one-way" class="pattern-toggle">
             <input class="pattern-input" type="radio" name="pattern-${index}" value="fire-and-forget" ${model.pattern === 'fire-and-forget' ? 'checked' : ''} onchange="toggleRouteFields(this.closest('.kafka-route-model-card'))">
             <span>Fire-and-forget</span>
           </label>
-          <label class="pattern-toggle">
+          <label data-ef-guide="kafka-route-model.reply" class="pattern-toggle">
             <input class="pattern-input" type="radio" name="pattern-${index}" value="request-reply" ${showReply ? 'checked' : ''} onchange="toggleRouteFields(this.closest('.kafka-route-model-card'))">
             <span>Request-reply</span>
           </label>
-          <label class="pattern-toggle">
+          <label data-ef-guide="kafka-route-model.router" class="pattern-toggle">
             <input class="pattern-input" type="radio" name="pattern-${index}" value="router" ${showRouter ? 'checked' : ''} onchange="toggleRouteFields(this.closest('.kafka-route-model-card'))">
             <span>Router</span>
           </label>
@@ -383,38 +383,38 @@ function routeModelTemplate(routeName, index) {
           <div class="card-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
             <div class="field">
               <label>Upstream Reply Topic</label>
-              <input type="text" class="upstream-reply-topic" value="${esc(model.upstream_reply_topic)}" placeholder="hub.account.verify.reply.v1">
+              <input data-ef-guide="kafka-route-model.upstream-reply" type="text" class="upstream-reply-topic" value="${esc(model.upstream_reply_topic)}" placeholder="hub.account.verify.reply.v1">
             </div>
             <div class="field">
               <label>Downstream Reply Topic</label>
-              <input type="text" class="downstream-reply-topic" value="${esc(model.downstream_reply_topic)}" placeholder="core.account.verify.reply.v1">
+              <input data-ef-guide="kafka-route-model.downstream-reply" type="text" class="downstream-reply-topic" value="${esc(model.downstream_reply_topic)}" placeholder="core.account.verify.reply.v1">
             </div>
           </div>
           <div class="card-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
             <div class="field">
               <label>Upstream Reply Schema (JSON)</label>
-              <textarea class="upstream-reply-schema-content" rows="8" placeholder='{"type":"object","properties":{"verified":{"type":"boolean"}}}'>${esc(model.upstream_reply_schema_content)}</textarea>
+              <textarea data-ef-guide="kafka-route-model.upstream-reply-schema" class="upstream-reply-schema-content" rows="8" placeholder='{"type":"object","properties":{"verified":{"type":"boolean"}}}'>${esc(model.upstream_reply_schema_content)}</textarea>
             </div>
             <div class="field">
               <label>Downstream Reply Schema (JSON)</label>
-              <textarea class="downstream-reply-schema-content" rows="8" placeholder='{"type":"object","properties":{"approved":{"type":"boolean"}}}'>${esc(model.downstream_reply_schema_content)}</textarea>
+              <textarea data-ef-guide="kafka-route-model.downstream-reply-schema" class="downstream-reply-schema-content" rows="8" placeholder='{"type":"object","properties":{"approved":{"type":"boolean"}}}'>${esc(model.downstream_reply_schema_content)}</textarea>
             </div>
           </div>
           <div class="card-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
             <div class="field">
               <label>Correlation Source</label>
-              <select class="correlation-source">
+              <select data-ef-guide="kafka-route-model.correlation-source" class="correlation-source">
                 <option value="header" ${model.correlation_source === 'header' ? 'selected' : ''}>header</option>
                 <option value="payload" ${model.correlation_source === 'payload' ? 'selected' : ''}>payload</option>
               </select>
             </div>
             <div class="field">
               <label>Correlation Field</label>
-              <input type="text" class="correlation-field" value="${esc(model.correlation_field)}" placeholder="X-Correlation-ID">
+              <input data-ef-guide="kafka-route-model.correlation-field" type="text" class="correlation-field" value="${esc(model.correlation_field)}" placeholder="X-Correlation-ID">
             </div>
             <div class="field">
               <label>Reply Timeout (ms)</label>
-              <input type="number" class="reply-timeout-ms" min="1000" value="${esc(model.reply_timeout_ms || 5000)}">
+              <input data-ef-guide="kafka-route-model.timeout" type="number" class="reply-timeout-ms" min="1000" value="${esc(model.reply_timeout_ms || 5000)}">
             </div>
           </div>
         </div>

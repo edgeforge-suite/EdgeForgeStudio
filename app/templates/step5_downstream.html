@@ -52,7 +52,7 @@
     </div>
     <div class="uxr-board-row-right">
       <span class="badge badge-{{ 'ready' if item.state == 'ready' else ('draft' if item.state == 'draft' else 'warning') }}">{{ 'Ready' if item.state == 'ready' else ('Draft' if item.state == 'draft' else ('Blocked' if item.state == 'blocks_export' else ('Needs action' if item.state == 'needs_action' else 'Review'))) }}</span>
-      <a href="/downstream?focus={{ item.display_name | urlencode }}" class="uxr-board-edit-btn" data-uxr-edit-target="{{ item.display_name }}">Edit</a>
+      <a data-ef-guide="downstream-interfaces.edit" href="/downstream?focus={{ item.display_name | urlencode }}" class="uxr-board-edit-btn" data-uxr-edit-target="{{ item.display_name }}">Edit</a>
     </div>
   </div>
   {% endmacro %}
@@ -68,7 +68,7 @@
     {% if uxr_ds_blockers_count %}<span><strong data-uxr-stat="blockers">{{ uxr_ds_blockers_count }}</strong> export blocker{{ 's' if uxr_ds_blockers_count != 1 }}</span>{% endif %}
   </div>
 
-  <div class="uxr-board uxr-zone-scan" data-uxr-board="downstream" role="region" aria-label="Downstream contract triage board">
+  <div class="uxr-board uxr-zone-scan" data-uxr-board="downstream" role="region" aria-label="Downstream contract triage board" data-ef-guide="downstream-interfaces.interface-board">
     <div class="uxr-board-filters" role="group" aria-label="Filter downstream contracts">
       <button type="button" class="uxr-chip is-on" aria-pressed="true" data-uxr-filter="state:all">All &middot; <span class="uxr-chip-count">{{ uxr_ds_total }}</span></button>
       {% if uxr_ds_attn %}<button type="button" class="uxr-chip" aria-pressed="false" data-uxr-filter="state:attention">Needs action &middot; <span class="uxr-chip-count">{{ uxr_ds_attn | length }}</span></button>{% endif %}
@@ -160,12 +160,12 @@
     <a href="/handoffs" class="btn btn-secondary" data-dirty-navigation>Previous</a>
   </div>
   {% else %}
-  <button class="btn btn-secondary" onclick="addInterface()" style="margin-bottom:16px">
+  <button data-ef-guide="downstream-interfaces.add" class="btn btn-secondary" onclick="addInterface()" style="margin-bottom:16px">
     + Add Downstream Interface
   </button>
 
   <div class="step-actions">
-    <button class="btn btn-primary" onclick="saveNewInterfaces()">Save New &amp; Continue →</button>
+    <button data-ef-guide="downstream-interfaces.save-new" class="btn btn-primary" onclick="saveNewInterfaces()">Save New &amp; Continue →</button>
     <a href="/handoffs" class="btn btn-secondary">Previous</a>
     <a href="/rules" class="btn btn-secondary">Skip →</a>
   </div>
@@ -253,7 +253,7 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
       <div class="field">
         <label>Interface Name *</label>
-        <input type="text" class="iface-name" placeholder="e.g. eod-handoff-file">
+        <input data-ef-guide="downstream-interfaces.name" type="text" class="iface-name" placeholder="e.g. eod-handoff-file">
       </div>
       <div class="field">
         <label>System</label>
@@ -261,7 +261,7 @@
       </div>
       <div class="field">
         <label>Type</label>
-        <select class="iface-type" onchange="onDownstreamContractTypeChange(this)">
+        <select data-ef-guide="downstream-interfaces.type" class="iface-type" onchange="onDownstreamContractTypeChange(this)">
           <option value="">Select contract type...</option>
           {% for value, label in edge_contract_type_labels.items() %}
           <option value="{{ value }}">{{ label }}</option>
@@ -270,11 +270,11 @@
       </div>
       <div class="field">
         <label>Version</label>
-        <input type="text" class="iface-version" placeholder="e.g. v1">
+        <input data-ef-guide="downstream-interfaces.version" type="text" class="iface-version" placeholder="e.g. v1">
       </div>
       <div class="field">
         <label>Canonical entity link (optional)</label>
-        <input type="text" class="iface-entity" placeholder="e.g. Account">
+        <input data-ef-guide="downstream-interfaces.entity" type="text" class="iface-entity" placeholder="e.g. Account">
         <p class="text-muted text-sm">
           Optional today. This does not create a canonical entity or mapping; operation/mapping authoring is a later slice.
         </p>
@@ -427,7 +427,7 @@
         <strong class="text-sm">Field Name</strong><strong class="text-sm">Start</strong><strong class="text-sm">Length</strong><strong class="text-sm">Lock start</strong><span></span>
       </div>
       <div class="layout-fields-container"></div>
-      <button class="btn btn-secondary btn-sm mt-2" onclick="addLayoutRowEl(this.previousElementSibling)">+ Add Field</button>
+      <button data-ef-guide="downstream-interfaces.add-field" class="btn btn-secondary btn-sm mt-2" onclick="addLayoutRowEl(this.previousElementSibling)">+ Add Field</button>
     </div>
 
     <div class="csv-layout-section hidden">
@@ -457,7 +457,7 @@
       </p>
       <div class="field-mappings-container"></div>
       <div class="step-actions" style="margin-top:8px">
-        <button class="btn btn-secondary btn-sm" type="button"
+        <button data-ef-guide="downstream-interfaces.add-mapping" class="btn btn-secondary btn-sm" type="button"
                 onclick="addMappingRowEl(this.closest('.file-mapping-section').querySelector('.field-mappings-container'), 'Entity.field', 'contract_field')">+ Add Mapping</button>
       </div>
       <p class="text-muted text-sm">
@@ -601,9 +601,9 @@ function addLayoutRowEl(container) {
   row.className = 'layout-row';
   row.style = 'display:grid;grid-template-columns:2fr 80px 80px 90px auto;gap:8px;margin-bottom:6px;align-items:center';
   row.innerHTML = `
-    <input type="text" placeholder="field_name" class="layout-name">
-    <input type="number" placeholder="1" class="layout-start" min="1">
-    <input type="number" placeholder="10" class="layout-length" min="1">
+    <input data-ef-guide="downstream-interfaces.field-name" type="text" placeholder="field_name" class="layout-name">
+    <input data-ef-guide="downstream-interfaces.start" type="number" placeholder="1" class="layout-start" min="1">
+    <input data-ef-guide="downstream-interfaces.length" type="number" placeholder="10" class="layout-length" min="1">
     <label class="text-sm" style="display:flex;align-items:center;gap:4px">
       <input type="checkbox" class="layout-locked"> Lock
     </label>
@@ -776,8 +776,8 @@ function addMappingRowEl(container, srcHint, tgtHint, source = '', target = '') 
   const row = document.createElement('div');
   row.className = 'mapping-row';
   row.innerHTML = `
-    <input type="text" placeholder="${escapeHtml(srcHint)}" class="map-source">
-    <input type="text" placeholder="${escapeHtml(tgtHint)}" class="map-target">
+    <input data-ef-guide="downstream-interfaces.mapping-source" type="text" placeholder="${escapeHtml(srcHint)}" class="map-source">
+    <input data-ef-guide="downstream-interfaces.mapping-target" type="text" placeholder="${escapeHtml(tgtHint)}" class="map-target">
     <button type="button" class="btn btn-secondary btn-sm" onclick="this.parentElement.remove()">✕</button>
   `;
   row.querySelector('.map-source').value = source;

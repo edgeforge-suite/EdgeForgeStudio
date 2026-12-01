@@ -27,9 +27,9 @@
   </div>
 
   <div class="tabs step-tab-strip" id="ingest-tabs">
-    <button class="tab-btn" data-tab="url">OpenAPI URL</button>
-    <button class="tab-btn" data-tab="file">Upload Spec File</button>
-    <button class="tab-btn" data-tab="manual">Manual / Samples Only</button>
+    <button{% if session.app_archetype == "passthrough-router" %} data-ef-guide="passthrough-upstream.url-tab"{% else %} data-ef-guide="upstream-ingest.url-tab"{% endif %} class="tab-btn" data-tab="url">OpenAPI URL</button>
+    <button{% if session.app_archetype == "passthrough-router" %} data-ef-guide="passthrough-upstream.upload-tab"{% else %} data-ef-guide="upstream-ingest.upload-tab"{% endif %} class="tab-btn" data-tab="file">Upload Spec File</button>
+    <button{% if session.app_archetype == "passthrough-router" %} data-ef-guide="passthrough-upstream.manual-tab"{% else %} data-ef-guide="upstream-ingest.manual-tab"{% endif %} class="tab-btn" data-tab="manual">Manual / Samples Only</button>
   </div>
 
   <p class="data-handling-notice" role="note">
@@ -46,11 +46,11 @@
       </div>
       <div class="field">
         <label>Spec URL</label>
-        <input type="url" id="spec-url" placeholder="https://internal.example.com/api/swagger.json"
+        <input{% if session.app_archetype == "passthrough-router" %} data-ef-guide="passthrough-upstream.source-url"{% else %} data-ef-guide="upstream-ingest.source-url"{% endif %} type="url" id="spec-url" placeholder="https://internal.example.com/api/swagger.json"
                value="{{ session.raw_spec_url or '' }}">
       </div>
       <div class="step-actions" style="margin-top:0">
-        <button class="btn btn-primary" onclick="ingestUrl()">
+        <button{% if session.app_archetype == "passthrough-router" %} data-ef-guide="passthrough-upstream.fetch"{% else %} data-ef-guide="upstream-ingest.fetch"{% endif %} class="btn btn-primary" onclick="ingestUrl()">
           <span id="url-spinner" class="spinner hidden"></span>
           Fetch &amp; Classify
         </button>
@@ -68,10 +68,10 @@
       </div>
       <div class="field">
         <label>OpenAPI JSON or YAML file</label>
-        <input type="file" id="spec-file" accept=".json,.yaml,.yml">
+        <input{% if session.app_archetype == "passthrough-router" %} data-ef-guide="passthrough-upstream.source-file"{% else %} data-ef-guide="upstream-ingest.source-file"{% endif %} type="file" id="spec-file" accept=".json,.yaml,.yml">
       </div>
       <div class="step-actions" style="margin-top:0">
-        <button class="btn btn-primary" onclick="ingestFile()">
+        <button{% if session.app_archetype == "passthrough-router" %} data-ef-guide="passthrough-upstream.classify"{% else %} data-ef-guide="upstream-ingest.classify"{% endif %} class="btn btn-primary" onclick="ingestFile()">
           <span id="file-spinner" class="spinner hidden"></span>
           Upload &amp; Classify
         </button>
@@ -100,7 +100,7 @@
     </div>
   </div>
 
-  <div id="ingest-status" class="alert hidden" style="margin-top:16px"></div>
+  <div{% if session.app_archetype == "passthrough-router" %} data-ef-guide="passthrough-upstream.ingest-status"{% else %} data-ef-guide="upstream-ingest.ingest-status"{% endif %} id="ingest-status" class="alert hidden" style="margin-top:16px"></div>
 </div>
 
 {% if edge_contract_readiness %}
@@ -578,7 +578,7 @@
   </div>
 
   {% if session.app_archetype == "passthrough-router" %}
-  <table>
+  <table data-ef-guide="passthrough-upstream.operations">
     <thead>
       <tr><th>Operation</th><th>Method</th><th>Path</th></tr>
     </thead>
@@ -593,7 +593,7 @@
     </tbody>
   </table>
   {% else %}
-  <table>
+  <table data-ef-guide="upstream-ingest.classifications">
     <thead>
       <tr><th>Schema</th><th>Classification</th><th>Confidence</th><th>Reason</th></tr>
     </thead>

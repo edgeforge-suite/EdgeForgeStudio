@@ -31,7 +31,7 @@
   </div>
   <div class="uxr-board-row-right">
     <span class="badge badge-{{ 'ready' if item.state == 'ready' else 'warning' }}">{{ 'Ready' if item.state == 'ready' else ('Needs action' if item.state == 'needs_action' else 'Review') }}</span>
-    <a href="/rules?focus={{ item.display_name | urlencode }}" class="uxr-board-edit-btn" data-uxr-edit-target="{{ item.display_name }}">Edit</a>
+    <a data-ef-guide="rules-mappings.edit" href="/rules?focus={{ item.display_name | urlencode }}" class="uxr-board-edit-btn" data-uxr-edit-target="{{ item.display_name }}">Edit</a>
   </div>
 </div>
 {% endmacro %}
@@ -82,7 +82,7 @@
     <span><strong data-uxr-stat="attention">{{ uxr_rule_attention | length }}</strong> need action</span>
     {% if uxr_rule_review %}<span><strong data-uxr-stat="review">{{ uxr_rule_review | length }}</strong> need review</span>{% endif %}
   </div>
-  <div class="uxr-board uxr-zone-scan" data-uxr-board="rules" role="region" aria-label="Rules triage board">
+  <div class="uxr-board uxr-zone-scan" data-uxr-board="rules" role="region" aria-label="Rules triage board" data-ef-guide="rules-mappings.rules-board">
     <div class="uxr-board-filters" role="group" aria-label="Filter rule-sets">
       <button type="button" class="uxr-chip is-on" aria-pressed="true" data-uxr-filter="state:all">All &middot; <span class="uxr-chip-count">{{ uxr_rule_total }}</span></button>
       {% if uxr_rule_attention %}<button type="button" class="uxr-chip" aria-pressed="false" data-uxr-filter="state:attention">Needs action &middot; <span class="uxr-chip-count">{{ uxr_rule_attention | length }}</span></button>{% endif %}
@@ -122,7 +122,7 @@
 
     <section id="cross-entity" class="entity-rules-card workflow-surface-detail" data-entity="{{ focus_name }}">
       {% for group in focus_rule_groups %}
-      <article class="fcard step-section-card workflow-surface-card" data-rule-field="{{ group.field }}" style="margin-bottom:12px">
+      <article data-ef-guide="rules-mappings.field-rules" class="fcard step-section-card workflow-surface-card" data-rule-field="{{ group.field }}" style="margin-bottom:12px">
         <div class="step-section-heading"><div><h4>{{ group.field }}</h4><p class="text-muted text-sm">{{ group.field_type }}</p></div><span class="uxr-board-tag">{{ group.rules | length }} rule{{ 's' if group.rules | length != 1 }}</span></div>
         {% if group.has_cross_entity_rule %}
         <div class="alert {{ 'alert-success' if group.prerequisite_satisfied else 'alert-warn' }}" data-uxr-prerequisite-state="{{ 'satisfied' if group.prerequisite_satisfied else 'missing' }}">
@@ -144,11 +144,11 @@
 
     <details class="step-section-card workflow-surface-detail" data-uxr-legacy-notes data-source-of-truth-version="{{ focus_source_of_truth_version }}"><summary>Legacy Notes</summary><div class="field"><label>Notes Slug</label><input type="text" id="legacy-slug" value="{{ session.legacy_slug or session.bounded_context }}"></div><div class="field"><label>Notes</label><textarea id="legacy-notes" rows="5">{{ session.legacy_notes or '' }}</textarea></div><p class="text-muted text-sm">Legacy notes save independently from the focused rule-set.</p><button type="button" class="btn btn-secondary btn-sm" data-uxr-save-legacy-notes>Save legacy notes</button><div class="alert alert-warn hidden" data-uxr-legacy-notes-conflict role="alert" aria-live="assertive"><strong>Saved legacy notes changed</strong><p data-uxr-legacy-notes-conflict-message></p><pre class="review-drawer-code" data-uxr-legacy-notes-conflict-server-state></pre><div class="step-actions"><button type="button" class="btn btn-primary btn-sm" data-uxr-legacy-notes-use-server>Use current saved notes</button><button type="button" class="btn btn-secondary btn-sm" data-uxr-legacy-notes-keep-draft>Keep my draft and allow retry</button></div></div></details>
   </section>
-  <div class="step-actions" data-uxr-editor-actions><button type="button" class="btn btn-primary" data-uxr-save-one>Save rule-set</button><button type="button" class="btn btn-secondary" data-uxr-cancel-focus data-dirty-ignore>Cancel</button></div>
+  <div class="step-actions" data-uxr-editor-actions><button data-ef-guide="rules-mappings.save" type="button" class="btn btn-primary" data-uxr-save-one>Save rule-set</button><button type="button" class="btn btn-secondary" data-uxr-cancel-focus data-dirty-ignore>Cancel</button></div>
   <div class="step-actions"><a href="/review" class="btn btn-primary" data-dirty-navigation>Continue &rarr;</a><a href="/downstream" class="btn btn-secondary" data-dirty-navigation>Previous</a></div>
   {% else %}
-  <details class="step-section-card workflow-surface-detail"{% if is_crud_rules %} data-uxr-legacy-notes data-source-of-truth-version="{{ focus_source_of_truth_version }}"{% endif %}><summary>Legacy Notes</summary><div class="field"><label>Notes Slug</label><input type="text" id="legacy-slug" value="{{ session.legacy_slug or session.bounded_context }}"></div><div class="field"><label>Notes</label><textarea id="legacy-notes" rows="5">{{ session.legacy_notes or '' }}</textarea></div>{% if is_crud_rules %}<p class="text-muted text-sm">Legacy notes save independently from entity rule-sets.</p><button type="button" class="btn btn-secondary btn-sm" data-uxr-save-legacy-notes>Save legacy notes</button><div class="alert alert-warn hidden" data-uxr-legacy-notes-conflict role="alert" aria-live="assertive"><strong>Saved legacy notes changed</strong><p data-uxr-legacy-notes-conflict-message></p><pre class="review-drawer-code" data-uxr-legacy-notes-conflict-server-state></pre><div class="step-actions"><button type="button" class="btn btn-primary btn-sm" data-uxr-legacy-notes-use-server>Use current saved notes</button><button type="button" class="btn btn-secondary btn-sm" data-uxr-legacy-notes-keep-draft>Keep my draft and allow retry</button></div></div>{% endif %}</details>
-  <div class="step-actions">{% if is_kafka_rules or is_passthrough_rules %}<button class="btn btn-primary" onclick="saveAll()">Save &amp; Continue &rarr;</button>{% else %}<a href="/review" class="btn btn-primary">Continue &rarr;</a>{% endif %}<a href="{{ back_route }}" class="btn btn-secondary">Previous</a></div>
+  <details class="step-section-card workflow-surface-detail"{% if is_crud_rules %} data-uxr-legacy-notes data-source-of-truth-version="{{ focus_source_of_truth_version }}"{% endif %}><summary data-ef-guide="rules-mappings.legacy">Legacy Notes</summary><div class="field"><label>Notes Slug</label><input type="text" id="legacy-slug" value="{{ session.legacy_slug or session.bounded_context }}"></div><div class="field"><label>Notes</label><textarea data-ef-guide="rules-mappings.notes" id="legacy-notes" rows="5">{{ session.legacy_notes or '' }}</textarea></div>{% if is_crud_rules %}<p class="text-muted text-sm">Legacy notes save independently from entity rule-sets.</p><button type="button" class="btn btn-secondary btn-sm" data-uxr-save-legacy-notes>Save legacy notes</button><div class="alert alert-warn hidden" data-uxr-legacy-notes-conflict role="alert" aria-live="assertive"><strong>Saved legacy notes changed</strong><p data-uxr-legacy-notes-conflict-message></p><pre class="review-drawer-code" data-uxr-legacy-notes-conflict-server-state></pre><div class="step-actions"><button type="button" class="btn btn-primary btn-sm" data-uxr-legacy-notes-use-server>Use current saved notes</button><button type="button" class="btn btn-secondary btn-sm" data-uxr-legacy-notes-keep-draft>Keep my draft and allow retry</button></div></div>{% endif %}</details>
+  <div class="step-actions">{% if is_kafka_rules or is_passthrough_rules %}<button data-ef-guide="rules-mappings.continue" class="btn btn-primary" onclick="saveAll()">Save &amp; Continue &rarr;</button>{% else %}<a href="/review" class="btn btn-primary">Continue &rarr;</a>{% endif %}<a href="{{ back_route }}" class="btn btn-secondary">Previous</a></div>
   {% endif %}
   {% if uxr_split_focus %}</div></div>{% endif %}
 </div>
