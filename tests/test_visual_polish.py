@@ -618,6 +618,25 @@ def test_shell_renders_one_named_active_marker_and_local_favicon() -> None:
     assert "@font-face" not in favicon
 
 
+def test_shell_renders_decorative_brand_mark_above_named_text_heading() -> None:
+    response = client.get("/")
+    assert response.status_code == 200
+    brand = re.search(r'<div class="sidebar-brand">.*?</div>', response.text, re.DOTALL)
+    assert brand
+    mark, title, tagline = ET.fromstring(brand.group())
+
+    assert mark.tag == "svg"
+    assert mark.get("viewBox") == "58 262 884 476"
+    assert mark.get("aria-hidden") == "true"
+    assert mark.get("focusable") == "false"
+    assert "tabindex" not in mark.attrib
+    assert [path.tag for path in mark] == ["path"] * 4
+    assert title.tag == "h1"
+    assert title.get("aria-label") == "EdgeForge Studio"
+    assert "".join(title.itertext()) == "EdgeForge Studio"
+    assert tagline.text == "Governed App Modernization Workflow"
+
+
 def test_rendered_rail_project_utility_uses_blue_island_controls() -> None:
     response = client.get("/")
     assert response.status_code == 200
@@ -703,7 +722,10 @@ def test_shell_header_and_rail_islands_are_deeper_than_workflow_canvas() -> None
     brand = next(
         body for selector, body in _rule_blocks(source) if selector == ".sidebar-brand"
     )
-    assert "background: var(--rail-island-bg);" in brand
+    assert tokens["brand-panel-bg"] == "#0e1c30"
+    assert tokens["rail-line"] == "#2c5a86"
+    assert "background: var(--brand-panel-bg);" in brand
+    assert "border: 1px solid var(--rail-line);" in brand
     assert "linear-gradient" not in brand
     assert "height: 128px;" in brand
 
