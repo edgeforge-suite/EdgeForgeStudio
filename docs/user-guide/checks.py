@@ -42,25 +42,95 @@ def validate_figures(looks, labs, images):
         "Missing Studio lab figures",
     )
     for lab, steps in looks.items():
-        require(lab in labs and isinstance(steps, dict), f"Unknown lab for figure: {lab}")
-        allowed = {str(n) for n in range(1, len(labs[lab]["steps"]) + 1)}
-        for step, items in steps.items():
+        for step, groups in steps.items():
             require(
-                step in allowed and isinstance(items, list) and items,
+                1 <= int(step) <= len(labs[lab]["steps"]) and isinstance(groups, list) and groups,
                 f"Invalid figure: {lab} step {step}",
             )
-            for item in items:
+            for group in groups:
+                keys(group, "file region controls", "compact blank")
+                file, controls = group["file"], group["controls"]
                 require(
-                    isinstance(item, list)
-                    and len(item) == 3
-                    and all(isinstance(part, str) and part.strip() for part in item),
-                    f"Invalid numbered instruction: {item}",
+                    file in by_file and isinstance(controls, list) and controls,
+                    f"Invalid figure group: {file}",
                 )
-                file, anchor, _ = item
                 require(
-                    file in by_file and anchor in by_file[file]["boxes"],
-                    f"Missing figure anchor {anchor} in {file}",
+                    all(
+                        isinstance(c, list)
+                        and len(c) == 2
+                        and all(isinstance(v, str) and v.strip() for v in c)
+                        for c in controls
+                    ),
+                    f"Invalid numbered instruction in {file}",
                 )
+                anchors = [a for a, _ in controls]
+                im = by_file[file]
+                check_region(group, im, anchors, mobile="compact" not in group)
+                if "compact" in group:
+                    parts = group["compact"]
+                    require(
+                        isinstance(parts, list) and [p.get("anchor") for p in parts] == anchors,
+                        f"Compact controls differ: {file}",
+                    )
+                    for part in parts:
+                        keys(part, "anchor region", "blank")
+                        check_region(part, im, [part["anchor"]], mobile=True)
+                        require(
+                            contains(group["region"], part["region"]),
+                            f"Compact region leaves group: {file}",
+                        )
+
+
+def contains(outer, inner, pad=0):
+    x, y, w, h = outer
+    left, top, width, height = inner
+    return (
+        x <= left - pad
+        and y <= top - pad
+        and left + width + pad <= x + w
+        and top + height + pad <= y + h
+    )
+
+
+def check_region(group, image, anchors, *, mobile):
+    region = group["region"]
+    file = image["file"]
+    require(
+        isinstance(region, list) and len(region) == 4 and all(type(v) is int for v in region),
+        f"Invalid figure region: {file}",
+    )
+    x, _, w, h = region
+    require(
+        0 < w <= 1100
+        and 0 < h <= 300
+        and contains([0, 0, image["viewport"]["width"], image["viewport"]["height"]], region),
+        f"Figure region exceeds capture or size limits: {file}",
+    )
+    boxes = image["boxes"] | image.get("selected_boxes", {})
+    for a in anchors:
+        require(
+            a in boxes and contains(region, boxes[a], 8),
+            f"Figure region misses padded anchor {a}: {file}",
+        )
+    min_width = w
+    if "blank" in group:
+        band = group["blank"]
+        require(
+            isinstance(band, list)
+            and len(band) == 2
+            and all(type(v) is int for v in band)
+            and x < band[0] < band[1] < x + w,
+            f"Invalid blank band: {file}",
+        )
+        for a in anchors:
+            left, _, width, _ = boxes[a]
+            require(
+                not any(band[0] < end < band[1] for end in (left, left + width)),
+                f"Blank band crosses anchor edge: {a}",
+            )
+        min_width -= band[1] - band[0]
+    if mobile:
+        require(min_width <= 340, f"Figure region too wide for phone: {file}")
 
 
 def citation(source):
@@ -167,7 +237,17 @@ def validate(labs, catalog, hotspots, pages, status, citations):
     image_anchors = {}
     files = set()
     for image in hotspots["images"]:
-        keys(image, "screen state file viewport boxes")
+        keys(image, "screen state file viewport boxes", "selected_boxes")
+        for anchor, box in image.get("selected_boxes", {}).items():
+            require(
+                anchor in image["boxes"]
+                and isinstance(box, list)
+                and len(box) == 4
+                and all(type(v) is int for v in box)
+                and min(box[2:]) > 0
+                and contains([0, 0, 1440, 900], box),
+                f"Invalid selected instance of {anchor}",
+            )
         key = (image["screen"], image["state"])
         file = image["file"]
         require(

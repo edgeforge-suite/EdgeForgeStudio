@@ -35,10 +35,18 @@ def check_layout(page, start, widths, contrast):
                     instructions = step.locator(".look-instructions li").count()
                     assert instructions > 0
                     assert step.locator(".look .crop-box:visible").count() == instructions
-                for crop in page.locator(".look .crop-view img:visible").all():
-                    assert (
-                        crop.evaluate("im=>im.getBoundingClientRect().width/im.naturalWidth")
-                        >= 0.42
+                for crop in page.locator(".look .lab-region:visible").all():
+                    metrics = crop.evaluate("""e => {
+                        const img=e.querySelector("img"), rect=e.getBoundingClientRect();
+                        const scale=img.getBoundingClientRect().width/img.naturalWidth;
+                        const marks=[...e.querySelectorAll(".crop-box")].map(m=>m.getBoundingClientRect());
+                        return {scale, inside:marks.every(m=>m.left>=rect.left && m.right<=rect.right+.1
+                            && m.top>=rect.top && m.bottom<=rect.bottom+.1)};
+                    }""")
+                    assert 0.42 <= metrics["scale"] <= 0.6251 and metrics["inside"], (
+                        width,
+                        path,
+                        metrics,
                     )
             if "q=" in path:
                 expect(page.locator("#search h1")).to_be_focused()

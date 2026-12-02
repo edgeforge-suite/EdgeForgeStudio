@@ -87,3 +87,26 @@ def test_reader_markup_rejects_unresolved_text_and_incomplete_external_links(mon
     }
     with pytest.raises(ValueError, match="visible placeholder|external link"):
         reader_markup({"example.html": changes[defect]})
+
+
+@pytest.mark.parametrize(
+    "region,diagnostic",
+    [
+        ([-1, 744, 216, 146], "capture or size limits"),
+        ([8, 590, 216, 301], "capture or size limits"),
+        ([24, 744, 200, 146], "misses padded anchor"),
+        ([255, 100, 1101, 100], "capture or size limits"),
+    ],
+)
+def test_lab_region_rejects_invalid_framing(monkeypatch, region, diagnostic):
+    monkeypatch.syspath_prepend(str(GUIDE))
+    from checks import check_region
+
+    group = {"region": region}
+    image = {
+        "file": "workspace.webp",
+        "viewport": {"width": 1440, "height": 900},
+        "boxes": {"shell.open-project": [31, 836, 170, 32]},
+    }
+    with pytest.raises(ValueError, match=diagnostic):
+        check_region(group, image, ["shell.open-project"], mobile=True)

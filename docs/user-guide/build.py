@@ -78,35 +78,27 @@ def lab_status(lab, runs):
     """Say who ran the lab and how: by following this guide, or by script before it existed."""
     passed = [r for r in runs if r["lab"] == lab and r["result"].lower() == "passed"]
     followed = [r for r in passed if r["guide_revision"]]
-    scripted = [r for r in passed if not r["guide_revision"]]
-
-    def names(group):
-        found = []
-        for run in group:
-            name = directory.platform_name(run["platform"])
-            if name not in found:
-                found.append(name)
-        return " and ".join(found)
-
-    def when(group):
-        return ", ".join(sorted({directory.friendly_date(r["date"]) for r in group}))
-
     if not passed:
-        return "No run recorded", False, "No passing run is recorded for this lab yet."
+        return "No run recorded", False, "for this lab."
     if followed:
-        observations = {}
+        by_date = {}
         for run in followed:
-            observations.setdefault(run["credit"], []).append(run)
-        detail = " ".join(
-            f"{credit} on {names(group)}, {when(group)}." for credit, group in observations.items()
-        )
-        if scripted:
-            detail += f" The same flow also passed in the maintainers’ scripted runs on {names(scripted)}."
-        return "Followed from this guide", True, detail
+            role = (
+                "maintainers" if run["credit"] == "EdgeForge maintainers" else "independent review"
+            )
+            place = f"{directory.platform_name(run['platform'])} ({role})"
+            places = by_date.setdefault(run["date"], [])
+            if place not in places:
+                places.append(place)
+        observations = [
+            " and ".join(places) + ", " + directory.friendly_date(date)
+            for date, places in sorted(by_date.items())
+        ]
+        return "Followed from this guide", True, "on " + ", and on ".join(observations) + "."
     return (
         "Not yet followed from this guide",
         False,
-        f"The same flow passed in the maintainers’ scripted runs on {names(scripted)}, before this guide was written.",
+        "in a recorded run.",
     )
 
 
@@ -118,7 +110,7 @@ def lab_status_html(lab, runs):
 
 def lab_status_md(lab, runs):
     label, _, detail = lab_status(lab, runs)
-    return f"**{label}.** {detail}"
+    return f"**{label}** {detail}"
 
 
 def lab_screen(key, n, screens):
@@ -334,7 +326,10 @@ def build():
             for n, p in enumerate(pointers, 2)
         ],
         "## Studio in 60 seconds",
-        "Bring your API contract and sample request and response bodies. Review fields, mappings and rules. The Engine generates a standalone Spring Boot app. You add the business logic.",
+        *[
+            f"**{name} · {group[3]}** — {line}"
+            for group, (name, line) in zip(shell.HERO_GROUPS, shell.BASICS, strict=True)
+        ],
         "### Glossary",
         *[f"**{t['label']}** — {t['definition']}" for t in glossary],
         "[Compare the two labs](md/labs.md)",

@@ -24,7 +24,11 @@ Step 8. [Generate and run](md/crud-export-build-run.md) — Build and start the 
 
 ## Studio in 60 seconds
 
-Bring your API contract and sample request and response bodies. Review fields, mappings and rules. The Engine generates a standalone Spring Boot app. You add the business logic.
+**Bring · Steps 1–2** — Your API contract and sample request and response bodies.
+
+**Review · Steps 3–7** — The fields, mappings and rules in your package.
+
+**Run · Step 8** — The Engine generates a standalone Spring Boot app without an LLM. You add the business logic.
 
 ### Glossary
 

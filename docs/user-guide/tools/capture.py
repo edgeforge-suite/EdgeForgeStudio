@@ -102,9 +102,21 @@ class Capture:
             with Image.open(io.BytesIO(png)) as im:
                 assert im.size == (2880, 1800)
                 im.convert("RGB").save(self.output / file, "WEBP", quality=66, method=6)
-            self.images.append(
-                {"screen": screen, "state": state, "file": file, "viewport": SIZE, "boxes": boxes}
-            )
+            image = {
+                "screen": screen,
+                "state": state,
+                "file": file,
+                "viewport": SIZE,
+                "boxes": boxes,
+            }
+            # The screen tour locates the first repeated row. The lab illustrates the saved selection.
+            if "entity-model.operation" in boxes:
+                chosen = self.page.locator('[data-ef-guide="entity-model.operation"]:checked')
+                assert chosen.count() == 1 and chosen.input_value() == "createAccount"
+                selected = visible_box(chosen)
+                assert selected, "Selected Account operation must be visible in the figure"
+                image["selected_boxes"] = {"entity-model.operation": selected}
+            self.images.append(image)
             remaining = [a for a in remaining if a not in boxes]
 
     def goto(self, path):

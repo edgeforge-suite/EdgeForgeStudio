@@ -1347,3 +1347,71 @@ body {
     height: 32px;
   }
 }
+/* A measured lab region sits on a quiet stage; neighboring controls stay outside its mat. */
+.region-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 258px), 1fr));
+  align-items: stretch;
+  gap: 4px;
+  background: var(--line);
+}
+.region-tile {
+  container-type: inline-size;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  background: #eef3f9;
+  padding-block: 14px;
+}
+.lab-region {
+  --u: clamp(.85px, calc(100cqw / var(--cw)), 1.25px);
+  --removed: max(0px, calc(var(--cw) * var(--u) - 100cqw));
+  width: min(100cqw, calc(var(--cw) * var(--u)));
+  overflow: visible;
+  background: transparent;
+}
+.region-pixels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(calc(6 * var(--u)) round 3px);
+}
+.region-cap {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: calc(var(--cap) * var(--u));
+  overflow: hidden;
+}
+.region-cap img {
+  left: auto;
+  right: calc((var(--cx) + var(--cw) - 1440) * var(--u));
+}
+.lab-region .crop-box {
+  left: calc(var(--x) * var(--u) - var(--start-shift));
+  width: calc(var(--w) * var(--u) + var(--start-shift) - var(--end-shift));
+  outline-offset: 1px;
+}
+.lab-region .crop-box b {
+  left: auto;
+  right: 3px;
+  top: 0;
+  transform: translateY(-70%);
+  min-width: 20px;
+  height: 20px;
+  font: 700 11px/16px var(--sans);
+}
+.joined-region { min-width: 0; grid-column: 1 / -1; }
+.split-region { display: none; }
+@container (max-width: 625px) {
+  .look .joined-region { display: none; }
+  .look .split-region { display: grid; gap: 3px; grid-column: 1 / -1; }
+}
+.look { container-type: inline-size; }
+@media (max-width: 767px) {
+  .look .region-grid { grid-template-columns: minmax(0, 1fr); }
+  .look .joined-region { display: none; }
+  .look .split-region { display: grid; gap: 3px; }
+}
+@media (max-width: 374px) {
+  .step .look { margin-inline: -12px; }
+}

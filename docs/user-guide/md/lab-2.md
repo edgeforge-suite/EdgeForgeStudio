@@ -4,7 +4,7 @@
 
 Author a CRUD project from the Account contract files and compare its generated behavior with the saved sample.
 
-**Followed from this guide.** EdgeForge maintainers on macOS 26.7.1, 1 Dec 2026. The same flow also passed in the maintainers’ scripted runs on macOS 26.7.1 and Debian 12 in Docker. [How this lab was tested](versions.md)
+**Followed from this guide** on macOS 26.7.1 (maintainers), 1 Dec 2026. [How this lab was tested](versions.md)
 
 ## Before you start
 

@@ -37,6 +37,55 @@ def footer():
     )
 
 
+HERO_GROUPS = [
+    ("a", 1, 2, "Steps 1–2", "Bring your contract", "Import your OpenAPI contract."),
+    ("b", 3, 7, "Steps 3–7", "Review every decision", "Model, map and check each field."),
+    ("c", 8, 8, "Step 8", "Generate and run", "Get a standalone Spring Boot app."),
+]
+
+
+BASICS = (
+    ("Bring", "Your API contract and sample request and response bodies."),
+    ("Review", "The fields, mappings and rules in your package."),
+    (
+        "Run",
+        "The Engine generates a standalone Spring Boot app without an LLM. You add the business logic.",
+    ),
+)
+
+
+def hero_shot(art):
+    """Annotate Studio's own step rail, measured in the capture, with the guide's three phases."""
+    file = "shared-shell-workspace-1.webp"
+    boxes = art.images[file]["boxes"]
+    rx, ry, rw, rh = boxes["shell.step-rail"]
+    _, _, _, sh = boxes["shell.step"]
+    gap = (rh - 8 * sh) / 7
+    art.css.append(f".hero-shot{{--rail-right:{(rx + rw + 5) / 14.4:.4f}%}}")
+    marks, chips = [], []
+    for key, first, last, rng, title, line in HERO_GROUPS:
+        y0 = ry + (first - 1) * (sh + gap) - 5
+        y1 = ry + (last - 1) * (sh + gap) + sh + 5
+        art.css.append(
+            f".rail-{key}{{left:{(rx - 5) / 14.4:.4f}%;top:{y0 / 9:.4f}%;width:{(rw + 10) / 14.4:.4f}%;height:{(y1 - y0) / 9:.4f}%}}"
+            f".chip-{key}{{--at:{(y0 + y1) / 2 / 9:.4f}%}}"
+        )
+        marks.append(f'<span class="rail-mark rail-{key}" aria-hidden="true"></span>')
+        chips.append(
+            f'<li class="chip chip-{key}"><span class="chip-range">{rng}</span>'
+            f'<strong>{escape(title)}</strong><span class="chip-line">{escape(line)}</span></li>'
+        )
+    return (
+        '<figure class="hero-shot"><div class="shot-frame">'
+        f'<img class="studio-overview" src="assets/screens/{file}" width="2880" height="1800" '
+        'alt="Studio with the Account project open, its step rail on the left and project settings on the right.">'
+        + "".join(marks)
+        + '</div><ol class="hero-steps" aria-label="Studio’s step rail in three phases">'
+        + "".join(chips)
+        + "</ol></figure>"
+    )
+
+
 def home(pages, art, docs, pointers, glossary):
     cards = []
     for number, item in enumerate(pointers, 2):
@@ -60,15 +109,19 @@ def home(pages, art, docs, pointers, glossary):
         '<div class="hero-actions"><a class="primary-btn" href="lab-1.html">Start Lab 1: run the sample →</a>'
         '<a class="secondary-btn" href="#screens">Take the screen tour</a></div>'
         '<p class="prereq">Python 3.11 · JDK 17 · Maven 3.9+ · <span class="platforms">macOS or Linux</span></p></div>'
-        '<img class="studio-overview" src="assets/screens/shared-shell-workspace-1.webp" width="2880" height="1800" '
-        'alt="Studio with the Account project open, its step rail on the left and project settings on the right."></div></div>'
+        + hero_shot(art)
+        + "</div></div>"
         '<section class="seven"><h2>Studio in seven steps</h2><p>The numbers match Studio’s step rail. Step 1, Project Setup, is the screen above.</p><ol start="2">'
         + "".join(cards)
         + "</ol></section>"
         '<section class="basics"><h2>Studio in 60 seconds</h2>'
-        "<dl><dt>Bring</dt><dd>Your API contract and sample request and response bodies.</dd><dt>Review</dt><dd>The fields, mappings and rules in your package.</dd>"
-        "<dt>Run</dt><dd>The Engine generates a standalone Spring Boot app without an LLM. You add the business logic.</dd></dl>"
-        '<details class="glossary"><summary>Glossary</summary><dl>'
+        + "<dl>"
+        + "".join(
+            f"<dt>{name} · {group[3]}</dt><dd>{line}</dd>"
+            for group, (name, line) in zip(HERO_GROUPS, BASICS, strict=True)
+        )
+        + "</dl>"
+        + '<details class="glossary"><summary>Glossary</summary><dl>'
         + terms
         + "</dl></details></section>"
         '<div class="home-resources"><section><h2>Keep exploring</h2><p>' + paths + "</p></section>"

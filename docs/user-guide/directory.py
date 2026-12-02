@@ -314,9 +314,7 @@ def platform_name(value):
 
 def tested(status, pages, pointers, html):
     runs = status["runs"]
-    # Different versions on the same OS are distinct setups in the matrix.
     tools = {
-        "Architecture": "architecture",
         "Python": "python",
         "JDK": "jdk",
         "Maven": "maven",
@@ -325,30 +323,34 @@ def tested(status, pages, pointers, html):
     }
     groups = {}
     for run in runs:
-        signature = tuple(run[k] for k in ("credit", "platform", *tools.values()))
-        groups.setdefault(signature, []).append(run)
-    setups = list(groups.values())
-    names = [platform_name(group[0]["platform"]) for group in setups]
-    names = [
-        name + " · " + group[0]["browser"] if names.count(name) > 1 else name
-        for name, group in zip(names, setups, strict=True)
-    ]
+        groups.setdefault((run["platform"], run["architecture"]), []).append(run)
+    setups = [sorted(group, key=lambda r: not r["guide_revision"]) for group in groups.values()]
     clean = escape if html else str
+    newline = "<br>" if html else " · "
     matrix = []
-    for name, group in zip(names, setups, strict=True):
-        credit = group[0]["credit"]
-        cells = [clean(name) + ("<br>" if html else " · ") + clean(credit)]
+    tools_matrix = []
+    for group in setups:
+        setup = clean(f"{platform_name(group[0]['platform'])} · {group[0]['architecture']}")
+        credits = ", ".join(dict.fromkeys(r["credit"] for r in group))
+        cells = [setup + newline + clean(credits)]
         for lab in ("lab-1", "lab-2"):
             observations = [
-                clean(r["result"] + " · " + friendly_date(r["date"]))
-                + ("<br><small>" if html else " · ")
-                + clean(run_method(r))
-                + ("</small>" if html else "")
+                clean(run_method(r) + " · " + r["result"] + " · " + friendly_date(r["date"]))
                 for r in group
                 if r["lab"] == lab
             ]
-            cells.append(("<br>" if html else ", ").join(observations) or "No run recorded")
+            cells.append(newline.join(observations) or "No run recorded")
         matrix.append(cells)
+        versions = []
+        for label, key in tools.items():
+            values = dict.fromkeys(r[key] for r in group)
+            for value in values:
+                entry = f"{label}: {value}"
+                if len(values) > 1:
+                    methods = dict.fromkeys(run_method(r) for r in group if r[key] == value)
+                    entry += " (" + ", ".join(methods) + ")"
+                versions.append(clean(entry))
+        tools_matrix.append([setup, newline.join(versions)])
     parts = [
         views.paragraph(
             "These results come from recorded runs. Running a lab yourself does not change them. Your notes stay in your browser.",
@@ -357,7 +359,7 @@ def tested(status, pages, pointers, html):
         views.bullet(
             [
                 ("<strong>Followed this guide</strong>" if html else "**Followed this guide**")
-                + ": someone worked through the lab’s text on these pages, copying its commands.",
+                + ": the run worked through the lab's text on these pages, copying its commands. Every recorded run so far was automated.",
                 (
                     "<strong>Scripted from the walkthrough</strong>"
                     if html
@@ -370,19 +372,7 @@ def tested(status, pages, pointers, html):
         views.heading("Recorded runs", 2, html),
         views.table(["Setup", "Lab 1", "Lab 2"], matrix, html),
         views.heading("Tool versions", 2, html),
-        views.table(
-            ["Setup", "Recorded tools"],
-            [
-                [
-                    clean(platform_name(group[0]["platform"])),
-                    ("<br>" if html else " · ").join(
-                        f"{label}: {clean(group[0][key])}" for label, key in tools.items()
-                    ),
-                ]
-                for group in setups
-            ],
-            html,
-        ),
+        views.table(["Setup", "Recorded tools"], tools_matrix, html),
     ]
 
     def disclosure(title, body):

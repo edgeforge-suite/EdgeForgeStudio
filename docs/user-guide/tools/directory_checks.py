@@ -6,6 +6,48 @@ from pathlib import Path
 from playwright.sync_api import expect
 
 
+def check_hero(page, width, audit):
+    frame = page.locator(".studio-overview").bounding_box()
+    hero = page.locator(".quiet-hero").bounding_box()
+    fold = page.viewport_size["height"]
+    bottom = hero["y"] + hero["height"]
+    assert abs(frame["y"] + frame["height"] - bottom - (48 if width >= 1100 else 32)) <= 2
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    if width in (390, 1280, 1440):
+        assert bottom <= fold - 48 and page.locator(".seven h2").bounding_box()["y"] < fold
+        for sel in (
+            ".home-intro h1",
+            ".home-intro > p",
+            ".hero-actions a",
+            ".prereq",
+            ".studio-overview",
+        ):
+            for el in page.locator(sel).all():
+                box = el.bounding_box()
+                assert 0 <= box["y"] and box["y"] + box["height"] <= fold, (width, sel, box)
+    chips = page.locator("figure.hero-shot ol > li")
+    expect(chips).to_have_count(3)
+    boxes = [chip.bounding_box() for chip in chips.all()]
+    assert all(a["y"] + a["height"] <= b["y"] for a, b in zip(boxes[:-1], boxes[1:], strict=True))
+    rails = page.locator(".shot-frame .rail-mark[aria-hidden=true]").all()
+    assert len(rails) == 3
+    for chip, rail in zip(boxes, rails, strict=True):
+        highlight = rail.bounding_box()
+        assert abs(chip["y"] + chip["height"] / 2 - highlight["y"] - highlight["height"] / 2) <= 2
+        if width >= 1100:
+            assert chip["x"] + chip["width"] <= frame["x"]
+        else:
+            assert highlight["x"] + highlight["width"] < chip["x"]
+            assert chip["x"] + chip["width"] <= frame["x"] + frame["width"]
+            assert (
+                frame["y"] <= chip["y"]
+                and chip["y"] + chip["height"] <= frame["y"] + frame["height"]
+            )
+    result = page.evaluate(audit)
+    assert not result["errors"], (width, result["errors"])
+    return result["checked"]
+
+
 def exercise(page, start, widths, audit):
     checked = 0
     runs = json.loads((Path(__file__).resolve().parents[1] / "data/test-status.json").read_text())[
@@ -24,15 +66,7 @@ def exercise(page, start, widths, audit):
             expect(card.locator("img")).to_be_visible()
             assert card.locator("img").evaluate("im=>im.width / im.naturalWidth >= 0.42")
             assert page.locator(card.locator("a").get_attribute("href")).count() == 1
-        if width in (390, 1440):
-            for sel in (".home-intro h1", ".hero-actions", ".prereq", ".studio-overview"):
-                box = page.locator(sel).bounding_box()
-                assert 0 <= box["y"] and box["y"] + box["height"] <= page.viewport_size["height"], (
-                    width,
-                    sel,
-                    box,
-                )
-            assert page.locator(".seven").bounding_box()["y"] >= page.viewport_size["height"]
+        checked += check_hero(page, width, audit)
         term = page.locator("#home h1 .term")
         term.press("Enter")
         expect(page.locator("#term-definition")).to_be_visible()
@@ -107,7 +141,17 @@ def exercise(page, start, widths, audit):
         expect(hits.first).to_contain_text("your Studio port")
         page.goto(start + "index.html#versions")
         matrix = page.locator("#versions table").nth(0)
-        assert matrix.locator("tbody tr").count() >= 3
+        platforms = {(r["platform"], r["architecture"]) for r in runs}
+        assert matrix.locator("tbody tr").count() == len(platforms)
+        mac = matrix.locator("tbody tr").filter(has_text="macOS")
+        for cell in mac.locator("td").all()[1:]:
+            text = cell.inner_text()
+            assert text.index("Followed this guide") < text.index("Scripted from the walkthrough")
+        tools = page.locator("#versions table").nth(1)
+        labels = tools.locator("tbody tr td:first-child").all_text_contents()
+        assert len(set(labels)) == len(labels) == len(platforms)
+        for run in runs:
+            expect(tools).to_contain_text(run["browser"])
         expect(matrix).to_contain_text("Independent review run (Claude QA)")
         expect(matrix).to_contain_text("No run recorded")
         expect(page.locator("#versions table").nth(1)).to_contain_text("JDK")
@@ -151,4 +195,7 @@ def exercise(page, start, widths, audit):
                     expect(pos).to_contain_text(f"Step {n} of {len(steps)}")
                 else:
                     expect(page.locator(".step-picker select")).to_have_value(str(n))
+    page.set_viewport_size({"width": 1280, "height": 800})
+    page.goto(start + "index.html")
+    checked += check_hero(page, 1280, audit)
     return checked

@@ -81,39 +81,87 @@ class Illustrations:
             f'alt="{escape(self.name(file, anchor))} in Studio" width="2880" height="1800"></div></div></div>'
         )
 
-    def look(self, items, lab, step, html=True):
-        groups = defaultdict(list)
-        instructions = []
-        for n, (file, anchor, instruction) in enumerate(items, 1):
-            groups[file].append((n, anchor))
-            name = self.name(file, anchor)
-            value = ""
-            if (
-                lab == "lab-1"
-                and step == 7
-                and anchor in ("project-setup.engine", "project-setup.output")
-            ):
-                is_path = anchor.endswith(".output")
-                token = "OUTPUT_DIR" if is_path else "ENGINE_DIR"
-                cid = "cmd-7-2" if is_path else "cmd-7-0"
-                value = (
-                    f'<span class="look-value" data-derived="{token}"><code data-ph="{token}"></code>'
-                    f'<button type="button" class="look-copy" data-copy="{cid}">Copy</button>'
-                    + (
-                        '<a href="#inline-WORKSPACE_NAME" class="need-workspace">Enter your session folder ↓</a>'
-                        if is_path
-                        else ""
-                    )
-                    + "</span>"
-                )
-            formatted = re.sub(r"\*\*(.*?)\*\*", r"<strong>\1</strong>", escape(instruction))
-            formatted = re.sub(r"`([^`]+)`", r"<code>\1</code>", formatted)
-            instructions.append(
-                f"<li><strong>{escape(name)}</strong> {formatted}{value}</li>"
-                if html
-                else f"{n}. **{name}** — {instruction}"
+    def lab_region(self, group, file, numbered):
+        """Frame a declared region. Narrow fields may use their original right end cap."""
+        x, y, w, h = group["region"]
+        self.count += 1
+        ident = f"lab-region-{self.count}"
+        self.css.append(f"#{ident}{{--cx:{x};--cy:{y};--cw:{w};--ch:{h}}}")
+        alt = escape(", ".join(self.name(file, anchor) for _, anchor in numbered) + " in Studio.")
+        source = f'src="assets/screens/{file}" width="2880" height="1800"'
+        end_cap = ""
+        band = group.get("blank")
+        if band:
+            # Only discard columns between identical blank cross-sections. Keep original text and corners.
+            self.css.append(f"#{ident}{{--cap:{x + w - band[1]}}}")
+            end_cap = f'<span class="region-cap" aria-hidden="true"><img {source} alt=""></span>'
+        marks = []
+        image = self.images[file]
+        boxes = image["boxes"] | image.get("selected_boxes", {})
+        for n, anchor in numbered:
+            left, top, width, height = boxes[anchor]
+            start_shift = "var(--removed)" if band and left >= band[1] else "0px"
+            end_shift = "var(--removed)" if band and left + width >= band[1] else "0px"
+            self.css.append(
+                f"#{ident}-{n}{{--x:{left - x};--y:{top - y};--w:{width};--h:{height};"
+                f"--start-shift:{start_shift};--end-shift:{end_shift}}}"
             )
-        key = self.images[items[0][0]]["screen"]
+            marks.append(
+                f'<span class="crop-box" id="{ident}-{n}" aria-hidden="true"><b>{n}</b></span>'
+            )
+        return (
+            f'<div class="region-tile"><div class="crop-view lab-region" id="{ident}">'
+            f'<div class="region-pixels"><img {source} alt="{alt}">{end_cap}</div>'
+            + "".join(marks)
+            + "</div></div>"
+        )
+
+    def look(self, groups, lab, step, html=True):
+        instructions = []
+        strips = []
+        for group in groups:
+            file = group["file"]
+            numbered = []
+            for anchor, instruction in group["controls"]:
+                n = len(instructions) + 1
+                numbered.append((n, anchor))
+                name = self.name(file, anchor)
+                value = ""
+                if (
+                    lab == "lab-1"
+                    and step == 7
+                    and anchor in ("project-setup.engine", "project-setup.output")
+                ):
+                    is_path = anchor.endswith(".output")
+                    token = "OUTPUT_DIR" if is_path else "ENGINE_DIR"
+                    cid = "cmd-7-2" if is_path else "cmd-7-0"
+                    value = (
+                        f'<span class="look-value" data-derived="{token}"><code data-ph="{token}"></code>'
+                        f'<button type="button" class="look-copy" data-copy="{cid}">Copy</button>'
+                        + (
+                            '<a href="#inline-WORKSPACE_NAME" class="need-workspace">Enter your session folder ↓</a>'
+                            if is_path
+                            else ""
+                        )
+                        + "</span>"
+                    )
+                formatted = re.sub(r"\*\*(.*?)\*\*", r"<strong>\1</strong>", escape(instruction))
+                formatted = re.sub(r"`([^`]+)`", r"<code>\1</code>", formatted)
+                instructions.append(
+                    f"<li><strong>{escape(name)}</strong> {formatted}{value}</li>"
+                    if html
+                    else f"{n}. **{name}** — {instruction}"
+                )
+            if html:
+                tile = self.lab_region(group, file, numbered)
+                if "compact" in group:
+                    parts = "".join(
+                        self.lab_region(p, file, [control])
+                        for p, control in zip(group["compact"], numbered, strict=True)
+                    )
+                    tile = f'<div class="joined-region">{tile}</div><div class="split-region">{parts}</div>'
+                strips.append(tile)
+        key = self.images[groups[0]["file"]]["screen"]
         if not html:
             return "\n\n".join(
                 [
@@ -121,26 +169,20 @@ class Illustrations:
                     *([directory.PATH_NOTE] if step == 7 and lab == "lab-1" else []),
                     "\n".join(instructions),
                     " · ".join(
-                        views.mdlink("Full screenshot " + str(i), "../assets/screens/" + file)
-                        for i, file in enumerate(groups, 1)
+                        views.mdlink(
+                            "Full screenshot " + str(i), "../assets/screens/" + group["file"]
+                        )
+                        for i, group in enumerate(groups, 1)
                     ),
                 ]
             )
-        strips = []
-        for file, controls in groups.items():
-            if len(controls) > 1:
-                strips.append('<div class="wide-crop">' + self.crop(file, controls) + "</div>")
-                strips.append(
-                    '<div class="narrow-crops">'
-                    + "".join(self.crop(file, [c], compact=True) for c in controls)
-                    + "</div>"
-                )
-            else:
-                strips.append(self.crop(file, controls, compact=True))
         back = f"index.html?from={lab}-step-{step}#{views.slug(key)}"
         return (
             '<figure class="look"><figcaption><span class="kicker">Look for this</span> '
-            f"<span>{escape(self.screens[key]['title'])}</span></figcaption>{''.join(strips)}"
+            f"<span>{escape(self.screens[key]['title'])}</span></figcaption>"
+            + '<div class="region-grid">'
+            + "".join(strips)
+            + "</div>"
             + (
                 f'<p class="path-note">{directory.PATH_NOTE}</p>'
                 if step == 7 and lab == "lab-1"
