@@ -80,6 +80,9 @@ assignment board. A Project board is optional and does not replace issue ownersh
    with the outcome; close it only when its work is complete. Delete completed
    branches only when they are no longer needed.
 
+If GitHub holds a workflow run for a fork PR, a maintainer can approve the run.
+The proposed changes still go through PR review.
+
 Recorded Claude/Codex review reports are review evidence, not formal GitHub
 approvals. Identify the actual reviewer and reviewed revision. When the maintainer
 also authored the PR, record their merge decision as a maintainer decision, not an
@@ -132,9 +135,9 @@ Repository access follows its GitHub visibility and permissions. Publication
 authorization and verified reporting routes are separate release requirements.
 CODEOWNERS remains a commented template, not enforced ownership. The
 [publication record](docs/publication-preparation.md) holds those requirements
-and two unpublished starter drafts. Existing private pre-v5 issue #302
-tracks A11y-01 in the private pre-v5 development archive, accessible only to
-authorized archive readers. Contributor help does not transfer Studio's ownership.
+and the original starter-task drafts. Share native save-announcement observations
+in [Studio issue #11](https://github.com/edgeforge-suite/EdgeForgeStudio/issues/11).
+Studio retains ownership of A11y-01.
 
 ### Preparing and reviewing a PR
 
