@@ -333,6 +333,10 @@ def tested(status, pages, pointers, html):
         groups.setdefault(signature, []).append(run)
     setups = list(groups.values())
     names = [platform_name(group[0]["platform"]) for group in setups]
+    names = [
+        name + " · " + group[0]["browser"] if names.count(name) > 1 else name
+        for name, group in zip(names, setups, strict=True)
+    ]
     clean = escape if html else str
     matrix = []
     for name, group in zip(names, setups, strict=True):

@@ -124,7 +124,7 @@
           ]
         }
       ],
-      "see": "Python 3.11.x; a Java version that starts with 17; Apache Maven 3.9 or later, whose output also names Java 17.",
+      "see": "Three version checks succeed. Sample lines from macOS are `Python 3.11.15`, `openjdk version \"17.0.18\"` and `Apache Maven 3.9.12`. Maven also reports Java 17.",
       "ifnot": [
         {
           "symptom": "Maven names a different Java than `java -version`",
@@ -528,7 +528,7 @@
           ]
         }
       ],
-      "see": "**201** with the fields you sent, then **200** with the same values, then **404**. A health response alone is not success.",
+      "see": "Look for `HTTP/1.1 201` on create, `HTTP/1.1 200` on read, and `HTTP/1.1 404` for the missing account. The create response showed a balance of `1250.0`; the stored record showed `1250.0000` on read.",
       "ifnot": [
         {
           "symptom": "`Connection refused`",

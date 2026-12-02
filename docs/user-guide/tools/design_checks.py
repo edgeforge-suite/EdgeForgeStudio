@@ -99,6 +99,40 @@ def check_screen(page, start, width):
     assert 0 <= y <= 200, (width, y)
 
 
+def check_phone_tours(page, start):
+    page.set_viewport_size({"width": 390, "height": 844})
+    for key in (
+        "shared-shell",
+        "crud-data-handoffs",
+        "passthrough-router-passthrough-route",
+        "kafka-integration-kafka-route-model",
+    ):
+        page.goto(start + "index.html#" + key)
+        screen = page.locator("#" + key)
+        opener = screen.locator(".thumb-open:visible")
+        opener.click()
+        pin = page.locator("#viewer [data-return-pin]").last
+        anchor = pin.get_attribute("data-control")
+        initial = page.evaluate("scrollY")
+        pin.press("Enter")
+        card = page.locator('[data-element="' + anchor + '"]')
+        expect(card.locator("summary")).to_be_focused()
+        assert abs(page.evaluate("scrollY") - initial) <= 844, (
+            key,
+            initial,
+            page.evaluate("scrollY"),
+        )
+        expect(card.locator(".inline-crop img")).to_be_visible()
+        card.locator("summary").press("Escape")
+        expect(pin).to_be_focused()
+        page.keyboard.press("Escape")
+    conditional = screen.locator("details[data-element]:not([data-pin])")
+    expect(conditional).to_have_count(7)
+    for card in conditional.all():
+        expect(card.locator("summary")).to_contain_text("not shown")
+        assert not card.locator("img").count()
+
+
 def check_values(page, start):
     page.goto(start + "lab-1.html")
     assert not page.locator("#setup").evaluate("e=>e.open")
@@ -155,6 +189,7 @@ def run(page, start, widths, contrast):
     page.set_viewport_size({"width": 390, "height": 844})
     page.locator(".step-picker select").select_option("9")
     assert page.url.endswith("#step-9")
+    check_phone_tours(page, start)
     check_values(page, start)
     page.goto(start + "index.html?q=output%20path#search")
     page.locator('#results a[href*="--project-setup.output"]').first.click()

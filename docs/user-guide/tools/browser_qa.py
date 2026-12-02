@@ -73,6 +73,15 @@ def reference(page, start):
                     panel.locator(".capture-picker select").select_option(
                         location.get_attribute("data-scene")
                     )
+                geometry = spot.evaluate("""b => {
+                    const marker=b.getBoundingClientRect(), control=b.parentElement.getBoundingClientRect();
+                    const scene=b.closest('.scene').getBoundingClientRect();
+                    return {clear:marker.right <= control.left + .1, inside:marker.left>=scene.left && marker.right<=scene.right, size:Math.min(marker.width,marker.height)};
+                }""")
+                assert geometry["clear"] and geometry["inside"] and geometry["size"] >= 28, (
+                    key,
+                    geometry,
+                )
                 markers += 1
                 card = page.locator(
                     '[id="'
@@ -88,6 +97,8 @@ def reference(page, start):
                     spot.press("Enter")
                 expect(card).to_have_attribute("open", "")
                 expect(card.locator("summary")).to_be_focused()
+                card.locator("summary").press("Escape")
+                expect(spot).to_be_focused()
             page.emulate_media(media="print")
             assert page.locator("[data-page]:visible").count() == 1
             expect(page.locator(".suite-head")).to_be_hidden()

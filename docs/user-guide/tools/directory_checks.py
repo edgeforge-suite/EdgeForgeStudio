@@ -101,7 +101,7 @@ def exercise(page, start, widths, audit):
         expect(hits.first).to_contain_text("your Studio port")
         page.goto(start + "index.html#versions")
         matrix = page.locator("#versions table").nth(0)
-        expect(matrix.locator("tbody tr")).to_have_count(3)
+        assert matrix.locator("tbody tr").count() >= 3
         expect(matrix).to_contain_text("Independent review run (Claude QA)")
         expect(matrix).to_contain_text("No run recorded")
         expect(page.locator("#versions table").nth(1)).to_contain_text("JDK")

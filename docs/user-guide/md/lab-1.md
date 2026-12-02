@@ -48,7 +48,7 @@ java -version
 mvn --version
 ```
 
-**You should see** Python 3.11.x; a Java version that starts with 17; Apache Maven 3.9 or later, whose output also names Java 17.
+**You should see** Three version checks succeed. Sample lines from macOS are `Python 3.11.15`, `openjdk version "17.0.18"` and `Apache Maven 3.9.12`. Maven also reports Java 17.
 
 **If not**
 
@@ -351,7 +351,7 @@ curl -i http://127.0.0.1:{{APP_PORT}}/accounts/ACCT-S8-001
 curl -i http://127.0.0.1:{{APP_PORT}}/accounts/ACCT-MISSING
 ```
 
-**You should see** **201** with the fields you sent, then **200** with the same values, then **404**. A health response alone is not success.
+**You should see** Look for `HTTP/1.1 201` on create, `HTTP/1.1 200` on read, and `HTTP/1.1 404` for the missing account. The create response showed a balance of `1250.0`; the stored record showed `1250.0000` on read.
 
 **If not**
 
