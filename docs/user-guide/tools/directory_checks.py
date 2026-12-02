@@ -11,7 +11,7 @@ def check_hero(page, width, audit):
     hero = page.locator(".quiet-hero").bounding_box()
     fold = page.viewport_size["height"]
     bottom = hero["y"] + hero["height"]
-    assert abs(frame["y"] + frame["height"] - bottom - (48 if width >= 1100 else 32)) <= 2
+    assert abs(frame["y"] + frame["height"] - bottom - (48 if width >= 1100 else 32)) < 0.1
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     if width in (390, 1280, 1440):
         assert bottom <= fold - 48 and page.locator(".seven h2").bounding_box()["y"] < fold

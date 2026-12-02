@@ -1109,7 +1109,8 @@ h3[tabindex="-1"]:focus {
   padding-bottom: 0;
 }
 .hero-shot {
-  margin: 0 0 calc(-1 * var(--spill));
+  /* The hero has a one-pixel bottom border. Measure the overlap from its outer edge. */
+  margin: 0 0 calc(-1 * var(--spill) - 1px);
   display: grid;
   grid-template-columns: 256px clamp(520px, var(--shot), 100% - 282px);
   column-gap: 26px;
