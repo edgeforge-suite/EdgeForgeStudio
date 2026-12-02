@@ -3169,11 +3169,17 @@ h3[tabindex="-1"]:focus {
 
 <h2>Recorded runs</h2>
 
-<div class="table-scroll"><table class="guide-table"><thead><tr><th scope="col">Setup</th><th scope="col">Lab 1</th><th scope="col">Lab 2</th></tr></thead><tbody><tr><td>macOS 26.7.1<br>EdgeForge maintainers</td><td>Passed · 1 Dec 2026<br><small>Scripted from the walkthrough</small></td><td>Passed · 1 Dec 2026<br><small>Scripted from the walkthrough</small></td></tr><tr><td>Debian 12 in Docker<br>EdgeForge maintainers</td><td>Passed · 1 Dec 2026<br><small>Scripted from the walkthrough</small></td><td>Passed · 1 Dec 2026<br><small>Scripted from the walkthrough</small></td></tr><tr><td>Ubuntu 24.04.5 LTS<br>Independent review run (Claude QA)</td><td>Passed · 1 Dec 2026<br><small>Followed this guide</small></td><td>No run recorded</td></tr></tbody></table></div>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th scope="col">Setup</th><th scope="col">Lab 1</th><th scope="col">Lab 2</th></tr></thead><tbody><tr><td>macOS 26.7.1 · Chrome 158.0.8127.89<br>EdgeForge maintainers</td><td>Passed · 1 Dec 2026<br><small>Scripted from the walkthrough</small></td><td>Passed · 1 Dec 2026<br><small>Scripted from the walkthrough</small></td></tr><tr><td>Debian 12 in Docker<br>EdgeForge maintainers</td><td>Passed · 1 Dec 2026<br><small>Scripted from the walkthrough</small></td><td>Passed · 1 Dec 2026<br><small>Scripted from the walkthrough</small></td></tr><tr><td>Ubuntu 24.04.5 LTS<br>Independent review run (Claude QA)</td><td>Passed · 1 Dec 2026<br><small>Followed this guide</small></td><td>No run recorded</td></tr><tr><td>macOS 26.7.1 · Chrome 158.0.8127.107<br>EdgeForge maintainers</td><td>Passed · 1 Dec 2026<br><small>Followed this guide</small></td><td>Passed · 1 Dec 2026<br><small>Followed this guide</small></td></tr></tbody></table></div>
 
 <h2>Tool versions</h2>
 
-<div class="table-scroll"><table class="guide-table"><thead><tr><th scope="col">Tool</th><th scope="col">macOS 26.7.1</th><th scope="col">Debian 12 in Docker</th><th scope="col">Ubuntu 24.04.5 LTS</th></tr></thead><tbody><tr><td>Architecture</td><td>arm64</td><td>x86_64</td><td>x86_64</td></tr><tr><td>Python</td><td>3.11.15</td><td>3.11.15</td><td>3.11.18</td></tr><tr><td>JDK</td><td>Homebrew OpenJDK 17.0.18+0</td><td>Debian OpenJDK 17.0.21.1+2-1-deb12u1</td><td>OpenJDK 17.0.21.1</td></tr><tr><td>Maven</td><td>3.9.12</td><td>3.9.16</td><td>3.9.11</td></tr><tr><td>Browser</td><td>Chrome 158.0.8127.89</td><td>Chromium 156.0.8078.114</td><td>Headless Chromium 153</td></tr><tr><td>Profile</td><td>springboot-legacy-compatible</td><td>springboot-legacy-compatible</td><td>springboot-legacy-compatible</td></tr></tbody></table></div>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th scope="col">Setup</th><th scope="col">Recorded tools</th></tr></thead><tbody><tr><td>macOS 26.7.1</td><td>Architecture: arm64<br>Python: 3.11.15<br>JDK: Homebrew OpenJDK 17.0.18+0<br>Maven: 3.9.12<br>Browser: Chrome 158.0.8127.89<br>Profile: springboot-legacy-compatible</td></tr><tr><td>Debian 12 in Docker</td><td>Architecture: x86_64<br>Python: 3.11.15<br>JDK: Debian OpenJDK 17.0.21.1+2-1-deb12u1<br>Maven: 3.9.16<br>Browser: Chromium 156.0.8078.114<br>Profile: springboot-legacy-compatible</td></tr><tr><td>Ubuntu 24.04.5 LTS</td><td>Architecture: x86_64<br>Python: 3.11.18<br>JDK: OpenJDK 17.0.21.1<br>Maven: 3.9.11<br>Browser: Headless Chromium 153<br>Profile: springboot-legacy-compatible</td></tr><tr><td>macOS 26.7.1</td><td>Architecture: arm64<br>Python: 3.11.15<br>JDK: Homebrew OpenJDK 17.0.18+0<br>Maven: 3.9.12<br>Browser: Chrome 158.0.8127.107<br>Profile: springboot-legacy-compatible</td></tr></tbody></table></div>
+
+<h2>Setup-only checks</h2>
+
+<p>Lab 1 · Steps 1–5 · Debian 12 in Docker (x86_64) · 1 Dec 2026. Copied the setup commands from the guide, installed both release tags, opened Project Kickoff and confirmed the Studio port closed after shutdown.</p>
+
+<details class="evidence-note"><summary>Setup versions and guide revision</summary><p>Python 3.11.15 · Debian OpenJDK 17.0.21.1+2-1-deb12u1 · Maven 3.9.16 · Guide 892595de0028e0706d4c8641609d7eb3a8bd98f6.</p></details>
 
 <details class="evidence-note"><summary>Exact revisions, HTTP results and Stop</summary><h3>macOS 26.7.1 · Lab 1</h3>
 
@@ -3223,7 +3229,27 @@ h3[tabindex="-1"]:focus {
 
 <div class="table-scroll"><table class="guide-table"><thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">HTTP</th></tr></thead><tbody><tr><td>POST</td><td>/accounts</td><td>201</td></tr><tr><td>GET</td><td>/accounts/ACCT-S8-001</td><td>200</td></tr><tr><td>GET</td><td>/accounts/ACCT-MISSING</td><td>404</td></tr></tbody></table></div>
 
-<ul><li>Opened the Account sample and followed Lab 1 using the guide.</li><li>Generated, built and ran the app.</li><li>Stopped the app in Step 8. Both ports refused connections after Studio stopped.</li></ul></details>
+<ul><li>Opened the Account sample and followed Lab 1 using the guide.</li><li>Generated, built and ran the app.</li><li>Stopped the app in Step 8. Both ports refused connections after Studio stopped.</li></ul>
+
+<h3>macOS 26.7.1 · Lab 1</h3>
+
+<p>Guide revision: 892595de0028e0706d4c8641609d7eb3a8bd98f6. Followed all 11 steps in the built guide using Chrome automation, the page’s Copy buttons and Studio’s normal local interface.</p>
+
+<p>Studio 1c19275d2960640105ca28f9a7e17e247833cc61 · Engine 57a59759e968887177e51043a2620ba08bb6858e</p>
+
+<div class="table-scroll"><table class="guide-table"><thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">HTTP</th></tr></thead><tbody><tr><td>POST</td><td>/accounts</td><td>201</td></tr><tr><td>GET</td><td>/accounts/ACCT-S8-001</td><td>200</td></tr><tr><td>GET</td><td>/accounts/ACCT-MISSING</td><td>404</td></tr></tbody></table></div>
+
+<ul><li>Opened the saved Account sample in fresh state</li><li>Write to Disk</li><li>Validate Package</li><li>Generate App</li><li>Build (generated tests skipped)</li><li>Run</li><li>Checked the returned Account fields</li><li>Stopped the app, stopped Studio, listed the workspace and confirmed both ports refused connections.</li></ul>
+
+<h3>macOS 26.7.1 · Lab 2</h3>
+
+<p>Guide revision: 892595de0028e0706d4c8641609d7eb3a8bd98f6. Followed all 8 steps in the built guide using Chrome automation, the page’s Copy buttons and Studio’s normal local interface.</p>
+
+<p>Studio 1c19275d2960640105ca28f9a7e17e247833cc61 · Engine 57a59759e968887177e51043a2620ba08bb6858e</p>
+
+<div class="table-scroll"><table class="guide-table"><thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">HTTP</th></tr></thead><tbody><tr><td>POST</td><td>/accounts</td><td>201</td></tr><tr><td>GET</td><td>/accounts/ACCT-S8-001</td><td>200</td></tr><tr><td>GET</td><td>/accounts/ACCT-MISSING</td><td>404</td></tr></tbody></table></div>
+
+<ul><li>Authored from the supplied contracts, saved the selection, reopened Entity Model, set persistence identity and kept six rules</li><li>Write to Disk</li><li>Validate Package</li><li>Generate App</li><li>Build (generated tests skipped)</li><li>Run</li><li>Checked the returned Account fields</li><li>Stopped the app, stopped Studio, listed the workspace and confirmed both ports refused connections.</li><li>Compared both exported packages, including the identity, Account fields, operation, handoff SQL, downstream layout, field mappings and all five expected differences.</li></ul></details>
 
 <h2>Still to test</h2>
 
@@ -3235,7 +3261,7 @@ h3[tabindex="-1"]:focus {
 
 <p>52 WebP screenshots, 6,016,478 bytes, at 1440 × 900 and device scale 2. Passed before saving all 52 images; all images also visually inspected.</p>
 
-<p>Chrome 158.0.8127.89 · Opened from disk, HTTP sub-path /guide/ · widths 320, 390, 768, 1024, 1440 px.</p>
+<p>Chrome 158.0.8127.107 · Opened from disk, HTTP sub-path /guide/ · widths 320, 390, 768, 1024, 1440 px.</p>
 
 <ul><li>Keyboard and pointer hotspot activation</li><li>Visible keyboard focus</li><li>Back, forward, deep links and search</li><li>Copy and blocked-copy fallback</li><li>Storage-blocked mode and checkpoint dependency clearing</li><li>Print styles and page width</li><li>Computed text contrast at 320 and 1440 pixels</li><li>Local image loads and no external requests or policy violations</li></ul>
 

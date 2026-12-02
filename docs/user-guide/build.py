@@ -94,8 +94,12 @@ def lab_status(lab, runs):
     if not passed:
         return "No run recorded", False, "No passing run is recorded for this lab yet."
     if followed:
-        who = sorted({directory.credit_label(r["credit"]) for r in followed})
-        detail = f"{names(followed)}, {', '.join(who)}, {when(followed)}."
+        observations = {}
+        for run in followed:
+            observations.setdefault(run["credit"], []).append(run)
+        detail = " ".join(
+            f"{credit} on {names(group)}, {when(group)}." for credit, group in observations.items()
+        )
         if scripted:
             detail += f" The same flow also passed in the maintainers’ scripted runs on {names(scripted)}."
         return "Followed from this guide", True, detail

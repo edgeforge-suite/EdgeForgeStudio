@@ -303,10 +303,6 @@ def friendly_date(value):
     return f"{d.day} {d.strftime('%b %Y')}"
 
 
-def credit_label(credit):
-    return "EdgeForge maintainers" if credit == "EdgeForge maintainers" else "independent review"
-
-
 def run_method(run):
     return "Followed this guide" if run["guide_revision"] else "Scripted from the walkthrough"
 
@@ -375,8 +371,16 @@ def tested(status, pages, pointers, html):
         views.table(["Setup", "Lab 1", "Lab 2"], matrix, html),
         views.heading("Tool versions", 2, html),
         views.table(
-            ["Tool", *names],
-            [[label, *[clean(group[0][k]) for group in setups]] for label, k in tools.items()],
+            ["Setup", "Recorded tools"],
+            [
+                [
+                    clean(platform_name(group[0]["platform"])),
+                    ("<br>" if html else " · ").join(
+                        f"{label}: {clean(group[0][key])}" for label, key in tools.items()
+                    ),
+                ]
+                for group in setups
+            ],
             html,
         ),
     ]
@@ -387,6 +391,26 @@ def tested(status, pages, pointers, html):
             if html
             else "## " + title + "\n\n" + body
         )
+
+    if status["partial_runs"]:
+        parts.append(views.heading("Setup-only checks", 2, html))
+        for run in status["partial_runs"]:
+            parts.append(
+                views.paragraph(
+                    f"Lab {run['lab'][-1]} · Steps 1–{run['through_step']} · {run['platform']} "
+                    f"({run['architecture']}) · {friendly_date(run['date'])}. {run['observation']}",
+                    html,
+                )
+            )
+            parts.append(
+                disclosure(
+                    "Setup versions and guide revision",
+                    views.paragraph(
+                        f"Python {run['python']} · {run['jdk']} · Maven {run['maven']} · Guide {run['guide_revision']}.",
+                        html,
+                    ),
+                )
+            )
 
     evidence = []
     for group in setups:

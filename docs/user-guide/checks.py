@@ -83,7 +83,10 @@ def validate(labs, catalog, hotspots, pages, status, citations):
     keys(catalog, "studio_revision screens")
     keys(hotspots, "studio_revision images")
     keys(pages, "paths differences untoured docs a11y privacy kafka lab_cards")
-    keys(status, "runs pending studio_main capture_revision engine_docs capture guide_qa")
+    keys(
+        status,
+        "runs partial_runs pending studio_main capture_revision engine_docs capture guide_qa",
+    )
     keys(
         status["capture"],
         "mode knowledge_assist date device_scale viewport browser screenshots bytes privacy",
@@ -109,6 +112,21 @@ def validate(labs, catalog, hotspots, pages, status, citations):
                 for k in ("stages", "learn")
             ),
             "Incomplete lab description",
+        )
+    for run in status["partial_runs"]:
+        keys(
+            run,
+            "lab through_step guide_revision date platform architecture python jdk maven observation",
+        )
+        require(
+            run["lab"] in labs
+            and isinstance(run["through_step"], int)
+            and 0 < run["through_step"] < len(labs[run["lab"]]["steps"])
+            and re.fullmatch(r"[0-9a-f]{40}", run["guide_revision"])
+            and all(
+                isinstance(v, str) and v.strip() for k, v in run.items() if k != "through_step"
+            ),
+            "Invalid partial lab run",
         )
     for row in status["runs"]:
         keys(

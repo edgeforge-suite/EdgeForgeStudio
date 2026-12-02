@@ -1,10 +1,16 @@
 """Exercise navigation, the seven-step overview, directory filters and run evidence."""
 
+import json
+from pathlib import Path
+
 from playwright.sync_api import expect
 
 
 def exercise(page, start, widths, audit):
     checked = 0
+    runs = json.loads((Path(__file__).resolve().parents[1] / "data/test-status.json").read_text())[
+        "runs"
+    ]
     for width in widths:
         page.set_viewport_size({"width": width, "height": 900 if width > 767 else 844})
         page.goto(start + "index.html")
@@ -105,13 +111,22 @@ def exercise(page, start, widths, audit):
         expect(matrix).to_contain_text("Independent review run (Claude QA)")
         expect(matrix).to_contain_text("No run recorded")
         expect(page.locator("#versions table").nth(1)).to_contain_text("JDK")
-        evidence = page.locator("#versions details").first
+        evidence = page.locator("#versions details").filter(
+            has=page.get_by_text("Exact revisions, HTTP results and Stop", exact=True)
+        )
         evidence.locator("summary").click()
         for phrase in ("201", "200", "404", "Stop", "Guide revision"):
             expect(evidence).to_contain_text(phrase)
         counts = []
         for lab in (1, 2):
             page.goto(start + f"lab-{lab}.html")
+            followed = any(
+                r["lab"] == f"lab-{lab}" and r["guide_revision"] and r["result"] == "Passed"
+                for r in runs
+            )
+            expect(page.locator(".run-badge").first).to_have_text(
+                "Followed from this guide" if followed else "Not yet followed from this guide"
+            )
             counts.append(
                 page.evaluate("""() => [...document.querySelectorAll(
                 'a[href],button,input:not([type=hidden]),select,textarea,summary,[tabindex="0"]'
