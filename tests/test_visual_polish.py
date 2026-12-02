@@ -621,7 +621,7 @@ def test_shell_renders_one_named_active_marker_and_local_favicon() -> None:
 def test_shell_renders_decorative_brand_mark_above_named_text_heading() -> None:
     response = client.get("/")
     assert response.status_code == 200
-    brand = re.search(r'<div class="sidebar-brand">.*?</div>', response.text, re.DOTALL)
+    brand = re.search(r'<div data-ef-guide="shell.brand" class="sidebar-brand">.*?</div>', response.text, re.DOTALL)
     assert brand
     mark, title, tagline = ET.fromstring(brand.group())
 
@@ -666,7 +666,7 @@ def test_rendered_rail_project_utility_uses_blue_island_controls() -> None:
 
 def test_data_handling_disclosure_is_contextual_and_native() -> None:
     source = BASE_PATH.read_text(encoding="utf-8")
-    sidebar_start = source.index('<div class="sidebar-project-file">')
+    sidebar_start = source.index('<div data-ef-guide="shell.project-file" class="sidebar-project-file">')
     sidebar_end = source.index("</aside>", sidebar_start)
     sidebar = source[sidebar_start:sidebar_end]
     header_start = source.index('<div class="shell-header-meta">')
@@ -677,7 +677,7 @@ def test_data_handling_disclosure_is_contextual_and_native() -> None:
     assert DISCLOSURE not in re.sub(r"\s+", " ", sidebar)
     assert "sidebar-data-handling-notice" not in source
     assert '<details class="shell-data-handling">' in header
-    assert '<summary class="shell-pill shell-data-handling-toggle">Data handling</summary>' in header
+    assert '<summary data-ef-guide="shell.data-handling" class="shell-pill shell-data-handling-toggle">Data handling</summary>' in header
     assert 'id="studio-data-handling-note"' in header
     assert 'role="note"' in header
     assert DISCLOSURE in normalized_header

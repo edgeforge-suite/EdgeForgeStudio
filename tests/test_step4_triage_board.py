@@ -339,7 +339,7 @@ def test_flag_on_edit_button_target_matches_handoff_name_join_key(monkeypatch):
         # JS-navigated <button> -- so it is natively dirty-guardable and
         # keyboard-navigable (mirrors Step 2's already-correct precedent).
         assert (
-            f'<a href="/handoffs?focus={name}" class="uxr-board-edit-btn" '
+            f'<a data-ef-guide="data-handoffs.edit" href="/handoffs?focus={name}" class="uxr-board-edit-btn" '
             f'data-uxr-edit-target="{name}">Edit</a>'
         ) in html
 

@@ -1924,7 +1924,7 @@ function renderPhase2(interfaces) {
           : '';
         html += `
         <details class="phase2-operation workflow-surface-row" style="margin-bottom:14px">
-          <summary style="cursor:pointer; font-weight:600">${escapeHtml(op.name)}</summary>
+          <summary data-ef-guide="entity-model.operation-samples" style="cursor:pointer; font-weight:600">${escapeHtml(op.name)}</summary>
 
           <!-- Sample bodies -->
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px;">
@@ -1932,7 +1932,7 @@ function renderPhase2(interfaces) {
               <label class="text-sm" style="display:block; margin-bottom:4px; font-weight:500">
                 Request JSON <span class="text-muted">(optional)</span>
               </label>
-              <textarea
+              <textarea data-ef-guide="entity-model.request-sample"
                 data-iface="${escapeHtml(iface.name)}" data-op="${escapeHtml(op.name)}" data-kind="request"
                 rows="6" style="width:100%; font-family:monospace; font-size:0.8em;"
                 placeholder='{ "customerId": "C-001", "accountType": "CHQ" }'
@@ -1942,7 +1942,7 @@ function renderPhase2(interfaces) {
               <label class="text-sm" style="display:block; margin-bottom:4px; font-weight:500">
                 Response JSON <span class="text-muted">(optional)</span>
               </label>
-              <textarea
+              <textarea data-ef-guide="entity-model.response-sample"
                 data-iface="${escapeHtml(iface.name)}" data-op="${escapeHtml(op.name)}" data-kind="response"
                 rows="6" style="width:100%; font-family:monospace; font-size:0.8em;"
                 placeholder='{ "accountId": "ACC-001", "status": "ACTIVE", "balance": 0.00 }'
@@ -1965,7 +1965,7 @@ function renderPhase2(interfaces) {
                Use "Response Mappings" for fields received in the response body.
           -->
           <details class="phase2-mappings workflow-surface-detail">
-            <summary style="cursor:pointer; font-size:0.9em; font-weight:600">
+            <summary data-ef-guide="entity-model.field-mappings" style="cursor:pointer; font-size:0.9em; font-weight:600">
               Field Mappings
               <span class="text-muted" style="font-weight:400; font-size:0.9em">
                 — optional · source = API field name · target = ${escapeHtml(iface.entity_name)}.field
@@ -2078,10 +2078,10 @@ function addMappingRow(rowClass, ifaceName, opName, entityName, source, target) 
   if (!tbody) return;
   const tr = document.createElement('tr');
   tr.innerHTML = `
-    <td><input type="text" placeholder="apiFieldName"
+    <td><input data-ef-guide="entity-model.mapping-source" type="text" placeholder="apiFieldName"
                class="mapping-source" style="width:100%"
                value="${escapeHtml(source || '')}"></td>
-    <td><input type="text" placeholder="${escapeHtml(entityName)}.fieldName"
+    <td><input data-ef-guide="entity-model.mapping-target" type="text" placeholder="${escapeHtml(entityName)}.fieldName"
                class="mapping-target" style="width:100%"
                value="${escapeHtml(target || '')}"></td>
     <td><button type="button" class="btn btn-secondary" style="font-size:0.8em;"

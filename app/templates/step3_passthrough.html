@@ -35,7 +35,7 @@
     </div>
     <div class="field">
       <label for="upstream-operation">Selected inbound REST operation <span style="color:var(--danger)">*</span></label>
-      <select id="upstream-operation" onchange="renderUpstreamSummary()">
+      <select data-ef-guide="passthrough-route.inbound" id="upstream-operation" onchange="renderUpstreamSummary()">
         <option value="">— Select one operation —</option>
         {% for op in upstream_operations %}
         <option value="{{ op.name }}" {{ 'selected' if session.passthrough_flow.upstream_operation_name == op.name else '' }}>
@@ -54,7 +54,7 @@
         <h3>Downstream Targets</h3>
         <p class="text-muted text-sm">Add the downstream systems you may route to and choose one operation per system.</p>
       </div>
-      <button type="button" class="btn btn-secondary btn-sm" onclick="addTargetCard()">+ Add Target</button>
+      <button data-ef-guide="passthrough-route.add-target" type="button" class="btn btn-secondary btn-sm" onclick="addTargetCard()">+ Add Target</button>
     </div>
     <div id="downstream-targets" class="step-stack" style="margin-top:16px"></div>
   </section>
@@ -68,12 +68,12 @@
     </div>
     <div class="field">
       <label for="route-field">Route Field <span style="color:var(--danger)">*</span></label>
-      <input type="text" id="route-field" value="{{ session.passthrough_flow.route_field }}" placeholder="e.g. paymentType">
+      <input data-ef-guide="passthrough-route.route-field" type="text" id="route-field" value="{{ session.passthrough_flow.route_field }}" placeholder="e.g. paymentType">
       <div class="hint">Must be one of the selected inbound request fields. Equality-match rows only in this MVP.</div>
     </div>
     <div class="field">
       <label for="default-target">Default Target <span style="color:var(--danger)">*</span></label>
-      <select id="default-target">
+      <select data-ef-guide="passthrough-route.default-target" id="default-target">
         <option value="">— Select a default target —</option>
       </select>
     </div>
@@ -81,7 +81,7 @@
       <div>
         <h4 style="margin:0">Route Rows</h4>
       </div>
-      <button type="button" class="btn btn-secondary btn-sm" onclick="addRouteRow()">+ Add Route</button>
+      <button data-ef-guide="passthrough-route.add-route" type="button" class="btn btn-secondary btn-sm" onclick="addRouteRow()">+ Add Route</button>
     </div>
     <div id="route-rows" class="step-stack" style="margin-top:12px"></div>
   </section>
@@ -103,7 +103,7 @@
           {{ mapping_suggestion_badge.label }}
         </button>
         {% endif %}
-        <button type="button" class="btn btn-secondary btn-sm" onclick="addTransformRow()">+ Add Transform</button>
+        <button data-ef-guide="passthrough-route.add-transform" type="button" class="btn btn-secondary btn-sm" onclick="addTransformRow()">+ Add Transform</button>
       </div>
     </div>
     <div id="transform-rows" class="step-stack" style="margin-top:12px"></div>
@@ -112,7 +112,7 @@
   <div id="passthrough-status" class="alert hidden" style="margin-top:16px"></div>
 
   <div class="step-actions">
-    <button type="button" class="btn btn-primary" onclick="savePassthrough()">Save &amp; Continue →</button>
+    <button data-ef-guide="passthrough-route.save" type="button" class="btn btn-primary" onclick="savePassthrough()">Save &amp; Continue →</button>
     <a href="/upstream" class="btn btn-secondary">Previous</a>
   </div>
   {% endif %}
@@ -290,8 +290,8 @@ function addRouteRow(route = null) {
   row.className = 'mapping-row workflow-surface-detail';
   row.style.gridTemplateColumns = '1fr 1fr auto';
   row.innerHTML = `
-    <input type="text" class="route-match" placeholder="match value" value="${escapeHtml(route?.match || '')}">
-    <select class="route-target-select"></select>
+    <input data-ef-guide="passthrough-route.match" type="text" class="route-match" placeholder="match value" value="${escapeHtml(route?.match || '')}">
+    <select data-ef-guide="passthrough-route.target" class="route-target-select"></select>
     <button type="button" class="btn btn-secondary btn-sm" onclick="this.parentElement.remove()">✕</button>
   `;
   container.appendChild(row);
@@ -307,8 +307,8 @@ function addTransformRow(transform = null) {
   row.className = 'mapping-row workflow-surface-detail';
   row.style.gridTemplateColumns = '1fr 1fr 1fr auto';
   row.innerHTML = `
-    <input type="text" class="transform-source" placeholder="source field" value="${escapeHtml(transform?.source || '')}">
-    <input type="text" class="transform-target" placeholder="target field" value="${escapeHtml(transform?.target || '')}">
+    <input data-ef-guide="passthrough-route.source" type="text" class="transform-source" placeholder="source field" value="${escapeHtml(transform?.source || '')}">
+    <input data-ef-guide="passthrough-route.destination" type="text" class="transform-target" placeholder="target field" value="${escapeHtml(transform?.target || '')}">
     <input type="text" class="transform-default" placeholder="optional default" value="${escapeHtml(transform?.default || '')}">
     <button type="button" class="btn btn-secondary btn-sm" onclick="this.parentElement.remove()">✕</button>
   `;

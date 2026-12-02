@@ -683,7 +683,7 @@ def test_board_edit_control_is_a_real_link_and_updater_sets_href_not_dataset():
     template = TEMPLATE.read_text(encoding="utf-8")
 
     assert (
-        '<a href="/downstream?focus={{ item.display_name | urlencode }}" '
+        '<a data-ef-guide="downstream-interfaces.edit" href="/downstream?focus={{ item.display_name | urlencode }}" '
         'class="uxr-board-edit-btn" data-uxr-edit-target="{{ item.display_name }}">Edit</a>'
     ) in template
     assert "data-uxr-focus-url" not in template

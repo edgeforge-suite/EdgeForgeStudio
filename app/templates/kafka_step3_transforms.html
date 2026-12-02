@@ -11,7 +11,7 @@
   <div id="kafka-transforms-status" class="alert hidden" style="margin-top:16px"></div>
 
   <div class="step-actions">
-    <button type="button" class="btn btn-primary" onclick="saveKafkaTransforms()">Save &amp; Continue →</button>
+    <button data-ef-guide="kafka-transform-mappings.save" type="button" class="btn btn-primary" onclick="saveKafkaTransforms()">Save &amp; Continue →</button>
     <a href="/kafka/routes" class="btn btn-secondary">Previous</a>
   </div>
 </div>
@@ -177,10 +177,10 @@ function routeTransformTemplate(routeName) {
         </div>
         <div class="step-heading-actions">${mappingBadgeMarkup}</div>
       </div>
-      <div class="kafka-transform-section workflow-surface-subsection">
+      <div data-ef-guide="kafka-transform-mappings.request" class="kafka-transform-section workflow-surface-subsection">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
           <strong>Request Mappings</strong>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="addMappingRow(this.closest('.kafka-transform-card').querySelector('.request-mappings'))">+ Add Mapping</button>
+          <button data-ef-guide="kafka-transform-mappings.add-mapping" type="button" class="btn btn-secondary btn-sm" onclick="addMappingRow(this.closest('.kafka-transform-card').querySelector('.request-mappings'))">+ Add Mapping</button>
         </div>
         <div class="request-mappings workflow-row-list" style="display:grid;gap:8px;margin-top:12px"></div>
       </div>

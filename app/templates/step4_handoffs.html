@@ -46,7 +46,7 @@
     </div>
     <div class="uxr-board-row-right">
       <span class="badge badge-{{ 'ready' if item.state == 'ready' else ('draft' if item.state == 'draft' else 'warning') }}">{{ 'Ready' if item.state == 'ready' else ('Draft' if item.state == 'draft' else ('Blocked' if item.state == 'blocks_export' else ('Needs action' if item.state == 'needs_action' else 'Review DDL'))) }}</span>
-      <a href="/handoffs?focus={{ item.display_name | urlencode }}" class="uxr-board-edit-btn" data-uxr-edit-target="{{ item.display_name }}">Edit</a>
+      <a data-ef-guide="data-handoffs.edit" href="/handoffs?focus={{ item.display_name | urlencode }}" class="uxr-board-edit-btn" data-uxr-edit-target="{{ item.display_name }}">Edit</a>
     </div>
   </div>
   {% endmacro %}
@@ -61,7 +61,7 @@
     {% if uxr_h_warning %}<span><strong data-uxr-stat="review">{{ uxr_h_warning | length }}</strong> need review</span>{% endif %}
   </div>
 
-  <div class="uxr-board uxr-zone-scan" data-uxr-board="handoffs" role="region" aria-label="Data handoff triage board">
+  <div class="uxr-board uxr-zone-scan" data-uxr-board="handoffs" role="region" aria-label="Data handoff triage board" data-ef-guide="data-handoffs.handoff-board">
     <div class="uxr-board-filters" role="group" aria-label="Filter data handoffs">
       <button type="button" class="uxr-chip is-on" aria-pressed="true" data-uxr-filter="state:all">All &middot; <span class="uxr-chip-count">{{ uxr_h_total }}</span></button>
       {% if uxr_h_attn %}<button type="button" class="uxr-chip" aria-pressed="false" data-uxr-filter="state:attention">Needs action &middot; <span class="uxr-chip-count">{{ uxr_h_attn | length }}</span></button>{% endif %}
@@ -133,7 +133,7 @@
 
   {% if focus_name %}
   <div class="step-actions" data-uxr-editor-actions>
-    <button class="btn btn-primary" type="button" data-uxr-save-one>Save</button>
+    <button data-ef-guide="data-handoffs.save" class="btn btn-primary" type="button" data-uxr-save-one>Save</button>
     <button class="btn btn-secondary" type="button" data-uxr-cancel-focus data-dirty-ignore>Cancel</button>
   </div>
   <div class="step-actions" data-uxr-step-actions>
@@ -141,12 +141,12 @@
     <a href="/entities" class="btn btn-secondary" data-dirty-navigation>Previous</a>
   </div>
   {% else %}
-  <button class="btn btn-secondary" onclick="addHandoff()" style="margin-bottom:16px">
+  <button data-ef-guide="data-handoffs.add" class="btn btn-secondary" onclick="addHandoff()" style="margin-bottom:16px">
     + Add Data Handoff
   </button>
 
   <div class="step-actions">
-    <button class="btn btn-primary" onclick="saveNewHandoffs()">Save New &amp; Continue →</button>
+    <button data-ef-guide="data-handoffs.save-new" class="btn btn-primary" onclick="saveNewHandoffs()">Save New &amp; Continue →</button>
     <a href="/entities" class="btn btn-secondary">Previous</a>
     <a href="/downstream" class="btn btn-secondary">Skip →</a>
   </div>
@@ -165,7 +165,7 @@
     <div id="identity" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
       <div class="field">
         <label>Handoff Name *</label>
-        <input type="text" class="h-name" placeholder="e.g. customer-staging-table">
+        <input data-ef-guide="data-handoffs.name" type="text" class="h-name" placeholder="e.g. customer-staging-table">
       </div>
       <div class="field">
         <label>System</label>
@@ -177,15 +177,15 @@
       </div>
       <div class="field">
         <label>Version</label>
-        <input type="text" class="h-version" placeholder="e.g. v1">
+        <input data-ef-guide="data-handoffs.version" type="text" class="h-version" placeholder="e.g. v1">
       </div>
       <div class="field">
         <label>Entity Name</label>
-        <input type="text" class="h-entity" placeholder="e.g. Customer">
+        <input data-ef-guide="data-handoffs.entity" type="text" class="h-entity" placeholder="e.g. Customer">
       </div>
       <div class="field">
         <label>Table Name *</label>
-        <input type="text" class="h-table-name" placeholder="e.g. customer_stage">
+        <input data-ef-guide="data-handoffs.table" type="text" class="h-table-name" placeholder="e.g. customer_stage">
         <div class="hint h-table-name-hint">Used in the generated CREATE TABLE statement.</div>
       </div>
     </div>
@@ -244,7 +244,7 @@
 
     <!-- Manual DDL override (escape hatch) -->
     <details style="margin-top:12px">
-      <summary style="cursor:pointer;font-size:0.82rem;color:#6b7280;font-weight:600">
+      <summary data-ef-guide="data-handoffs.manual-sql" style="cursor:pointer;font-size:0.82rem;color:#6b7280;font-weight:600">
         ✏️ Manual DDL override (advanced)
       </summary>
       <div class="alert alert-warn" style="margin:8px 0 6px;font-size:0.82rem">
@@ -253,7 +253,7 @@
       <div class="alert alert-info h-manual-ddl-authority hidden" style="margin:8px 0 6px;font-size:0.82rem">
         Manual DDL override is active. Table Name is read from the CREATE TABLE statement.
       </div>
-      <textarea class="h-ddl-manual" rows="5" placeholder="CREATE TABLE customer_stage (
+      <textarea data-ef-guide="data-handoffs.sql" class="h-ddl-manual" rows="5" placeholder="CREATE TABLE customer_stage (
   customer_id VARCHAR(64) NOT NULL,
   customer_name VARCHAR(128)
 );"></textarea>
@@ -263,7 +263,7 @@
     <h4 id="mappings" style="margin-top:18px">Field Mappings (Entity → staging column)</h4>
     <p class="text-muted text-sm">source = <code>Entity.field</code>, target = staging column name</p>
     <div class="h-mappings-container"></div>
-    <button class="btn btn-secondary btn-sm mt-2"
+    <button data-ef-guide="data-handoffs.add-mapping" class="btn btn-secondary btn-sm mt-2"
             onclick="addMappingRowEl(this.previousElementSibling, 'Entity.field', 'column_name')">+ Add Mapping</button>
     {% if focus_name %}
     <div class="uxr-seedbox uxr-zone-derived" data-uxr-handoff-seed style="margin-top:12px">
@@ -680,8 +680,8 @@ function addMappingRowEl(container, srcHint, tgtHint) {
   const row = document.createElement('div');
   row.className = 'mapping-row';
   row.innerHTML = `
-    <input type="text" placeholder="${escapeHtml(srcHint)}" class="map-source">
-    <input type="text" placeholder="${escapeHtml(tgtHint)}" class="map-target">
+    <input data-ef-guide="data-handoffs.mapping-source" type="text" placeholder="${escapeHtml(srcHint)}" class="map-source">
+    <input data-ef-guide="data-handoffs.mapping-target" type="text" placeholder="${escapeHtml(tgtHint)}" class="map-target">
     <button type="button" class="btn btn-secondary btn-sm" onclick="this.parentElement.remove()">✕</button>
   `;
   container.appendChild(row);

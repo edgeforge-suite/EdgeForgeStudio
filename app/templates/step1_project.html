@@ -31,7 +31,7 @@
           <label>App Type / Archetype <span style="color:var(--danger)">*</span></label>
           <div class="kickoff-archetype-grid">
             {% for archetype in app_archetypes %}
-            <label class="kickoff-archetype-card workflow-surface-card">
+            <label data-ef-guide="project-setup.app-type" class="kickoff-archetype-card workflow-surface-card">
               <div class="kickoff-archetype-radio">
                 <input
                   type="radio"
@@ -53,18 +53,18 @@
         <div class="grid-2">
           <div class="field">
             <label for="app_name">App Name <span style="color:var(--danger)">*</span></label>
-            <input type="text" id="app_name" name="app_name" value="{{ session.app_name }}" placeholder="e.g. DDA App" required>
+            <input data-ef-guide="project-setup.name" type="text" id="app_name" name="app_name" value="{{ session.app_name }}" placeholder="e.g. DDA App" required>
           </div>
 
           <div class="field">
             <label for="bounded_context">Bounded Context <span style="color:var(--danger)">*</span></label>
-            <input type="text" id="bounded_context" name="bounded_context" value="{{ session.bounded_context }}" placeholder="e.g. dda, accounts, loans" required>
+            <input data-ef-guide="project-setup.context" type="text" id="bounded_context" name="bounded_context" value="{{ session.bounded_context }}" placeholder="e.g. dda, accounts, loans" required>
             <div class="hint">Used as the Java package root and project folder name.</div>
           </div>
 
           <div class="field">
             <label for="target_profile">Target Profile <span style="color:var(--danger)">*</span></label>
-            <select id="target_profile" name="target_profile" required>
+            <select data-ef-guide="project-setup.runtime-profile" id="target_profile" name="target_profile" required>
               <option value="">— Select a profile —</option>
               {% for p in profiles %}
               <option value="{{ p.id }}" {{ 'selected' if session.target_profile == p.id else '' }}>{{ p.label }}</option>
@@ -74,14 +74,14 @@
 
           <div class="field">
             <label for="output_path">Output Path</label>
-            <input type="text" id="output_path" name="output_path" value="{{ session.output_path }}" placeholder="e.g. ~/Documents/GitHub/AppBuilder/GeneratedApps">
+            <input data-ef-guide="project-setup.output" type="text" id="output_path" name="output_path" value="{{ session.output_path }}" placeholder="e.g. ~/Documents/GitHub/AppBuilder/GeneratedApps">
             <div class="hint">Where to write the generated package. Defaults to ~/Documents/GitHub/AppBuilder/GeneratedApps.</div>
           </div>
         </div>
 
         <div class="field">
           <label for="appbuilder_repo_path">EdgeForge Local Repo Path</label>
-          <input type="text" id="appbuilder_repo_path" name="appbuilder_repo_path" value="{{ session.appbuilder_repo_path }}" placeholder="e.g. ../EdgeForge or set EDGEFORGE_STUDIO_DEFAULT_ENGINE_REPO">
+          <input data-ef-guide="project-setup.engine" type="text" id="appbuilder_repo_path" name="appbuilder_repo_path" value="{{ session.appbuilder_repo_path }}" placeholder="e.g. ../EdgeForge or set EDGEFORGE_STUDIO_DEFAULT_ENGINE_REPO">
           <div class="hint">Local filesystem path to your EdgeForge checkout. Used for manifest validation, <code>assess</code>, and <code>generate</code>.</div>
         </div>
       </div>
@@ -106,7 +106,7 @@
             <span class="kickoff-section-label">Assistive Features</span>
             <h3>Knowledge Assist</h3>
           </div>
-          <label class="assist-toggle" for="knowledge_assist_enabled">
+          <label data-ef-guide="project-setup.knowledge-assist" class="assist-toggle" for="knowledge_assist_enabled">
             <input
               type="checkbox"
               id="knowledge_assist_enabled"
@@ -190,7 +190,7 @@
     </div>
 
     <div class="step-actions">
-      <button type="submit" class="btn btn-primary">Save &amp; Continue →</button>
+      <button data-ef-guide="project-setup.save" type="submit" class="btn btn-primary">Save &amp; Continue →</button>
     </div>
   </form>
 </div>

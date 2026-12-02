@@ -77,7 +77,7 @@
 
 <div class="app-shell">
   <aside class="shell-sidebar">
-    <div class="sidebar-brand">
+    <div data-ef-guide="shell.brand" class="sidebar-brand">
       <svg class="sidebar-brand-mark" viewBox="58 262 884 476" aria-hidden="true" focusable="false">
         <path d="M206 458 L66 318 L66 436.8 L129.2 500 L66 563.2 L66 682 L206 542 Z" fill="#7db8ff"/>
         <path d="M794 458 L934 318 L934 436.8 L870.8 500 L934 563.2 L934 682 L794 542 Z" fill="#2dd4bf"/>
@@ -88,10 +88,10 @@
       <p class="sidebar-brand-tagline">Governed App Modernization Workflow</p>
     </div>
 
-    <nav class="wizard-nav" aria-label="Wizard steps">
+    <nav class="wizard-nav" data-ef-guide="shell.step-rail" aria-label="Wizard steps">
       {% for nav_step in nav_steps %}
         {% if nav_step.is_applicable and nav_step.route %}
-        <a
+        <a data-ef-guide="shell.step"
           href="{{ nav_step.route }}"
           class="wizard-nav-link is-{{ nav_step.state }}"
           data-step-state="{{ nav_step.state }}"
@@ -126,7 +126,7 @@
           </span>
         </a>
         {% else %}
-        <div class="wizard-nav-link is-not-applicable" data-step-state="not-applicable" aria-disabled="true">
+        <div data-ef-guide="shell.inapplicable-step" class="wizard-nav-link is-not-applicable" data-step-state="not-applicable" aria-disabled="true">
           <span class="wizard-nav-marker">{{ nav_step.position }}</span>
           <span class="wizard-nav-copy">
             <span class="wizard-nav-label">{{ nav_step.label }}</span>
@@ -137,19 +137,19 @@
       {% endfor %}
     </nav>
 
-    <div class="sidebar-project-file">
+    <div data-ef-guide="shell.project-file" class="sidebar-project-file">
       <p class="sidebar-section-label">Project File</p>
 
       <form method="post" action="/project/save" style="margin-bottom: 8px;">
         <input type="hidden" name="_edgeforge_csrf_token" value="{{ request.state.csrf_token if request is defined and request.state.csrf_token is defined else '' }}">
-        <button type="submit" class="btn btn-secondary sidebar-file-btn" aria-label="Save Project">
+        <button data-ef-guide="shell.save-project" type="submit" class="btn btn-secondary sidebar-file-btn" aria-label="Save Project">
           <span class="sidebar-file-icon" aria-hidden="true">&#8681;</span> <span class="sidebar-file-btn-label">Save Project</span>
         </button>
       </form>
 
       <form method="post" action="/project/open" enctype="multipart/form-data">
         <input type="hidden" name="_edgeforge_csrf_token" value="{{ request.state.csrf_token if request is defined and request.state.csrf_token is defined else '' }}">
-        <label
+        <label data-ef-guide="shell.open-project"
           for="project-file-input"
           class="btn btn-secondary sidebar-file-btn"
           title="Upload a previously saved Studio project JSON file"
@@ -170,7 +170,7 @@
   </aside>
 
   <div class="shell-workspace">
-    <header class="shell-header">
+    <header data-ef-guide="shell.project-header" class="shell-header">
       <div class="shell-header-title-group">
         <div class="shell-kicker">Governed authoring workspace</div>
         <h2 class="shell-project-title">{{ shell_name }}</h2>
@@ -180,11 +180,11 @@
       </div>
 
       <div class="shell-header-meta">
-        <span class="shell-pill">{{ shell_archetype }}</span>
-        <span class="shell-pill shell-step-indicator">Step {{ shell_step_num }} of 8</span>
+        <span data-ef-guide="shell.archetype" class="shell-pill">{{ shell_archetype }}</span>
+        <span data-ef-guide="shell.step-indicator" class="shell-pill shell-step-indicator">Step {{ shell_step_num }} of 8</span>
         <details class="shell-data-handling">
-          <summary class="shell-pill shell-data-handling-toggle">Data handling</summary>
-          <div
+          <summary data-ef-guide="shell.data-handling" class="shell-pill shell-data-handling-toggle">Data handling</summary>
+          <div data-ef-guide="shell.data-notice"
             class="data-handling-notice shell-data-handling-panel"
             id="studio-data-handling-note"
             role="note"
@@ -192,7 +192,7 @@
             Use synthetic or approved content only. Studio does not sanitize uploaded or pasted content. Depending on the workflow, it may be retained in project state, Knowledge Workspace storage, and exported packages.
           </div>
         </details>
-        <button
+        <button data-ef-guide="shell.context-toggle"
           type="button"
           class="btn btn-secondary btn-sm shell-toggle-btn"
           data-shell-toggle="rail"
@@ -202,7 +202,7 @@
           Toggle Right Rail
         </button>
         {% if show_shell_drawer %}
-        <button
+        <button data-ef-guide="shell.review-toggle"
           type="button"
           class="btn btn-secondary btn-sm shell-toggle-btn"
           data-shell-toggle="drawer"

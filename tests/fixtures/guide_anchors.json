@@ -1,0 +1,1027 @@
+{
+  "shell": {
+    "shell.brand": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "shell.step-rail": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "shell.step": {
+      "verify": "server",
+      "repeats": true,
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "shell.inapplicable-step": {
+      "verify": "server",
+      "repeats": true,
+      "app_types": [
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "shell.project-file": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "shell.save-project": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "shell.open-project": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "shell.project-header": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "shell.archetype": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "shell.step-indicator": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "shell.data-handling": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "shell.data-notice": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "shell.context-toggle": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "shell.review-toggle": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    }
+  },
+  "project-setup": {
+    "project-setup.app-type": {
+      "verify": "server",
+      "repeats": true,
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "project-setup.name": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "project-setup.context": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "project-setup.runtime-profile": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "project-setup.output": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "project-setup.engine": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "project-setup.knowledge-assist": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    },
+    "project-setup.save": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router",
+        "kafka-integration"
+      ]
+    }
+  },
+  "passthrough-upstream": {
+    "passthrough-upstream.url-tab": {
+      "verify": "server",
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-upstream.upload-tab": {
+      "verify": "server",
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-upstream.manual-tab": {
+      "verify": "server",
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-upstream.source-url": {
+      "verify": "server",
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-upstream.fetch": {
+      "verify": "server",
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-upstream.source-file": {
+      "verify": "server",
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-upstream.classify": {
+      "verify": "server",
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-upstream.ingest-status": {
+      "verify": "server",
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-upstream.operations": {
+      "verify": "server",
+      "app_types": [
+        "passthrough-router"
+      ]
+    }
+  },
+  "upstream-ingest": {
+    "upstream-ingest.url-tab": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "upstream-ingest.upload-tab": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "upstream-ingest.manual-tab": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "upstream-ingest.source-url": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "upstream-ingest.fetch": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "upstream-ingest.source-file": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "upstream-ingest.classify": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "upstream-ingest.ingest-status": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "upstream-ingest.classifications": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    }
+  },
+  "entity-model": {
+    "entity-model.entity": {
+      "verify": "server",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "entity-model.persistence-identity": {
+      "verify": "server",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "entity-model.save-identity": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "entity-model.operation-table": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "entity-model.operation": {
+      "verify": "server",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "entity-model.operation-entity": {
+      "verify": "server",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "entity-model.save-selection": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "entity-model.save-mappings": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "entity-model.operation-samples": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "entity-model.request-sample": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "entity-model.response-sample": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "entity-model.field-mappings": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "entity-model.mapping-source": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "entity-model.mapping-target": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    }
+  },
+  "data-handoffs": {
+    "data-handoffs.handoff-board": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "data-handoffs.edit": {
+      "verify": "server",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "data-handoffs.add": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "data-handoffs.save-new": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "data-handoffs.name": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "data-handoffs.version": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "data-handoffs.entity": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "data-handoffs.table": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "data-handoffs.manual-sql": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "data-handoffs.sql": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "data-handoffs.add-mapping": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "data-handoffs.mapping-source": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "data-handoffs.mapping-target": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "data-handoffs.save": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    }
+  },
+  "downstream-interfaces": {
+    "downstream-interfaces.interface-board": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "downstream-interfaces.edit": {
+      "verify": "server",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "downstream-interfaces.add": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "downstream-interfaces.save-new": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "downstream-interfaces.name": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "downstream-interfaces.type": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "downstream-interfaces.version": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "downstream-interfaces.entity": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "downstream-interfaces.add-field": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "downstream-interfaces.field-name": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "downstream-interfaces.start": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "downstream-interfaces.length": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "downstream-interfaces.add-mapping": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "downstream-interfaces.mapping-source": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "downstream-interfaces.mapping-target": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    }
+  },
+  "rules-mappings": {
+    "rules-mappings.rules-board": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "rules-mappings.edit": {
+      "verify": "server",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "rules-mappings.field-rules": {
+      "verify": "server",
+      "repeats": true,
+      "app_types": [
+        "crud"
+      ]
+    },
+    "rules-mappings.save": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "rules-mappings.legacy": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "rules-mappings.notes": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "rules-mappings.continue": {
+      "verify": "server",
+      "app_types": [
+        "passthrough-router"
+      ]
+    }
+  },
+  "review": {
+    "review.trace": {
+      "verify": "server",
+      "app_types": [
+        "crud"
+      ]
+    },
+    "review.review-posture": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "review.manifest-tab": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "review.history-tab": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "review.completeness-tab": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "review.manifest": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "review.completeness": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "review.history": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    }
+  },
+  "export-build-run": {
+    "export-build-run.write": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "export-build-run.validate": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "export-build-run.assess": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "export-build-run.pipeline": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "export-build-run.generate": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "export-build-run.build": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "export-build-run.run": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "export-build-run.stop": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "export-build-run.build-status": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "export-build-run.run-status": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    },
+    "export-build-run.address": {
+      "verify": "server",
+      "app_types": [
+        "crud",
+        "passthrough-router"
+      ]
+    }
+  },
+  "passthrough-route": {
+    "passthrough-route.inbound": {
+      "verify": "server",
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-route.add-target": {
+      "verify": "server",
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-route.route-field": {
+      "verify": "server",
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-route.default-target": {
+      "verify": "server",
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-route.add-route": {
+      "verify": "server",
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-route.match": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-route.target": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-route.add-transform": {
+      "verify": "server",
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-route.source": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-route.destination": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "passthrough-router"
+      ]
+    },
+    "passthrough-route.save": {
+      "verify": "server",
+      "app_types": [
+        "passthrough-router"
+      ]
+    }
+  },
+  "kafka-topic-ingest": {
+    "kafka-topic-ingest.consumer-group": {
+      "verify": "server",
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-topic-ingest.concurrency": {
+      "verify": "server",
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-topic-ingest.add-route": {
+      "verify": "server",
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-topic-ingest.route-name": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-topic-ingest.upstream-topic": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-topic-ingest.upstream-system": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-topic-ingest.downstream-topic": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-topic-ingest.downstream-system": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-topic-ingest.schemas": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-topic-ingest.input-schema": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-topic-ingest.output-schema": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-topic-ingest.save": {
+      "verify": "server",
+      "app_types": [
+        "kafka-integration"
+      ]
+    }
+  },
+  "kafka-route-model": {
+    "kafka-route-model.one-way": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-route-model.reply": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-route-model.router": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-route-model.upstream-reply": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-route-model.downstream-reply": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-route-model.upstream-reply-schema": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-route-model.downstream-reply-schema": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-route-model.correlation-source": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-route-model.correlation-field": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-route-model.timeout": {
+      "verify": "browser",
+      "repeats": true,
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-route-model.save": {
+      "verify": "server",
+      "app_types": [
+        "kafka-integration"
+      ]
+    }
+  },
+  "kafka-transform-mappings": {
+    "kafka-transform-mappings.request": {
+      "verify": "browser",
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-transform-mappings.add-mapping": {
+      "verify": "browser",
+      "app_types": [
+        "kafka-integration"
+      ]
+    },
+    "kafka-transform-mappings.save": {
+      "verify": "server",
+      "app_types": [
+        "kafka-integration"
+      ]
+    }
+  }
+}
