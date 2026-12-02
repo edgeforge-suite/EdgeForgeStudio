@@ -20,21 +20,21 @@
 | `pip install` fails while downloading (a timeout, `403` or `407`) | pip can't download from PyPI. Step 2 only checked that PyPI answers. Set pip up for your organization's proxy or mirror, or ask your network team. | [Step 4](lab-1.md#step-4) |
 | `pip check` lists conflicts | The environment mixes packages. Make sure every command used that checkout's own `.venv/bin/python`. If conflicts remain, choose a new checkouts folder in Setup and repeat from step 3. | [Step 4](lab-1.md#step-4) |
 | `python3.11 -m venv` fails | mac: Reinstall Python 3.11 from a full installer, then repeat this step. · linux: Install the venv module for Python 3.11 (on Debian and Ubuntu, the `python3.11-venv` package), then repeat this step. | [Step 4](lab-1.md#step-4) |
-| `Address already in use` | Another program uses port {{STUDIO_PORT}}. Pick another Studio port in Setup, then run this step again. | [Step 5](lab-1.md#step-5) |
+| `Address already in use` | Another program uses your Studio port (8080 unless you changed it). Pick another Studio port in Setup, then run this step again. | [Step 5](lab-1.md#step-5) |
 | `no such file or directory: .venv/bin/uvicorn` | Studio's environment was not created. Go back to step 4. | [Step 5](lab-1.md#step-5) |
 | `cd` reports `no such file or directory` | The box stopped before starting anything. Check the checkouts folder in Setup, and that step 3 finished. | [Step 5](lab-1.md#step-5) |
-| Studio does not open | Check that terminal 1 is still running and that the address uses port {{STUDIO_PORT}}. | [Step 6](lab-1.md#step-6) |
+| Studio does not open | Check that terminal 1 is still running and that the address uses your Studio port (8080 unless you changed it). | [Step 6](lab-1.md#step-6) |
 | A different app name | Another file was chosen. Open the file named above. | [Step 6](lab-1.md#step-6) |
 | The Java 21 / PostgreSQL profile is still selected | The sample's default is Java 21 with PostgreSQL. Choose `springboot-legacy-compatible`. | [Step 7](lab-1.md#step-7) |
-| The output path is rejected | It must be inside this session's workspace folder: `{{STATE_DIR}}/workspaces/<listed folder>/output`. | [Step 7](lab-1.md#step-7) |
+| The output path is rejected | It must be inside this session's workspace folder: `your Studio state folder/workspaces/<listed folder>/output`. | [Step 7](lab-1.md#step-7) |
 | `ls` says `No such file or directory` | Check the folder entered in step 5 against the path printed in terminal 1. | [Step 7](lab-1.md#step-7) |
 | Other operations are selected in Step 3 | Clear them. This lab covers `createAccount` only; the sample's other descriptions are not tested behaviour. | [Step 8](lab-1.md#step-8) |
-| Generate can't find the Engine | Check the Engine path in Studio's Step 1. It should be `{{ENGINE_DIR}}`. | [Step 9](lab-1.md#step-9) |
+| Generate can't find the Engine | Check the Engine path in Studio's Step 1. It should be `your Engine checkout`. | [Step 9](lab-1.md#step-9) |
 | Build fails while downloading | Maven can't download what the build needs. Step 2 only checked that Maven Central answers. Set Maven up for your organization's proxy or mirror, or ask your network team. | [Step 9](lab-1.md#step-9) |
 | Build fails with a Java version error | Java and Maven must both use JDK 17, and the profile must be `springboot-legacy-compatible`. See steps 1 and 7. | [Step 9](lab-1.md#step-9) |
 | Docker Studio exports must stay under /workspace/data/GeneratedApps. | Restart with fresh state under the configured Docker output root as described in the Start Studio step. Open the saved project and choose the output folder inside that session workspace. | [Step 9](lab-1.md#step-9) |
-| `Connection refused` | Nothing listens on port {{APP_PORT}}. Check the address in Studio's Step 8 and the App port in Setup. | [Step 10](lab-1.md#step-10) |
-| Every request gets an HTML page or 404 | You may be calling Studio (port {{STUDIO_PORT}}). Use the app's port from step 9. | [Step 10](lab-1.md#step-10) |
+| `Connection refused` | Nothing listens on your generated app’s port. Check the address in Studio's Step 8 and the App port in Setup. | [Step 10](lab-1.md#step-10) |
+| Every request gets an HTML page or 404 | You may be calling Studio (your Studio port (8080 unless you changed it)). Use the app's port from step 9. | [Step 10](lab-1.md#step-10) |
 | A `curl` line prints nothing: something still answers on that port | mac: For Studio's port, press Ctrl+C in terminal 1. For the app's port, use **Stop** in Studio's Step 8; if Studio is already stopped, quit the app's Java process in Activity Monitor. Remove nothing until both lines fail to connect. · linux: For Studio's port, press Ctrl+C in terminal 1. For the app's port, use **Stop** in Studio's Step 8; if Studio is already stopped, end the app's Java process in your system monitor. Remove nothing until both lines fail to connect. | [Step 11](lab-1.md#step-11) |
 | `EF_LAB1_TMP: is not set in this terminal` | Nothing was listed or removed. Use terminal 1. If you closed it, use the last box, which looks at the Setup state folder instead. | [Step 11](lab-1.md#step-11) |
 | The name doesn't start with `tmp.`, the listing shows more than `studio-state`, or you aren't sure | Remove nothing. This isn't only the folder step 5 made, or the Setup value doesn't match it. Leaving it in place is safe. | [Step 11](lab-1.md#step-11) |

@@ -221,6 +221,8 @@
   var progText = doc.querySelector('.prog-text'), resume = doc.querySelector('.resume');
   function paintProgress() {
     var n = Object.keys(state.marks).length;
+    const progress=doc.querySelector(".lab-context progress");
+    if(progress)progress.value=n;
     progText.textContent = 'Your notes: ' + n + ' of ' + NSTEPS + ' steps marked as seen. Not verified: the guide can\'t see your machine.';
     var next = steps.filter(function (li) { return !state.marks[li.getAttribute('data-step')]; })[0];
     resume.hidden = !next;
@@ -354,6 +356,7 @@
       let active=steps[0];
       for(const step of steps)if(step.getBoundingClientRect().top <= 170)active=step;
       picker.value=active.dataset.step;
+      doc.querySelector('.step-position').textContent='Step '+picker.value+' of '+steps.length+' · '+cfg.titles[Number(picker.value)-1];
       jumps.forEach(a=>{if(a.dataset.jump===picker.value)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');});
     }
     picker.addEventListener('change',()=>{location.hash='step-'+picker.value;});

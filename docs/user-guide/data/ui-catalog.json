@@ -281,7 +281,7 @@
           "tip": "Choose a saved Studio project JSON to restore its authoring state.",
           "explain": "Choose a saved Studio project JSON to restore its authoring state.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Read the displayed value. In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste.",
             "example": "",
             "required": false,
             "author": "studio"
@@ -744,7 +744,7 @@
           "tip": "Set the directory where Studio writes the exported manifest package.",
           "explain": "Use a writable directory for the exported package. With regeneration preview enabled, Studio confines the path to this session’s workspace.",
           "enter": {
-            "format": "Choose a local folder. In Lab 1, use the output folder inside the session workspace.",
+            "format": "Required in Labs 1 and 2. Choose the output folder inside your session workspace.",
             "example": "/tmp/guide-demo/workspaces/SESSION/output",
             "required": false,
             "author": "user"
@@ -1127,7 +1127,7 @@
           "tip": "Select a reviewed JSON or YAML OpenAPI file.",
           "explain": "Select a reviewed JSON or YAML OpenAPI file.",
           "enter": {
-            "format": "OpenAPI JSON or YAML file",
+            "format": "OpenAPI JSON or YAML file In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste.",
             "example": "account-api-spec.json",
             "required": false,
             "author": "user"
@@ -1339,7 +1339,7 @@
           "tip": "Include the canonical entity used by the selected operation.",
           "explain": "Include the canonical entity used by the selected operation. Each matching row uses this control.",
           "enter": {
-            "format": "Check to include the named item. Clear to exclude it.",
+            "format": "Keep Account selected for the Account project.",
             "example": "Account",
             "required": true,
             "author": "user"
@@ -1382,12 +1382,12 @@
           "tip": "Choose the field used for repository identity and read-by-ID routes.",
           "explain": "In a fresh project, save the entity and operation selection, reopen Entity Model and choose the field. The Account labs use accountId to look up persisted records.",
           "enter": {
-            "format": "Choose an available option",
+            "format": "Choose accountId (string) after saving the Account selection.",
             "example": "accountId",
             "required": false,
             "author": "user"
           },
-          "effect": "Creates the explicit identity_overrides entry for Account.accountId.",
+          "effect": "Records Account.accountId as the persistence identity used by the Engine.",
           "errors": [],
           "when": {
             "app_types": [
@@ -1415,7 +1415,7 @@
           "tip": "Save the explicit persistence identity before exporting.",
           "explain": "Save the explicit persistence identity before exporting.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Choose Save Role Decisions after selecting the identity field.",
             "example": "",
             "required": false,
             "author": "user"
@@ -1447,12 +1447,12 @@
           "tip": "Review which operations are included and which entity each one belongs to.",
           "explain": "Review which operations are included and which entity each one belongs to.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Read the entity assignment and selection for each discovered operation.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows which operations will be included when you save the selection.",
           "errors": [],
           "when": {
             "app_types": [
@@ -1479,7 +1479,7 @@
           "tip": "Select the source operations to include in the upstream interface.",
           "explain": "In the Account walkthrough select createAccount. The source contract also lists two read operations. They remain outside the operation selection in these labs.",
           "enter": {
-            "format": "Check to include the named item. Clear to exclude it.",
+            "format": "Select createAccount for the Account lab and clear the other operations.",
             "example": "createAccount",
             "required": true,
             "author": "user"
@@ -1502,7 +1502,8 @@
               "snippet": "data-ef-guide=\"entity-model.operation\""
             }
           ],
-          "repeats": true
+          "repeats": true,
+          "name": "createAccount · operation selection"
         },
         {
           "id": "entity-model.operation-entity",
@@ -1512,7 +1513,7 @@
           "tip": "Assign the selected operation to its canonical entity.",
           "explain": "Assign the selected operation to its canonical entity. Each matching row uses this control.",
           "enter": {
-            "format": "Choose an available option",
+            "format": "Choose Account for the selected createAccount operation.",
             "example": "Account",
             "required": false,
             "author": "user"
@@ -1545,7 +1546,7 @@
           "tip": "Save the selection to create the upstream interface and reveal sample editing.",
           "explain": "Save the selection to create the upstream interface and reveal sample editing.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Save the entity, operation and assignment. In Lab 2, reopen Step 3 to choose the persistence identity.",
             "example": "",
             "required": false,
             "author": "user"
@@ -1577,7 +1578,7 @@
           "tip": "Save both sets of samples and mappings and open Data Handoffs.",
           "explain": "Save both sets of samples and mappings and open Data Handoffs.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Save the request and response mappings and continue to Data Handoffs.",
             "example": "",
             "required": false,
             "author": "user"
@@ -1609,12 +1610,12 @@
           "tip": "Expand the operation to review its request and response bodies.",
           "explain": "Expand the operation to review its request and response bodies. Each matching row uses this control.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Expand createAccount to enter its sample bodies.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Opens the request and response editors for the selected operation.",
           "errors": [],
           "when": {
             "app_types": [
@@ -1632,7 +1633,8 @@
               "snippet": "data-ef-guide=\"entity-model.operation-samples\""
             }
           ],
-          "repeats": true
+          "repeats": true,
+          "name": "createAccount · sample bodies"
         },
         {
           "id": "entity-model.request-sample",
@@ -1708,12 +1710,12 @@
           "tip": "Inspect the property-to-field pairs in both request and response directions.",
           "explain": "Check both tables. The Account example maps six request fields and six response fields. The request and response use opposite directions.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Expand Field Mappings to review both directions.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows the editable API-to-entity and entity-to-API field pairs.",
           "errors": [],
           "when": {
             "app_types": [
@@ -1741,7 +1743,7 @@
           "tip": "Use the property name as it appears in the API payload.",
           "explain": "Use the property name as it appears in the API payload. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Enter the field name from the source side of this mapping.",
             "example": "accountId",
             "required": false,
             "author": "user"
@@ -1774,7 +1776,7 @@
           "tip": "Choose the destination field for this direction of the mapping.",
           "explain": "Set the canonical destination for this API field. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Enter its matching field on the destination side.",
             "example": "Account.accountId",
             "required": false,
             "author": "user"
@@ -4286,7 +4288,7 @@
           "tip": "Select a reviewed JSON or YAML OpenAPI file.",
           "explain": "Select a reviewed JSON or YAML OpenAPI file.",
           "enter": {
-            "format": "OpenAPI JSON or YAML file",
+            "format": "OpenAPI JSON or YAML file In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste.",
             "example": "account-api-spec.json",
             "required": false,
             "author": "user"

@@ -21,10 +21,10 @@ In the commands below, substitute your own values for the double-braced names. U
 | STATE_DIR | Studio state folder. Use the new state folder printed when starting the fresh Studio instance. | Set this value |
 | APP_PORT | App port. Read the generated app port in Step 8. | Set this value |
 
-- ENGINE_DIR = {{WORKDIR}}/EdgeForge
-- STUDIO_DIR = {{WORKDIR}}/EdgeForgeStudio
-- SAMPLE_PROJECT = {{STUDIO_DIR}}/docs/sample-packs/fs-account-servicing/project/fs-account-servicing.edgeforge-project.json
-- ACCOUNT_PACK = {{STUDIO_DIR}}/docs/sample-packs/fs-account-servicing
+- ENGINE_DIR = your checkouts folder/EdgeForge
+- STUDIO_DIR = your checkouts folder/EdgeForgeStudio
+- SAMPLE_PROJECT = your Studio checkout/docs/sample-packs/fs-account-servicing/project/fs-account-servicing.edgeforge-project.json
+- ACCOUNT_PACK = your Studio checkout/docs/sample-packs/fs-account-servicing
 
 A checkpoint records your own observation.
 
@@ -34,9 +34,9 @@ A checkpoint records your own observation.
 
 Start an isolated Studio instance using Lab 1 step 5. Open its loopback address in one browser session. Leave Open Project alone for this lab.
 
-Choose **CRUD**, enter **Synthetic Account Servicing** and bounded context `account-servicing`. Choose `springboot-legacy-compatible` and leave Knowledge Assist off. Use `{{ENGINE_DIR}}` as the Engine path.
+Choose **CRUD**, enter **Synthetic Account Servicing** and bounded context `account-servicing`. Choose `springboot-legacy-compatible` and leave Knowledge Assist off. Use `your Engine checkout` as the Engine path.
 
-List the single session folder as in Lab 1 step 7. Set Output Path to `{{STATE_DIR}}/workspaces/<listed folder>/output`. Choose **Save & Continue**.
+List the single session folder as in Lab 1 step 7. Set Output Path to `your Studio state folder/workspaces/<listed folder>/output`. Choose **Save & Continue**.
 
 **You should see** Step 2 opens with a new upstream contract form.
 
@@ -51,6 +51,8 @@ List the single session folder as in Lab 1 step 7. Set Output Path to `{{STATE_D
 ## 2. Upload the Account contract
 
 Choose **Upload Spec File**. Select the file below, then **Upload & Classify**. Read Classification Results and continue to Entity Model.
+
+In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste.
 
 **OpenAPI file**
 
@@ -72,7 +74,7 @@ Choose **Upload Spec File**. Select the file below, then **Upload & Classify**. 
 
 Keep **Account**. Select only `createAccount` and assign it to `Account`. Choose **Save Selection**. Reopen Entity Model from the step rail so the saved entity appears in Identity Role Lens.
 
-Choose `accountId` under **Persistence identity**, then **Save Role Decisions**. Expand `createAccount` under Phase 2. Paste the contents of `{{ACCOUNT_PACK}}/samples/sample-createaccount-request.json` in Request JSON and the corresponding `sample-createaccount-response.json` in Response JSON.
+Choose `accountId` under **Persistence identity**, then **Save Role Decisions**. Expand `createAccount` under Phase 2. Paste the contents of `your Account sample pack/samples/sample-createaccount-request.json` in Request JSON and the corresponding `sample-createaccount-response.json` in Response JSON.
 
 Expand **Field Mappings**. For request and response, verify `accountId`, `customerId`, `status`, `balance`, `currencyCode`, and `openedAt` each point to `Account.<field>`. Save & Continue to Step 4.
 
@@ -90,7 +92,7 @@ Expand **Field Mappings**. For request and response, verify `accountId`, `custom
 
 Choose **+ Add Data Handoff**. Set name `account-staging-table`, version `1.0`, entity `Account` and table `account_staging`. Keep type `staging-table`.
 
-Open **Manual DDL override (advanced)** and paste the entire contents of `{{ACCOUNT_PACK}}/contracts/account-staging-table.sql`. Preserve the `staging_row_id` primary key.
+Open **Manual DDL override (advanced)** and paste the entire contents of `your Account sample pack/contracts/account-staging-table.sql`. Preserve the `staging_row_id` primary key.
 
 Add three mappings: `Account.accountId → account_id`, `Account.customerId → customer_id`, and `Account.balance → balance`. Choose **Save New & Continue**.
 

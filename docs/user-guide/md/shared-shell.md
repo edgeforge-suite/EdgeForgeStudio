@@ -137,7 +137,7 @@ Choose a saved Studio project JSON to restore its authoring state.
 | Property | Details |
 | --- | --- |
 | Control | choice |
-| What to enter | Read the displayed value. |
+| What to enter | Read the displayed value. In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste. |
 | Example | — |
 | Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
 

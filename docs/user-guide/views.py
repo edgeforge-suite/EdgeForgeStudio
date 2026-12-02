@@ -12,6 +12,11 @@ def slug(key):
 
 
 def link(label, url):
+    if url.startswith(("https://", "http://")):
+        return (
+            f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{escape(label)}'
+            '<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>'
+        )
     return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
 
 
@@ -69,33 +74,6 @@ def lab_url(ref, html):
 
 def screen_url(key, html):
     return "#" + slug(key) if html else slug(key) + ".md"
-
-
-def screen_rail(key, screens):
-    kind = key.split("/")[0]
-    if kind == "shared":
-        return ""
-    crud = list(k for k in screens if k.startswith("crud/"))
-    overrides = {
-        int(s["title"][5]): k
-        for k, s in screens.items()
-        if k.startswith(kind + "/") and s["title"].startswith("Step ")
-    }
-    if kind == "kafka-integration":
-        overrides[4] = kind + "/kafka-transform-mappings"
-    links = []
-    for n, fallback in enumerate(crud, 1):
-        target = overrides.get(n, fallback)
-        if (kind == "passthrough-router" and n in (4, 5)) or (
-            kind == "kafka-integration" and n == 5
-        ):
-            item = f"<span>{n} · Not applicable</span>"
-        else:
-            name = screens[target]["title"].split(": ", 1)[-1]
-            current = ' aria-current="step"' if target == key else ""
-            item = f'<a href="#{slug(target)}"{current}>{n} · {escape(name)}</a>'
-        links.append(f"<li>{item}</li>")
-    return '<nav aria-label="Studio steps"><ol class="guide-rail">' + "".join(links) + "</ol></nav>"
 
 
 def element_card(key, e, n, revision, html):
@@ -213,7 +191,7 @@ def screen(key, s, pages, status, images, screens, css, html):
         if note not in {"uploads", "shared-build", "illustrative"}
     )
     if html:
-        items.insert(0, screen_rail(key, screens))
+        items.pop(0)  # The shared page header contains the purpose.
     items.append(h("Screen tour"))
     items.append(
         p(
@@ -333,7 +311,7 @@ def versions(status, pages, html):
             table(
                 ["Tested", "Value"],
                 [
-                    [k.title(), run[k]]
+                    [("JDK" if k == "jdk" else k.title()), run[k]]
                     for k in (
                         "date",
                         "platform",
@@ -356,9 +334,19 @@ def versions(status, pages, html):
                 html,
             ),
         ]
+    parts += browser_evidence(status, html)
+    parts += [
+        heading("Not yet tested", 2, html),
+        bullet(status["pending"], html),
+        paragraph(pages["a11y"], html),
+    ]
+    return "\n\n".join(parts)
+
+
+def browser_evidence(status, html):
     receipt = status["capture"]
     qa = status["guide_qa"]
-    parts += [
+    return [
         heading("Browser and capture checks", 2, html),
         paragraph(
             f"{receipt['screenshots']} WebP screenshots, {receipt['bytes']:,} bytes, at 1440 × 900 and device scale 2. {receipt['privacy']}",
@@ -379,8 +367,4 @@ def versions(status, pages, html):
             f"Studio main at {status['studio_main']}. The released v5.0.0 screens differ in the A2 brand panel and favicon. Capture revision {status['capture_revision']} also adds guide attributes across templates and the Entity Model script.",
             html,
         ),
-        heading("Not yet tested", 2, html),
-        bullet(status["pending"], html),
-        paragraph(pages["a11y"], html),
     ]
-    return "\n\n".join(parts)

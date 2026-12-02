@@ -11,6 +11,7 @@ from html import escape
 from pathlib import Path
 
 import checks
+import directory
 import illustrations
 import lab_render
 import shell
@@ -39,7 +40,7 @@ def document(title, body, entries, marker_css, config=None):
     style += (src / "reference.css").read_text() + "\n" + "\n".join(marker_css)
     scripts = [(src / "navigation.js").read_text()]
     data = {"search-index": json_html(entries)}
-    style += (src / "suite.css").read_text()
+    style += (src / "suite.css").read_text() + (src / "directories.css").read_text()
     if config is not None:
         scripts.append((src / "guide.js").read_text())
         data["guide-config"] = config
@@ -75,13 +76,25 @@ def lab_status(lab, runs):
     for run in runs:
         if run["lab"] != lab or run["result"].lower() != "passed":
             continue
-        platform = run["platform"]
-        name = platform.split(" (")[0].split(",")[0].replace("Debian GNU/Linux", "Debian")
-        if ", Docker," in platform:
-            name += " in Docker"
+        name = directory.platform_name(run["platform"])
         if name not in passed:
             passed.append(name)
-    return "Tested on " + " and on ".join(passed) + "." if passed else "No passing run recorded."
+    dates = sorted(
+        {
+            directory.friendly_date(run["date"])
+            for run in runs
+            if run["lab"] == lab and run["result"].lower() == "passed"
+        }
+    )
+    return (
+        "Tested by the EdgeForge maintainers on "
+        + ", ".join(dates)
+        + ": "
+        + " and ".join(passed)
+        + ". These are recorded runs, not live results."
+        if passed
+        else "No passing run recorded."
+    )
 
 
 def lab_screen(key, n, screens):
@@ -191,11 +204,20 @@ def build():
     looks = checks.load("content/look-for.json")
     checks.validate_figures(looks, labs, images)
 
+    pointers = checks.load("content/showcase.json")
+    checks.require(
+        [p["screen"] for p in pointers] == list(k for k in screens if k.startswith("crud/"))[1:],
+        "Showcase step order",
+    )
+    for pointer in pointers:
+        checks.keys(pointer, "screen title description source")
+        checks.citation(pointer["source"])
+
     def add_entry(label, text, url, group="Screens & controls"):
         search.append({"label": label, "text": label + ". " + text, "href": url, "group": group})
 
     def add_page(key, title, html, markdown, styled_title=False):
-        h = "" if styled_title else f'<h1 tabindex="-1">{escape(title)}</h1>'
+        h = "" if styled_title else directory.heading(title, directory.PURPOSES[key])
         hidden = "" if key == "home" else " hidden"
         panels.append(f'<section id="{key}" data-page{hidden}>{h}{html}</section>')
         if markdown is not None:
@@ -216,12 +238,22 @@ def build():
         )
         return v.bullet(links, html)
 
-    add_page("home", "Learn Studio by running it.", shell.home(pages, art, docs(True)), None, True)
+    add_page(
+        "home",
+        "From reviewed contracts to a running Spring Boot app.",
+        shell.home(pages, art, docs(True), pointers, status["capture_revision"]),
+        None,
+        True,
+    )
     mdhome = [
-        "# Learn Studio by running it.",
+        "# From reviewed contracts to a running Spring Boot app.",
         "[Start Lab 1: run the sample →](md/lab-1.md)",
         "Python 3.11 · JDK 17 · Maven 3.9+ · macOS or Linux",
-        "Set up → Open the sample → Generate and call it.",
+        "Contracts in → Reviewed package → Generated Spring Boot app.",
+        *[
+            v.mdlink(p["title"], "md/" + v.slug(p["screen"]) + ".md") + " — " + p["description"]
+            for p in pointers
+        ],
         "[What you’ll have at the end: the running address](assets/screens/crud-export-build-run-running-1.webp)",
         "## Already in Studio? Find a control",
         "[Find a control in the interactive guide](index.html#search)",
@@ -276,17 +308,34 @@ def build():
         )
         return "\n\n".join(chunks)
 
-    add_page("screens", "Studio screens", screen_list(True), screen_list(False))
-    lab_links = [
-        v.link(lab["lab"]["title"], key + ".html") + " — " + escape(lab["lab"]["goal"])
-        for key, lab in labs.items()
-    ]
-    add_page("labs", "Labs", v.bullet(lab_links, True), None)
+    add_page(
+        "screens",
+        "Studio screens",
+        directory.screens_index(screens, images, pages),
+        screen_list(False),
+    )
+    add_page("labs", "Labs", directory.labs_index(labs, art), None)
     for k, s in screens.items():
         args = (k, s, pages, status, images, screens, css)
-        kickoff = k == "crud/project-setup"
-        rendered = art.kickoff(k, s, status, pages) if kickoff else v.screen(*args, True)
-        add_page(v.slug(k), s["title"], rendered, v.screen(*args, False), kickoff)
+        tour = k in ("crud/project-setup", "crud/entity-model")
+        group = s["app_type"]
+        parent = [("Studio screens", "#screens")]
+        if group in directory.GROUPS:
+            parent.append((directory.GROUPS[group], "#screens-" + group))
+        rail, mobile, pager = directory.screen_navigation(k, screens)
+        body = art.tour(k, s, status, pages) if tour else v.screen(*args, True)
+        header = directory.heading(s["title"], s["purpose"], parent)
+        rendered = (
+            mobile
+            + '<div class="screen-layout">'
+            + rail
+            + '<div class="screen-main"><a hidden class="lab-return"></a>'
+            + header
+            + body
+            + pager
+            + "</div></div>"
+        )
+        add_page(v.slug(k), s["title"], rendered, v.screen(*args, False), True)
         add_entry(s["title"], s["purpose"], "index.html#" + v.slug(k))
         for e in s["elements"]:
             add_entry(
@@ -297,13 +346,13 @@ def build():
     add_page(
         "troubleshooting",
         "Troubleshooting",
-        v.troubleshoot(labs, screens, True),
-        v.troubleshoot(labs, screens, False),
+        directory.troubleshooting(labs, screens),
+        directory.reader_text(v.troubleshoot(labs, screens, False)),
     )
     add_page(
         "versions",
-        "Versions and test status",
-        v.versions(status, pages, True),
+        "Tested setups",
+        directory.tested(status, pages),
         v.versions(status, pages, False),
     )
     add_page(
@@ -315,8 +364,7 @@ def build():
     add_page(
         "search",
         "Search results",
-        '<p class="search-intro">Find a lab step, Studio control or fix.</p>'
-        + shell.search_form("search-again", "Search the guide", "results-q")
+        shell.search_form("search-again", "Search the guide", "results-q")
         + '<p id="result-count"></p><div id="results" class="search-results"></div>',
         None,
     )
@@ -377,7 +425,14 @@ def build():
         )
         out[key + ".html"] = document(lab["lab"]["title"], body, [], art.css, config)
         out["md/" + key + ".md"] = lab_md(key, lab, pages, citations, status, screens, looks, art)
+    for name, body in out.items():
+        if name.endswith(".md"):
+            blocks = re.split(r"(```(?:text|sh)\n.*?\n```)", body, flags=re.S)
+            out[name] = "".join(
+                block if i % 2 else directory.reader_text(block) for i, block in enumerate(blocks)
+            )
     checks.parity(out, labs, screens)
+    checks.reader_markup(out)
     return out
 
 

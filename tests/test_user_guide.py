@@ -55,3 +55,22 @@ def test_guide_rejects_drift(damage, diagnostic, monkeypatch, tmp_path):
             read("data/test-status.json"),
             read("data/citations.json"),
         )
+
+
+@pytest.mark.parametrize("defect", ["placeholder", "target", "rel", "arrow", "announcement"])
+def test_reader_markup_rejects_unresolved_text_and_incomplete_external_links(monkeypatch, defect):
+    monkeypatch.syspath_prepend(str(GUIDE))
+    from checks import reader_markup
+    from views import link
+
+    valid = link("Studio source", "https://example.org/source")
+    reader_markup({"example.html": valid + '<pre data-tpl="{{CHOICE}}">{{CHOICE}}</pre>'})
+    changes = {
+        "placeholder": valid + "<p>{{STUDIO_PORT}}</p>",
+        "target": valid.replace(' target="_blank"', ""),
+        "rel": valid.replace("noreferrer", ""),
+        "arrow": valid.replace("↗", ""),
+        "announcement": valid.replace("(opens in a new tab)", ""),
+    }
+    with pytest.raises(ValueError, match="visible placeholder|external link"):
+        reader_markup({"example.html": changes[defect]})

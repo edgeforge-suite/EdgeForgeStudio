@@ -10,7 +10,7 @@
   const errors = [];
   let checked = 0;
   const body = document.body;
-  for (const el of body.querySelectorAll('a,button,summary,input,h1,h2,h3,p,li,td,th,span,div,code,label,strong,em,legend,small')) {
+  for (const el of body.querySelectorAll('a,button,summary,input,h1,h2,h3,h4,p,li,td,th,dt,dd,figcaption,mark,span,div,code,label,strong,em,legend,small')) {
     if (!el.checkVisibility({visibilityProperty:true,opacityProperty:true}) || !el.getClientRects().length ||
         el.closest('.sr-only, [hidden]')) continue;
     const own = [...el.childNodes].filter(n => n.nodeType === Node.TEXT_NODE).map(n => n.textContent.trim()).join('');

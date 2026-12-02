@@ -25,10 +25,10 @@ In the commands below, substitute your own values for the double-braced names. U
 | APP_PORT | App port. Shown by Studio in step 9. This is the generated app's port, not Studio's. | Set this value |
 | WORKSPACE_NAME | Session folder name. Paste the single folder name printed by ls in step 7. | Set this value |
 
-- ENGINE_DIR = {{WORKDIR}}/EdgeForge
-- STUDIO_DIR = {{WORKDIR}}/EdgeForgeStudio
-- SAMPLE_PROJECT = {{STUDIO_DIR}}/docs/sample-packs/fs-account-servicing/project/fs-account-servicing.edgeforge-project.json
-- OUTPUT_DIR = {{STATE_DIR}}/workspaces/{{WORKSPACE_NAME}}/output
+- ENGINE_DIR = your checkouts folder/EdgeForge
+- STUDIO_DIR = your checkouts folder/EdgeForgeStudio
+- SAMPLE_PROJECT = your Studio checkout/docs/sample-packs/fs-account-servicing/project/fs-account-servicing.edgeforge-project.json
+- OUTPUT_DIR = your Studio state folder/workspaces/your session folder name/output
 
 A checkpoint records your own observation.
 
@@ -185,11 +185,11 @@ Keep the folder path printed before Studio starts. Use it for STATE_DIR in steps
 
 Inside a Linux Docker container, use a fresh writable state folder under the configured Docker output root. With the default root, create the temporary directory with `mktemp -d /workspace/data/GeneratedApps/guide-XXXXXX` before adding `/studio-state`. Keep the Step 1 Output Path inside the resulting session workspace.
 
-**You should see** Terminal 1 prints the state folder, then `Uvicorn running on http://127.0.0.1:{{STUDIO_PORT}}`. Leave this terminal open.
+**You should see** Terminal 1 prints the state folder, then `Uvicorn running on http://127.0.0.1:8080 (use your selected Studio port)`. Leave this terminal open.
 
 **If not**
 
-- `Address already in use` — Another program uses port {{STUDIO_PORT}}. Pick another Studio port in Setup, then run this step again.
+- `Address already in use` — Another program uses your Studio port (8080 unless you changed it). Pick another Studio port in Setup, then run this step again.
 
 - `no such file or directory: .venv/bin/uvicorn` — Studio's environment was not created. Go back to step 4.
 
@@ -201,7 +201,9 @@ Inside a Linux Docker container, use a fresh writable state folder under the con
 
 ## 6. Open the sample project
 
-Open http://127.0.0.1:{{STUDIO_PORT}} in one browser window. Choose **Open Project** and pick this file:
+Open http://127.0.0.1:8080 (use your selected Studio port) in one browser window. Choose **Open Project** and pick this file:
+
+In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste.
 
 **Look for this**
 
@@ -219,7 +221,7 @@ Open http://127.0.0.1:{{STUDIO_PORT}} in one browser window. Choose **Open Proje
 
 **If not**
 
-- Studio does not open — Check that terminal 1 is still running and that the address uses port {{STUDIO_PORT}}.
+- Studio does not open — Check that terminal 1 is still running and that the address uses your Studio port (8080 unless you changed it).
 
 - A different app name — Another file was chosen. Open the file named above.
 
@@ -233,7 +235,9 @@ In Studio, set Target Profile, EdgeForge Local Repo Path and Output Path. Keep K
 
 **Look for this**
 
-1. **Target Profile** — Choose springboot-legacy-compatible for Java 17 and H2.
+Paths in screenshots come from our capture. Use the values shown in this step.
+
+1. **Target Profile** — Choose **Spring Boot Legacy Compatible (Java 17 + H2)** (`springboot-legacy-compatible`).
 2. **EdgeForge Local Repo Path** — Paste the path to your Engine checkout.
 3. **Output Path** — Paste the Output Path calculated below, then choose Save & Continue.
 
@@ -270,7 +274,7 @@ Choose **Save & Continue** in Studio.
 
 - The Java 21 / PostgreSQL profile is still selected — The sample's default is Java 21 with PostgreSQL. Choose `springboot-legacy-compatible`.
 
-- The output path is rejected — It must be inside this session's workspace folder: `{{STATE_DIR}}/workspaces/<listed folder>/output`.
+- The output path is rejected — It must be inside this session's workspace folder: `your Studio state folder/workspaces/<listed folder>/output`.
 
 - `ls` says `No such file or directory` — Check the folder entered in step 5 against the path printed in terminal 1.
 
@@ -286,7 +290,7 @@ In Step 3, keep only `createAccount` selected. If you change the selection, choo
 
 **Look for this**
 
-1. **createAccount** — Keep only createAccount selected.
+1. **createAccount · operation selection** — Keep only createAccount selected.
 2. **Save Selection →** — Save Selection if you changed the selected operations.
 
 [Full screenshot 1](../assets/screens/crud-entity-model-scope-2.webp)
@@ -321,7 +325,7 @@ Read APP_PORT from the Local app base URL and use it in steps 10 and 11.
 
 **If not**
 
-- Generate can't find the Engine — Check the Engine path in Studio's Step 1. It should be `{{ENGINE_DIR}}`.
+- Generate can't find the Engine — Check the Engine path in Studio's Step 1. It should be `your Engine checkout`.
 
 - Build fails while downloading — Maven can't download what the build needs. Step 2 only checked that Maven Central answers. Set Maven up for your organization's proxy or mirror, or ask your network team.
 
@@ -349,9 +353,9 @@ curl -i http://127.0.0.1:{{APP_PORT}}/accounts/ACCT-MISSING
 
 **If not**
 
-- `Connection refused` — Nothing listens on port {{APP_PORT}}. Check the address in Studio's Step 8 and the App port in Setup.
+- `Connection refused` — Nothing listens on your generated app’s port. Check the address in Studio's Step 8 and the App port in Setup.
 
-- Every request gets an HTML page or 404 — You may be calling Studio (port {{STUDIO_PORT}}). Use the app's port from step 9.
+- Every request gets an HTML page or 404 — You may be calling Studio (your Studio port (8080 unless you changed it)). Use the app's port from step 9.
 
 [docs/newcomer-journey.md:82](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/docs/newcomer-journey.md#L82)
 

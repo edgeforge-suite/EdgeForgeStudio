@@ -5,6 +5,7 @@ import html
 import json
 import re
 
+import directory
 import labcheck
 import shell
 
@@ -291,17 +292,17 @@ def render(data, screen_link, source_link, extra, status, looks, art):
     body = """<main id="main">
 <section class="intro" aria-labelledby="lab-title">
   <div class="wrap">
-    <p class="eyebrow">{track} · LAB {num}</p>
+    {breadcrumb}
     <h1 id="lab-title">{title}</h1>
     <p class="goal">{goal}</p>
     <div class="notes">
-      <p><strong>Run status.</strong> {tested}</p>
+      <p>{tested} <a href="index.html#versions">What this means →</a></p>
       <p><strong>Private.</strong> This page makes no network requests. What you type stays in this browser.</p>
       <p><strong>Your own notes.</strong> The guide can't see your machine. A step you mark is your own note, never a verified result.</p>
     </div>
   </div>
 </section>
-{layout}<div class="wrap body">
+{context}{layout}<div class="wrap body">
   <section aria-labelledby="before-h" class="card">
     <h2 id="before-h">Before you start</h2>
     <ul class="bullets">{before}</ul>
@@ -323,17 +324,22 @@ def render(data, screen_link, source_link, extra, status, looks, art):
   </section>
   <section aria-labelledby="done-h" class="card">
     <h2 id="done-h">What you learned</h2>
-    <p>{learned}</p>{extra}
+    <p>{learned}</p>{extra}{pager}
   </section>
 </div>{layout_end}
 </main>""".format(
-        num=LAB["number"],
-        track=esc(LAB["track"]),
         title=esc(LAB["title"]),
         goal=esc(LAB["goal"]),
         tested=esc(status),
-        layout=('<div class="lab-layout">' + shell.lab_nav(STEPS)) if LAB["id"] == "lab-1" else "",
-        layout_end="</div>" if LAB["id"] == "lab-1" else "",
+        breadcrumb=directory.crumbs(
+            [("Labs", "index.html#labs"), (f"Lab {LAB['number']} · " + LAB["title"], None)]
+        ),
+        pager='<nav class="page-pager" aria-label="Adjacent labs"><a href="index.html#labs">← Labs</a><a href="lab-2.html">Next: Lab 2 · build it yourself →</a></nav>'
+        if LAB["number"] == 1
+        else '<nav class="page-pager" aria-label="Adjacent labs"><a href="lab-1.html">← Lab 1 · Run the sample</a><a href="index.html#screens">Next: explore the screens →</a></nav>',
+        context=shell.lab_context(STEPS, LAB),
+        layout='<div class="lab-layout">' + shell.lab_nav(STEPS, LAB),
+        layout_end="</div>",
         reset=RESET,
         before=before,
         legend=legend,

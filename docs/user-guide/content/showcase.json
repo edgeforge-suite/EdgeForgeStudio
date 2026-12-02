@@ -1,0 +1,72 @@
+[
+  {
+    "screen": "crud/upstream-ingest",
+    "title": "Bring your contracts",
+    "description": "Upload or link an OpenAPI spec to classify its entities and operations.",
+    "source": {
+      "path": "README.md",
+      "line": 93,
+      "snippet": "Ingests upstream contracts from URL"
+    }
+  },
+  {
+    "screen": "crud/entity-model",
+    "title": "Shape the model",
+    "description": "Choose the entity, its persistence identity and the operations you expose.",
+    "source": {
+      "path": "app/templates/step3_entities.html",
+      "line": 309,
+      "snippet": "Persistence identity"
+    }
+  },
+  {
+    "screen": "crud/data-handoffs",
+    "title": "Hand off to staging",
+    "description": "Describe staging tables with DDL and map entity fields to their columns.",
+    "source": {
+      "path": "app/templates/step4_handoffs.html",
+      "line": 245,
+      "snippet": "Manual DDL override"
+    }
+  },
+  {
+    "screen": "crud/downstream-interfaces",
+    "title": "Map downstream contracts",
+    "description": "Map fixed-width, CSV, XML/XSD and SOAP layouts field by field.",
+    "source": {
+      "path": "README.md",
+      "line": 100,
+      "snippet": "SOAP/WSDL adapter-only"
+    }
+  },
+  {
+    "screen": "crud/rules-mappings",
+    "title": "Declare the rules",
+    "description": "Review and edit contract-derived lengths, allowed values and required fields.",
+    "source": {
+      "path": "app/templates/step6_rules.html",
+      "line": 24,
+      "snippet": "SPEC-DERIVED"
+    }
+  },
+  {
+    "screen": "crud/review",
+    "title": "Review every decision",
+    "description": "Inspect completeness, decision history and a manifest diff before export.",
+    "source": {
+      "path": "app/templates/step7_review.html",
+      "line": 377,
+      "snippet": "Manifest Diff"
+    }
+  },
+  {
+    "screen": "crud/export-build-run",
+    "title": "Generate and run",
+    "description": "Generate a standalone Spring Boot project with the Engine. Build and run it locally.",
+    "source": {
+      "path": "README.md",
+      "line": 120,
+      "snippet": "Produce standalone Spring Boot project"
+    }
+  }
+]

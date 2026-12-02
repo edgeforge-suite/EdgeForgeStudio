@@ -6,6 +6,7 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 
+import directory
 import labcheck
 
 HERE = Path(__file__).resolve().parent
@@ -241,6 +242,74 @@ def validate(labs, catalog, hotspots, pages, status, citations):
     require(used == expected, f"Uncatalogued fixture values: {expected - used}")
 
 
+class ReaderMarkup(HTMLParser):
+    """Inspect text nodes and complete links, including initially hidden guide pages."""
+
+    def __init__(self, filename):
+        super().__init__()
+        self.filename = filename
+        self.skip = []
+        self.link = None
+        self.sr = False
+        self.decorative = False
+        self.marker = False
+        self.new_tab_text = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag in ("script", "style") or (tag == "pre" and "data-tpl" in attrs):
+            self.skip.append(tag)
+        if tag == "a" and re.match(r"https?://", attrs.get("href", ""), re.I):
+            self.link = attrs["href"]
+            self.marker = False
+            self.new_tab_text = []
+            require(
+                attrs.get("target") == "_blank"
+                and {"noopener", "noreferrer"} <= set(attrs.get("rel", "").split()),
+                f"{self.filename}: unsafe external link {self.link}",
+            )
+        if self.link and tag == "span":
+            self.sr = "sr-only" in attrs.get("class", "").split()
+            self.decorative = attrs.get("aria-hidden") == "true"
+
+    def handle_endtag(self, tag):
+        if self.skip and self.skip[-1] == tag:
+            self.skip.pop()
+        if self.link and tag == "a":
+            require(
+                self.marker and "(opens in a new tab)" in "".join(self.new_tab_text),
+                f"{self.filename}: external link lacks a new-tab indicator: {self.link}",
+            )
+            self.link = None
+        if tag == "span":
+            self.sr = self.decorative = False
+
+    def handle_data(self, data):
+        if not self.skip:
+            require(
+                not re.search(r"\{\{[A-Z][A-Z0-9_]*\}\}", data),
+                f"{self.filename}: visible placeholder {data[:90]}",
+            )
+        if self.link:
+            if self.sr:
+                self.new_tab_text.append(data)
+            elif self.decorative and "↗" in data:
+                self.marker = True
+
+
+def reader_markup(outputs):
+    for name, body in outputs.items():
+        if name.endswith(".html"):
+            parser = ReaderMarkup(name)
+            parser.feed(body)
+            parser.close()
+        if name.endswith(".md"):
+            outside = re.sub(r"```(?:text|sh)\n.*?\n```", "", body, flags=re.S)
+            require(
+                not re.search(r"\{\{[A-Z][A-Z0-9_]*\}\}", outside), f"{name}: visible placeholder"
+            )
+
+
 class ParityParser(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -308,6 +377,6 @@ def parity(outputs, labs, screens):
         require(
             doc.lines == checkpoints
             and [unformat(s) for s in re.findall(r"^\*\*You should see\*\* (.+)$", md, re.M)]
-            == checkpoints,
+            == [unformat(directory.reader_text(st["see"])) for st in lab["steps"]],
             f"Checkpoint parity: {key}",
         )

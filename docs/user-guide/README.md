@@ -1,10 +1,24 @@
-# Learn Studio by running it.
+# From reviewed contracts to a running Spring Boot app.
 
 [Start Lab 1: run the sample →](md/lab-1.md)
 
 Python 3.11 · JDK 17 · Maven 3.9+ · macOS or Linux
 
-Set up → Open the sample → Generate and call it.
+Contracts in → Reviewed package → Generated Spring Boot app.
+
+[Bring your contracts](md/crud-upstream-ingest.md) — Upload or link an OpenAPI spec to classify its entities and operations.
+
+[Shape the model](md/crud-entity-model.md) — Choose the entity, its persistence identity and the operations you expose.
+
+[Hand off to staging](md/crud-data-handoffs.md) — Describe staging tables with DDL and map entity fields to their columns.
+
+[Map downstream contracts](md/crud-downstream-interfaces.md) — Map fixed-width, CSV, XML/XSD and SOAP layouts field by field.
+
+[Declare the rules](md/crud-rules-mappings.md) — Review and edit contract-derived lengths, allowed values and required fields.
+
+[Review every decision](md/crud-review.md) — Inspect completeness, decision history and a manifest diff before export.
+
+[Generate and run](md/crud-export-build-run.md) — Generate a standalone Spring Boot project with the Engine. Build and run it locally.
 
 [What you’ll have at the end: the running address](assets/screens/crud-export-build-run-running-1.webp)
 

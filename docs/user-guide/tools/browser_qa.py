@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import design_checks
+import directory_checks
 from playwright.sync_api import expect, sync_playwright
 
 GUIDE = Path(__file__).resolve().parents[1]
@@ -27,7 +28,9 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 def reference(page, start):
     page.goto(start + "index.html")
-    expect(page.get_by_role("heading", name="Learn Studio by running it.")).to_be_visible()
+    expect(
+        page.get_by_role("heading", name="From reviewed contracts to a running Spring Boot app.")
+    ).to_be_visible()
     page.keyboard.press("Tab")
     assert page.evaluate("document.activeElement.matches('.skip:focus-visible')")
     page.locator(".nav-links").get_by_text("Screens", exact=True).click()
@@ -65,6 +68,11 @@ def reference(page, start):
             for img in panel.locator("img").all():
                 assert img.evaluate("img=>img.complete && img.naturalWidth===2880 && !!img.alt")
             for spot in panel.locator("button[data-card], .overview button[data-control]").all():
+                location = spot.locator("xpath=ancestor::*[@data-scene][1]")
+                if location.count() and not location.is_visible():
+                    panel.locator(".capture-picker select").select_option(
+                        location.get_attribute("data-scene")
+                    )
                 markers += 1
                 card = page.locator(
                     '[id="'
@@ -203,6 +211,7 @@ def main():
                 errors = observe(page, start)
                 if args.design_slice:
                     count = design_checks.run(page, start, WIDTHS, AUDIT)
+                    count += directory_checks.exercise(page, start, WIDTHS, AUDIT)
                     assert not errors, errors
                     print(
                         f"{'HTTP /guide/' if http else 'file'}: design slice passed at all five widths, {count} text contrast checks.",

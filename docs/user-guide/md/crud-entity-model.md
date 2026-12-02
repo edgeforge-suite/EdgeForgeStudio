@@ -37,7 +37,7 @@ Include the canonical entity used by the selected operation. Each matching row u
 | Property | Details |
 | --- | --- |
 | Control | checkbox |
-| What to enter | Check to include the named item. Clear to exclude it. |
+| What to enter | Keep Account selected for the Account project. |
 | Example | Account |
 | Effect | Keeps the entity definition in the project for the selected upstream operations. |
 | Message and fix | Select at least one entity to continue. → Select Account and save the selection again. |
@@ -55,9 +55,9 @@ In a fresh project, save the entity and operation selection, reopen Entity Model
 | Property | Details |
 | --- | --- |
 | Control | select |
-| What to enter | Choose an available option |
+| What to enter | Choose accountId (string) after saving the Account selection. |
 | Example | accountId |
-| Effect | Creates the explicit identity_overrides entry for Account.accountId. |
+| Effect | Records Account.accountId as the persistence identity used by the Engine. |
 
 [app/templates/step3_entities.html:310](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step3_entities.html#L310)
 
@@ -72,7 +72,7 @@ Save the explicit persistence identity before exporting.
 | Property | Details |
 | --- | --- |
 | Control | button |
-| What to enter | Activate this control. |
+| What to enter | Choose Save Role Decisions after selecting the identity field. |
 | Example | — |
 | Effect | Persists the field role used by the Engine for repository identity. |
 
@@ -89,15 +89,15 @@ Review which operations are included and which entity each one belongs to.
 | Property | Details |
 | --- | --- |
 | Control | table |
-| What to enter | Read the displayed value. |
+| What to enter | Read the entity assignment and selection for each discovered operation. |
 | Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| Effect | Shows which operations will be included when you save the selection. |
 
 [app/templates/step3_entities.html:393](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step3_entities.html#L393)
 
 <a id="crud-entity-model--entity-model.operation"></a>
 
-### 5. createAccount
+### 5. createAccount · operation selection
 
 Required · You fill this
 
@@ -106,7 +106,7 @@ In the Account walkthrough select createAccount. The source contract also lists 
 | Property | Details |
 | --- | --- |
 | Control | checkbox |
-| What to enter | Check to include the named item. Clear to exclude it. |
+| What to enter | Select createAccount for the Account lab and clear the other operations. |
 | Example | createAccount |
 | Effect | Includes the operation in the upstream interface when you save the selection. |
 
@@ -123,7 +123,7 @@ Assign the selected operation to its canonical entity. Each matching row uses th
 | Property | Details |
 | --- | --- |
 | Control | select |
-| What to enter | Choose an available option |
+| What to enter | Choose Account for the selected createAccount operation. |
 | Example | Account |
 | Effect | Associates the upstream operation with its canonical entity when saved. |
 
@@ -140,7 +140,7 @@ Save the selection to create the upstream interface and reveal sample editing.
 | Property | Details |
 | --- | --- |
 | Control | button |
-| What to enter | Activate this control. |
+| What to enter | Save the entity, operation and assignment. In Lab 2, reopen Step 3 to choose the persistence identity. |
 | Example | — |
 | Effect | Creates or updates the selected entities and upstream interface in project state. |
 
@@ -157,7 +157,7 @@ Save both sets of samples and mappings and open Data Handoffs.
 | Property | Details |
 | --- | --- |
 | Control | button |
-| What to enter | Activate this control. |
+| What to enter | Save the request and response mappings and continue to Data Handoffs. |
 | Example | — |
 | Effect | Saves both samples and mapping directions for the interface. Step 8 writes their files. |
 
@@ -165,7 +165,7 @@ Save both sets of samples and mappings and open Data Handoffs.
 
 <a id="crud-entity-model--entity-model.operation-samples"></a>
 
-### 9. createAccount
+### 9. createAccount · sample bodies
 
 Optional · You fill this
 
@@ -174,9 +174,9 @@ Expand the operation to review its request and response bodies. Each matching ro
 | Property | Details |
 | --- | --- |
 | Control | disclosure |
-| What to enter | Activate this control. |
+| What to enter | Expand createAccount to enter its sample bodies. |
 | Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| Effect | Opens the request and response editors for the selected operation. |
 
 [app/static/js/step3_entities.js:1927](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/static/js/step3_entities.js#L1927)
 
@@ -225,9 +225,9 @@ Check both tables. The Account example maps six request fields and six response 
 | Property | Details |
 | --- | --- |
 | Control | disclosure |
-| What to enter | Activate this control. |
+| What to enter | Expand Field Mappings to review both directions. |
 | Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| Effect | Shows the editable API-to-entity and entity-to-API field pairs. |
 
 [app/static/js/step3_entities.js:1968](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/static/js/step3_entities.js#L1968)
 
@@ -242,7 +242,7 @@ Use the property name as it appears in the API payload. Each matching row uses t
 | Property | Details |
 | --- | --- |
 | Control | field |
-| What to enter | Text |
+| What to enter | Enter the field name from the source side of this mapping. |
 | Example | accountId |
 | Effect | Sets the source property in the corresponding request or response mapping row. |
 
@@ -259,7 +259,7 @@ Set the canonical destination for this API field. Each matching row uses this co
 | Property | Details |
 | --- | --- |
 | Control | field |
-| What to enter | Text |
+| What to enter | Enter its matching field on the destination side. |
 | Example | Account.accountId |
 | Effect | Sets the destination field in the corresponding request or response mapping row. |
 

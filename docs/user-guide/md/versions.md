@@ -1,4 +1,4 @@
-# Versions and test status
+# Tested setups
 
 [Guide home](../README.md)
 
@@ -10,7 +10,7 @@
 | Platform | macOS 26.7.1 (25G241) |
 | Architecture | arm64 |
 | Python | 3.11.15 |
-| Jdk | Homebrew OpenJDK 17.0.18+0 |
+| JDK | Homebrew OpenJDK 17.0.18+0 |
 | Maven | 3.9.12 |
 | Browser | Chrome 158.0.8127.89 |
 | Studio | 1c19275d2960640105ca28f9a7e17e247833cc61 |
@@ -40,7 +40,7 @@
 | Platform | macOS 26.7.1 (25G241) |
 | Architecture | arm64 |
 | Python | 3.11.15 |
-| Jdk | Homebrew OpenJDK 17.0.18+0 |
+| JDK | Homebrew OpenJDK 17.0.18+0 |
 | Maven | 3.9.12 |
 | Browser | Chrome 158.0.8127.89 |
 | Studio | 1c19275d2960640105ca28f9a7e17e247833cc61 |
@@ -70,7 +70,7 @@
 | Platform | Debian GNU/Linux 12 (bookworm), Docker, kernel 6.12.76-linuxkit |
 | Architecture | x86_64 |
 | Python | 3.11.15 |
-| Jdk | Debian OpenJDK 17.0.21.1+2-1-deb12u1 |
+| JDK | Debian OpenJDK 17.0.21.1+2-1-deb12u1 |
 | Maven | 3.9.16 |
 | Browser | Chromium 156.0.8078.114 |
 | Studio | 1c19275d2960640105ca28f9a7e17e247833cc61 |
@@ -101,7 +101,7 @@
 | Platform | Debian GNU/Linux 12 (bookworm), Docker, kernel 6.12.76-linuxkit |
 | Architecture | x86_64 |
 | Python | 3.11.15 |
-| Jdk | Debian OpenJDK 17.0.21.1+2-1-deb12u1 |
+| JDK | Debian OpenJDK 17.0.21.1+2-1-deb12u1 |
 | Maven | 3.9.16 |
 | Browser | Chromium 156.0.8078.114 |
 | Studio | 1c19275d2960640105ca28f9a7e17e247833cc61 |

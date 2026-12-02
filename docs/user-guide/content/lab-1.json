@@ -357,7 +357,8 @@
     {
       "title": "Open the sample project",
       "do": [
-        "Open http://127.0.0.1:{{STUDIO_PORT}} in one browser window. Choose **Open Project** and pick this file:"
+        "Open http://127.0.0.1:{{STUDIO_PORT}} in one browser window. Choose **Open Project** and pick this file:",
+        "In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste."
       ],
       "commands": [
         {

@@ -155,6 +155,7 @@
     }
   });
   function highlightPin(card) {
+    revealScene(card.closest(".inspect"), card.dataset.capture);
     for (const box of all(".overview .pin-box"))
       box.classList.toggle(
         "active",
@@ -183,7 +184,7 @@
       pin.focus();
       return;
     }
-    const button = card.closest(".inspect").querySelector("[data-zoom]");
+    const button = pin.closest(".scene").querySelector("[data-zoom]");
     if (lastPin?.dataset.returnPin) {
       openViewer(button);
       pan.querySelector('[data-return-pin="' + pin.id + '"]').focus();
@@ -213,7 +214,8 @@
     if (el.matches("[data-card]")) {
       const card = byId(el.dataset.card);
       card.open = true;
-      if (location.hash === "#" + card.id) card.querySelector("summary").focus();
+      if (location.hash === "#" + card.id)
+        card.querySelector("summary").focus();
       else location.hash = card.id;
     }
     if (el.closest("#mobile-menu")) closeMenus();
@@ -239,11 +241,84 @@
       back(card);
     }
   });
+  function activate(section) {
+    for (const link of all(".nav-links a,#mobile-menu a")) {
+      if (link.hash === "#" + section)
+        link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  function selectGroup(group) {
+    for (const panel of all("[data-screen-group]"))
+      panel.hidden = panel.dataset.screenGroup !== group;
+    for (const link of all("[data-switch]")) {
+      if (link.dataset.switch === group)
+        link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  for (const menu of all(".screen-jump select"))
+    menu.addEventListener("change", () => (location.hash = menu.value));
+  function revealScene(tour, file) {
+    for (const scene of tour.querySelectorAll("[data-scene]"))
+      scene.hidden = scene.dataset.scene !== file;
+    const picker = tour.querySelector(".capture-picker select");
+    if (picker) picker.value = file;
+  }
+  for (const picker of all(".capture-picker select"))
+    picker.addEventListener("change", () =>
+      revealScene(picker.closest(".inspect"), picker.value),
+    );
+  let filter = "all";
+  function filterIssues() {
+    const query = one("#fix-query").value.trim().toLowerCase();
+    let count = 0;
+    for (const card of all("[data-fix]")) {
+      card.hidden =
+        (filter !== "all" && filter !== card.dataset.fix) ||
+        !card.textContent.toLowerCase().includes(query);
+      if (!card.hidden) count++;
+    }
+    for (const section of all("[data-fix-step],[data-fix-group]"))
+      section.hidden = !section.querySelector("[data-fix]:not([hidden])");
+    one(".filter-count").textContent =
+      count + (count === 1 ? " matching entry" : " matching entries");
+    for (const btn of all("[data-filter]"))
+      btn.setAttribute("aria-pressed", String(filter === btn.dataset.filter));
+  }
+  for (const chip of all("[data-filter]"))
+    chip.addEventListener("click", () => {
+      filter = chip.dataset.filter;
+      filterIssues();
+    });
+  if (one("#fix-query")) {
+    one("#fix-query").addEventListener("input", filterIssues);
+    filterIssues();
+  }
+  for (const copy of all("[data-copy-fix]"))
+    copy.addEventListener("click", async () => {
+      const code = copy.parentElement.querySelector("code");
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        copy.textContent = "Copied";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copy.textContent = "Selected · copy manually";
+      }
+      status.textContent = copy.textContent;
+      setTimeout(() => (copy.textContent = "Copy"), 2000);
+    });
+
   function show() {
     closeMenus();
     const hash = location.hash.slice(1);
     const target = byId(hash);
     if (!panels.length) {
+      activate("labs");
       if (target?.id.startsWith("fix-")) {
         const block = target.closest(".ifnot");
         block.hidden = false;
@@ -256,6 +331,13 @@
     if (hash === "main") return;
     const panel = target?.closest("[data-page]") || panels[0];
     panels.forEach((p) => (p.hidden = p !== panel));
+    const section =
+      panel.querySelector(".screen-layout") || panel.id === "captures"
+        ? "screens"
+        : panel.id;
+    activate(section);
+    if (panel.id === "screens")
+      selectGroup(target?.dataset.screenGroup || "crud");
     const h = panel.querySelector("h1");
     document.title =
       h.innerText.replace(/\s+/g, " ").trim() + " · EdgeForge Studio Guide";
@@ -277,7 +359,7 @@
       target.open = true;
       target.querySelector("summary").focus();
       if (target.dataset.pin) highlightPin(target);
-      else target.scrollIntoView({block: "center"});
+      else target.scrollIntoView({ block: "center" });
     } else if (hash) {
       h.focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: "instant" });

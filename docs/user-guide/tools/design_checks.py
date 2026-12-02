@@ -58,7 +58,7 @@ def check_screen(page, start, width):
     expect(page.locator("#crud-project-setup")).to_be_visible()
     card = page.locator('[data-element="crud-project-setup--project-setup.output"]')
     if width < 768:
-        page.locator(".thumb-open").click()
+        page.locator(".thumb-open:visible").click()
         pin = page.locator('[data-return-pin="pin-project-setup-output"]')
     else:
         pin = page.locator("#pin-project-setup-output")
@@ -83,7 +83,7 @@ def check_screen(page, start, width):
     expect(pin).to_be_focused()
     if width < 768:
         page.keyboard.press("Escape")
-    page.locator(".frame-head [data-zoom]").click()
+    page.locator(".frame-head [data-zoom]:visible").click()
     expect(page.locator("#viewer")).to_be_visible()
     page.keyboard.press("+")
     expect(page.locator(".viewer-pan")).to_have_attribute("data-level", "2")
@@ -91,8 +91,8 @@ def check_screen(page, start, width):
     page.keyboard.press("ArrowRight")
     page.wait_for_function("document.querySelector('.viewer-pan').scrollLeft>0")
     page.keyboard.press("Escape")
-    expect(page.locator(".frame-head [data-zoom]")).to_be_focused()
-    page.locator(".lab-return").click()
+    expect(page.locator(".frame-head [data-zoom]:visible")).to_be_focused()
+    page.locator(".lab-return:visible").click()
     y = page.locator("#step-7 h3").bounding_box()["y"]
     assert 0 <= y <= 200, (width, y)
 
@@ -135,7 +135,7 @@ def run(page, start, widths, contrast):
     headers = []
     for name in ("index.html", "lab-1.html", "lab-2.html"):
         page.goto(start + name)
-        headers.append(page.locator(".suite-head").inner_html())
+        headers.append(page.locator(".suite-head").inner_html().replace(' aria-current="page"', ""))
     assert len(set(headers)) == 1
     checked = check_layout(page, start, widths, contrast)
     for width in (390, 1440):

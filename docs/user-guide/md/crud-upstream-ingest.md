@@ -121,7 +121,7 @@ Select a reviewed JSON or YAML OpenAPI file.
 | Property | Details |
 | --- | --- |
 | Control | field |
-| What to enter | OpenAPI JSON or YAML file |
+| What to enter | OpenAPI JSON or YAML file In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste. |
 | Example | account-api-spec.json |
 | Effect | Supplies the specification referenced by the upstream interface in app-definition.yaml. |
 | Message and fix | Select a file first. → Choose the local OpenAPI JSON or YAML file before selecting Upload & Classify. |

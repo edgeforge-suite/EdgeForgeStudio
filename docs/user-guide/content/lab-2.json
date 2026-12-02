@@ -123,7 +123,8 @@
     {
       "title": "Upload the Account contract",
       "do": [
-        "Choose **Upload Spec File**. Select the file below, then **Upload & Classify**. Read Classification Results and continue to Entity Model."
+        "Choose **Upload Spec File**. Select the file below, then **Upload & Classify**. Read Classification Results and continue to Entity Model.",
+        "In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste."
       ],
       "commands": [
         {

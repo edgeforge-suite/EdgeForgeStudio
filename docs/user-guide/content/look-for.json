@@ -11,7 +11,7 @@
       [
         "crud-project-setup-settings-1.webp",
         "project-setup.runtime-profile",
-        "Choose springboot-legacy-compatible for Java 17 and H2."
+        "Choose **Spring Boot Legacy Compatible (Java 17 + H2)** (`springboot-legacy-compatible`)."
       ],
       [
         "crud-project-setup-settings-1.webp",

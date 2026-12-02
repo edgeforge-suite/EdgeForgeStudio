@@ -97,7 +97,7 @@ Use a writable directory for the exported package. With regeneration preview ena
 | Property | Details |
 | --- | --- |
 | Control | field |
-| What to enter | Choose a local folder. In Lab 1, use the output folder inside the session workspace. |
+| What to enter | Required in Labs 1 and 2. Choose the output folder inside your session workspace. |
 | Example | /tmp/guide-demo/workspaces/SESSION/output |
 | Effect | Sets the local destination for the package and generated app. |
 
