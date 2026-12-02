@@ -12,7 +12,7 @@ Open Studio in local mode.
 
 ## Screen tour
 
-Studio main at fb7c49fe9376. Captured with guide anchors at 4ba50f3de87f.
+Screens from Studio after v5.0.0. In v5.0.0, only the brand panel looks different. [Tested setups](versions.md)
 
 ![Account workspace, view 1](../assets/screens/shared-shell-workspace-1.webp)
 
@@ -22,22 +22,20 @@ Studio main at fb7c49fe9376. Captured with guide anchors at 4ba50f3de87f.
 
 ![Review drawer control, view 1](../assets/screens/shared-shell-review-1.webp)
 
-## Elements in tour order
+## Controls on this screen
 
 <a id="shared-shell--shell.brand"></a>
 
 ### 1. EdgeForge Studio
 
-Optional · Studio fills this
+Display · Studio fills this
 
 Identifies the Studio workspace across all eight steps.
 
 | Property | Details |
 | --- | --- |
-| Control | panel |
-| What to enter | Read the displayed value. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to read | Identifies the Studio workspace across all eight steps. |
+| Effect | Identifies the workspace on every wizard screen. |
 
 [app/templates/base.html:80](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/base.html#L80)
 
@@ -45,16 +43,14 @@ Identifies the Studio workspace across all eight steps.
 
 ### 2. Wizard steps
 
-Optional · Studio fills this
+Display · Studio fills this
 
 Use the rail to revisit a step and check its completion state.
 
 | Property | Details |
 | --- | --- |
-| Control | navigation |
-| What to enter | Read the displayed value. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to read | Use the rail to revisit a step and check its completion state. |
+| Effect | Shows which steps apply and which have saved decisions. |
 
 [app/templates/base.html:91](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/base.html#L91)
 
@@ -62,16 +58,16 @@ Use the rail to revisit a step and check its completion state.
 
 ### 3. Project Setup
 
-Optional · You fill this
+Action
+
+Open an applicable step. Saved project state follows you between screens.
 
 Open an applicable step. Saved project state follows you between screens. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | link |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Open an applicable step. Saved project state follows you between screens. |
+| Effect | Opens the selected wizard step in the current project. |
 
 [app/templates/base.html:94](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/base.html#L94)
 
@@ -79,16 +75,16 @@ Open an applicable step. Saved project state follows you between screens. Each m
 
 ### 4. Not applicable
 
-Optional · Studio fills this
+Display · Studio fills this
+
+This app type skips the indicated step. Continue to the next active link.
 
 This app type skips the indicated step. Continue to the next active link. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | panel |
-| What to enter | Read the displayed value. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to read | This app type skips the indicated step. Continue to the next active link. |
+| Effect | Explains why this step has no link for this project type. |
 
 [app/templates/base.html:129](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/base.html#L129)
 
@@ -96,16 +92,14 @@ This app type skips the indicated step. Continue to the next active link. Each m
 
 ### 5. Project File
 
-Optional · Studio fills this
+Display · Studio fills this
 
 Keep a portable snapshot of your authoring decisions.
 
 | Property | Details |
 | --- | --- |
-| Control | panel |
-| What to enter | Read the displayed value. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to read | Keep a portable snapshot of your authoring decisions. |
+| Effect | Groups the controls for downloading or restoring a project. |
 
 [app/templates/base.html:140](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/base.html#L140)
 
@@ -113,16 +107,14 @@ Keep a portable snapshot of your authoring decisions.
 
 ### 6. Save Project
 
-Optional · You fill this
+Action
 
 Download the current Studio project as JSON for a later session.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Workspace navigation and display only. |
+| What to do | Download the current Studio project as JSON for a later session. |
+| Effect | Downloads the saved authoring decisions as a portable project JSON file. |
 
 [app/templates/base.html:145](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/base.html#L145)
 
@@ -136,10 +128,8 @@ Choose a saved Studio project JSON to restore its authoring state.
 
 | Property | Details |
 | --- | --- |
-| Control | choice |
-| What to enter | Read the displayed value. In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to enter | Choose a saved Studio project JSON to restore its authoring state. In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste. |
+| Effect | Restores the project’s saved decisions into this Studio session. |
 
 [app/templates/base.html:152](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/base.html#L152)
 
@@ -147,16 +137,14 @@ Choose a saved Studio project JSON to restore its authoring state.
 
 ### 8. Governed authoring workspace
 
-Optional · Studio fills this
+Display · Studio fills this
 
 Read the active project name and bounded context before editing.
 
 | Property | Details |
 | --- | --- |
-| Control | header |
-| What to enter | Read the displayed value. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to read | Read the active project name and bounded context before editing. |
+| Effect | Displays the active project’s name and bounded context. |
 
 [app/templates/base.html:173](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/base.html#L173)
 
@@ -164,16 +152,14 @@ Read the active project name and bounded context before editing.
 
 ### 9. CRUD
 
-Optional · Studio fills this
+Display · Studio fills this
 
 The active app type determines which steps apply.
 
 | Property | Details |
 | --- | --- |
-| Control | status |
-| What to enter | Read the displayed value. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to read | The active app type determines which steps apply. |
+| Effect | Shows which wizard flow Studio is using. |
 
 [app/templates/base.html:183](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/base.html#L183)
 
@@ -181,16 +167,14 @@ The active app type determines which steps apply.
 
 ### 10. Step 1 of 8
 
-Optional · Studio fills this
+Display · Studio fills this
 
 Check your position in the registry for the current app type.
 
 | Property | Details |
 | --- | --- |
-| Control | status |
-| What to enter | Read the displayed value. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to read | Check your position in the registry for the current app type. |
+| Effect | Shows the current step number for this app type. |
 
 [app/templates/base.html:184](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/base.html#L184)
 
@@ -198,16 +182,14 @@ Check your position in the registry for the current app type.
 
 ### 11. Data handling
 
-Optional · You fill this
+Action
 
 Read what Studio retains before uploading or pasting content.
 
 | Property | Details |
 | --- | --- |
-| Control | disclosure |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Read what Studio retains before uploading or pasting content. |
+| Effect | Opens the notice about handling uploaded or pasted content. |
 
 [app/templates/base.html:186](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/base.html#L186)
 
@@ -215,16 +197,14 @@ Read what Studio retains before uploading or pasting content.
 
 ### 12. Use synthetic or approved content only.
 
-Optional · Studio fills this
+Display · Studio fills this
 
 Uploads can appear in saved projects and exported packages.
 
 | Property | Details |
 | --- | --- |
-| Control | panel |
-| What to enter | Read the displayed value. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to read | Uploads can appear in saved projects and exported packages. |
+| Effect | Explains how supplied material may travel with saved and exported files. |
 
 [app/templates/base.html:187](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/base.html#L187)
 
@@ -232,16 +212,14 @@ Uploads can appear in saved projects and exported packages.
 
 ### 13. Toggle Right Rail
 
-Optional · You fill this
+Action
 
 Open or close the context panels for this step.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Open or close the context panels for this step. |
+| Effect | Shows or hides context for the current step. |
 
 [app/templates/base.html:195](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/base.html#L195)
 
@@ -249,16 +227,14 @@ Open or close the context panels for this step.
 
 ### 14. Toggle Review Drawer
 
-Optional · You fill this
+Action
 
 Open the review drawer to inspect the manifest, decisions and completeness.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Open the review drawer to inspect the manifest, decisions and completeness. |
+| Effect | Shows or hides the review panels for the current project. |
 
 [app/templates/base.html:205](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/base.html#L205)
 
@@ -272,7 +248,7 @@ You can identify the project, its app type and the active step.
 
 ## Related lab steps
 
-- [Lab 1 · step 6](lab-1.md#step-6)
+- [Lab 1 · Step 6](lab-1.md#step-6)
 
 [Next screen · Step 1: Project Kickoff](crud-project-setup.md)
 

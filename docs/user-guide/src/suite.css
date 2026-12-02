@@ -1320,3 +1320,30 @@ body {
   background: #a52128;
   border-color: #a52128;
 }
+
+/* Leave room for numbers beside controls at the very edge of a Studio capture. */
+.screen-mat {
+  padding-left: 34px;
+  background: #edf3fa;
+}
+.pin-box button {
+  transform: translateX(-2px);
+}
+.viewer-pan {
+  padding-left: 38px;
+}
+@media (max-width: 767px) {
+  .screen-mat {
+    padding-left: 0;
+  }
+  .control-list.from-viewer {
+    max-height: 64vh;
+    overflow-y: auto;
+  }
+}
+@media (pointer: coarse) {
+  .pin-box button {
+    min-width: 32px;
+    height: 32px;
+  }
+}

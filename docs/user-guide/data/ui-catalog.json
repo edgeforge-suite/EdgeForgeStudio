@@ -76,12 +76,12 @@
           "tip": "Identifies the Studio workspace across all eight steps.",
           "explain": "Identifies the Studio workspace across all eight steps.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Identifies the Studio workspace across all eight steps.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Identifies the workspace on every wizard screen.",
           "errors": [],
           "when": {
             "app_types": [
@@ -110,12 +110,12 @@
           "tip": "Use the rail to revisit a step and check its completion state.",
           "explain": "Use the rail to revisit a step and check its completion state.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Use the rail to revisit a step and check its completion state.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows which steps apply and which have saved decisions.",
           "errors": [],
           "when": {
             "app_types": [
@@ -144,12 +144,12 @@
           "tip": "Open an applicable step. Saved project state follows you between screens.",
           "explain": "Open an applicable step. Saved project state follows you between screens. Each matching row uses this control.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Open an applicable step. Saved project state follows you between screens.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Opens the selected wizard step in the current project.",
           "errors": [],
           "when": {
             "app_types": [
@@ -179,12 +179,12 @@
           "tip": "This app type skips the indicated step. Continue to the next active link.",
           "explain": "This app type skips the indicated step. Continue to the next active link. Each matching row uses this control.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "This app type skips the indicated step. Continue to the next active link.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Explains why this step has no link for this project type.",
           "errors": [],
           "when": {
             "app_types": [
@@ -213,12 +213,12 @@
           "tip": "Keep a portable snapshot of your authoring decisions.",
           "explain": "Keep a portable snapshot of your authoring decisions.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Keep a portable snapshot of your authoring decisions.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Groups the controls for downloading or restoring a project.",
           "errors": [],
           "when": {
             "app_types": [
@@ -247,12 +247,12 @@
           "tip": "Download the current Studio project as JSON for a later session.",
           "explain": "Download the current Studio project as JSON for a later session.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Download the current Studio project as JSON for a later session.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Workspace navigation and display only.",
+          "effect": "Downloads the saved authoring decisions as a portable project JSON file.",
           "errors": [],
           "when": {
             "app_types": [
@@ -281,12 +281,12 @@
           "tip": "Choose a saved Studio project JSON to restore its authoring state.",
           "explain": "Choose a saved Studio project JSON to restore its authoring state.",
           "enter": {
-            "format": "Read the displayed value. In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste.",
+            "format": "Choose a saved Studio project JSON to restore its authoring state. In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Restores the project’s saved decisions into this Studio session.",
           "errors": [],
           "when": {
             "app_types": [
@@ -315,12 +315,12 @@
           "tip": "Read the active project name and bounded context before editing.",
           "explain": "Read the active project name and bounded context before editing.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Read the active project name and bounded context before editing.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Displays the active project’s name and bounded context.",
           "errors": [],
           "when": {
             "app_types": [
@@ -349,12 +349,12 @@
           "tip": "The active app type determines which steps apply.",
           "explain": "The active app type determines which steps apply.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "The active app type determines which steps apply.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows which wizard flow Studio is using.",
           "errors": [],
           "when": {
             "app_types": [
@@ -383,12 +383,12 @@
           "tip": "Check your position in the registry for the current app type.",
           "explain": "Check your position in the registry for the current app type.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Check your position in the registry for the current app type.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows the current step number for this app type.",
           "errors": [],
           "when": {
             "app_types": [
@@ -417,12 +417,12 @@
           "tip": "Read what Studio retains before uploading or pasting content.",
           "explain": "Read what Studio retains before uploading or pasting content.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Read what Studio retains before uploading or pasting content.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Opens the notice about handling uploaded or pasted content.",
           "errors": [],
           "when": {
             "app_types": [
@@ -451,12 +451,12 @@
           "tip": "Uploads can appear in saved projects and exported packages.",
           "explain": "Uploads can appear in saved projects and exported packages.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Uploads can appear in saved projects and exported packages.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Explains how supplied material may travel with saved and exported files.",
           "errors": [],
           "when": {
             "app_types": [
@@ -485,12 +485,12 @@
           "tip": "Open or close the context panels for this step.",
           "explain": "Open or close the context panels for this step.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Open or close the context panels for this step.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows or hides context for the current step.",
           "errors": [],
           "when": {
             "app_types": [
@@ -519,12 +519,12 @@
           "tip": "Open the review drawer to inspect the manifest, decisions and completeness.",
           "explain": "Open the review drawer to inspect the manifest, decisions and completeness.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Open the review drawer to inspect the manifest, decisions and completeness.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows or hides the review panels for the current project.",
           "errors": [],
           "when": {
             "app_types": [
@@ -607,7 +607,7 @@
           "tip": "Choose the authoring flow. Changing it resets later wizard state.",
           "explain": "Choose the authoring flow. Changing it resets later wizard state. Each matching row uses this control.",
           "enter": {
-            "format": "Select the displayed option",
+            "format": "Choose CRUD for Account, Passthrough Router for Claims, or Kafka Integration for topic-based routing.",
             "example": "crud",
             "required": true,
             "author": "user"
@@ -642,7 +642,7 @@
           "tip": "Give the application a recognizable display name.",
           "explain": "Give the application a recognizable display name.",
           "enter": {
-            "format": "Text",
+            "format": "Enter the human-readable application name.",
             "example": "Synthetic Account Servicing",
             "required": true,
             "author": "user"
@@ -676,7 +676,7 @@
           "tip": "Choose the name used in the package root and output folder.",
           "explain": "Choose the name used in the package root and output folder.",
           "enter": {
-            "format": "Text",
+            "format": "Enter the bounded context used for this application.",
             "example": "account-servicing",
             "required": true,
             "author": "user"
@@ -710,7 +710,7 @@
           "tip": "Choose the runtime profile used by the Engine to generate the application.",
           "explain": "Use the Java 17 H2 profile to run both Account labs locally.",
           "enter": {
-            "format": "Choose an available option",
+            "format": "Select Spring Boot Legacy Compatible (Java 17 + H2) for both labs.",
             "example": "springboot-legacy-compatible",
             "required": true,
             "author": "user"
@@ -816,7 +816,7 @@
           "tip": "Enable local Knowledge Assist for this project, or leave it off to author without it.",
           "explain": "The switch shows “Off” in the Account walkthrough.",
           "enter": {
-            "format": "Select the displayed option",
+            "format": "Leave the switch showing “Off” for the Account labs.",
             "example": "Off",
             "required": false,
             "author": "user"
@@ -961,12 +961,12 @@
           "tip": "Choose this tab when a source system publishes the reviewed OpenAPI contract.",
           "explain": "Choose this tab when a source system publishes the reviewed OpenAPI contract.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Choose this tab when a source system publishes the reviewed OpenAPI contract.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows the URL field for an upstream OpenAPI specification.",
           "errors": [],
           "when": {
             "app_types": [
@@ -993,12 +993,12 @@
           "tip": "Choose a local file for the upstream contract.",
           "explain": "Choose a local file for the upstream contract.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Choose a local file for the upstream contract.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows the file picker for a local JSON or YAML specification.",
           "errors": [],
           "when": {
             "app_types": [
@@ -1025,12 +1025,12 @@
           "tip": "Explore entity scope manually before bringing in an export-ready contract.",
           "explain": "Explore entity scope manually before bringing in an export-ready contract.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Explore entity scope manually before bringing in an export-ready contract.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Opens the manual input view for initial planning.",
           "errors": [],
           "when": {
             "app_types": [
@@ -1057,12 +1057,12 @@
           "tip": "Enter the approved HTTP or HTTPS address for the specification.",
           "explain": "Enter the approved HTTP or HTTPS address for the specification.",
           "enter": {
-            "format": "Text",
+            "format": "Enter the approved HTTP or HTTPS address for the specification.",
             "example": "https://api.example.com/openapi.json",
             "required": false,
             "author": "user"
           },
-          "effect": "Supplies the specification referenced by the upstream interface in app-definition.yaml.",
+          "effect": "Supplies the address Studio will fetch when you classify the specification.",
           "errors": [
             {
               "message": "Enter a URL first.",
@@ -1099,12 +1099,12 @@
           "tip": "Fetch the chosen address under Studio’s URL policy and inspect the result.",
           "explain": "Fetch the chosen address under Studio’s URL policy and inspect the result.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Fetch the chosen address under Studio’s URL policy and inspect the result.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Retrieves the specified contract and populates the classification results.",
           "errors": [],
           "when": {
             "app_types": [
@@ -1131,12 +1131,12 @@
           "tip": "Select a reviewed JSON or YAML OpenAPI file.",
           "explain": "Select a reviewed JSON or YAML OpenAPI file.",
           "enter": {
-            "format": "OpenAPI JSON or YAML file In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste.",
+            "format": "Select a reviewed JSON or YAML OpenAPI file. In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste.",
             "example": "account-api-spec.json",
             "required": false,
             "author": "user"
           },
-          "effect": "Supplies the specification referenced by the upstream interface in app-definition.yaml.",
+          "effect": "Selects the contract file that Upload & Classify will inspect.",
           "errors": [
             {
               "message": "Select a file first.",
@@ -1173,12 +1173,12 @@
           "tip": "Read the file into project state and classify its schemas and operations.",
           "explain": "Read the file into project state and classify its schemas and operations.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Read the file into project state and classify its schemas and operations.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Reads the selected file and makes its discovered operations available for review.",
           "errors": [],
           "when": {
             "app_types": [
@@ -1202,15 +1202,15 @@
           "anchor": "[data-ef-guide=\"upstream-ingest.ingest-status\"]",
           "label": "Select a file first.",
           "kind": "panel",
-          "tip": "Read the outcome before moving on to the next step.",
+          "tip": "Check the ingest result for a missing file or an error from the selected source.",
           "explain": "Read the outcome before moving on to the next step.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Read the message after classifying the specification.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Reports whether the preceding ingest action succeeded or needs attention.",
           "errors": [],
           "when": {
             "app_types": [
@@ -1227,7 +1227,8 @@
               "line": 103,
               "snippet": "data-ef-guide=\"upstream-ingest.ingest-status\""
             }
-          ]
+          ],
+          "name": "Contract ingest result"
         },
         {
           "id": "upstream-ingest.classifications",
@@ -1237,12 +1238,12 @@
           "tip": "Check the schema, classification, confidence and reason before selecting entities.",
           "explain": "Check the schema, classification, confidence and reason for Account.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Check the schema, classification, confidence and reason before selecting entities.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Lists the discovered schemas for the subsequent entity selection.",
           "errors": [],
           "when": {
             "app_types": [
@@ -1891,12 +1892,12 @@
           "tip": "Review the readiness of previously saved staging handoffs.",
           "explain": "Review the readiness of previously saved staging handoffs.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Review the readiness of previously saved staging handoffs.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows which saved handoffs are ready for review.",
           "errors": [],
           "when": {
             "app_types": [
@@ -1923,12 +1924,12 @@
           "tip": "Open a saved handoff to inspect its SQL and field mappings.",
           "explain": "Open a saved handoff to inspect its SQL and field mappings. Each matching row uses this control.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Open a saved handoff to inspect its SQL and field mappings.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Opens the saved handoff’s SQL and mappings for editing.",
           "errors": [],
           "when": {
             "app_types": [
@@ -1956,12 +1957,12 @@
           "tip": "Start a new staging-table handoff.",
           "explain": "Start a new staging-table handoff.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Start a new staging-table handoff.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Adds a draft staging-table handoff to the form.",
           "errors": [],
           "when": {
             "app_types": [
@@ -1988,12 +1989,12 @@
           "tip": "Save the newly authored handoff and proceed to Downstream Interfaces.",
           "explain": "Save the newly authored handoff and proceed to Downstream Interfaces.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Save the newly authored handoff and proceed to Downstream Interfaces.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes data-handoffs/account-staging-table.sql and its mapping YAML.",
+          "effect": "Saves the new handoff configuration and opens Downstream Interfaces.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2020,12 +2021,12 @@
           "tip": "Give the exported staging handoff a unique name.",
           "explain": "Give the exported staging handoff a unique name. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Give the exported staging handoff a unique name.",
             "example": "account-staging-table",
             "required": true,
             "author": "user"
           },
-          "effect": "Writes data-handoffs/account-staging-table.sql and its mapping YAML.",
+          "effect": "Identifies the staging handoff in the exported package.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2053,12 +2054,12 @@
           "tip": "Record the version of this staging contract.",
           "explain": "Record the version of this staging contract. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Record the version of this staging contract.",
             "example": "1.0",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes data-handoffs/account-staging-table.sql and its mapping YAML.",
+          "effect": "Sets the version associated with this staging-table contract.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2086,12 +2087,12 @@
           "tip": "Name the canonical entity whose fields feed the staging table.",
           "explain": "Name the canonical entity whose fields feed the staging table. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Name the canonical entity whose fields feed the staging table.",
             "example": "Account",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes data-handoffs/account-staging-table.sql and its mapping YAML.",
+          "effect": "Associates the handoff with the named canonical entity.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2119,12 +2120,12 @@
           "tip": "Use the table identifier from the reviewed SQL.",
           "explain": "Use the table identifier from the reviewed SQL. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Use the table identifier from the reviewed SQL.",
             "example": "account_staging",
             "required": true,
             "author": "user"
           },
-          "effect": "Writes data-handoffs/account-staging-table.sql and its mapping YAML.",
+          "effect": "Names the staging table that receives the mapped fields.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2152,12 +2153,12 @@
           "tip": "Expand the override to supply reviewed SQL, including constraints missing from the column editor.",
           "explain": "Open the SQL override to preserve the primary key in the sample DDL. Each matching row uses this control.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Expand the override to supply reviewed SQL, including constraints missing from the column editor.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Opens the editor for supplying reviewed SQL.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2175,7 +2176,8 @@
               "snippet": "data-ef-guide=\"data-handoffs.manual-sql\""
             }
           ],
-          "repeats": true
+          "repeats": true,
+          "name": "Manual DDL override · expand editor"
         },
         {
           "id": "data-handoffs.sql",
@@ -2185,12 +2187,12 @@
           "tip": "Paste the complete CREATE TABLE statement including its primary key.",
           "explain": "Paste the complete CREATE TABLE statement including its primary key. Each matching row uses this control.",
           "enter": {
-            "format": "Complete SQL CREATE TABLE statement",
+            "format": "Paste the complete CREATE TABLE statement including its primary key.",
             "example": "account-staging-table.sql",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes data-handoffs/account-staging-table.sql and its mapping YAML.",
+          "effect": "Uses the supplied DDL, including its constraints, for the exported staging contract.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2208,7 +2210,8 @@
               "snippet": "class=\"h-ddl-manual\""
             }
           ],
-          "repeats": true
+          "repeats": true,
+          "name": "Staging SQL · override text"
         },
         {
           "id": "data-handoffs.add-mapping",
@@ -2218,12 +2221,12 @@
           "tip": "Insert a canonical-field to staging-column mapping row.",
           "explain": "Insert a canonical-field to staging-column mapping row. Each matching row uses this control.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Insert a canonical-field to staging-column mapping row.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Adds a row for one canonical-field to staging-column mapping.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2251,12 +2254,12 @@
           "tip": "Choose the source using a qualified canonical field name.",
           "explain": "Choose the source using a qualified canonical field name. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Choose the source using a qualified canonical field name.",
             "example": "Account.accountId",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes data-handoffs/account-staging-table.sql and its mapping YAML.",
+          "effect": "Identifies the canonical value supplied to this staging column.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2284,12 +2287,12 @@
           "tip": "Enter the corresponding column from the reviewed SQL.",
           "explain": "Enter the corresponding column from the reviewed SQL. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Enter the corresponding column from the reviewed SQL.",
             "example": "account_id",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes data-handoffs/account-staging-table.sql and its mapping YAML.",
+          "effect": "Names the column that receives the selected canonical value.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2317,12 +2320,12 @@
           "tip": "Save changes to the focused handoff.",
           "explain": "Save changes to the focused handoff.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Save changes to the focused handoff.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes data-handoffs/account-staging-table.sql and its mapping YAML.",
+          "effect": "Stores changes to the focused handoff for the next export.",
           "errors": [
             {
               "message": "The data handoff could not be saved.",
@@ -2435,12 +2438,12 @@
           "tip": "Inspect readiness of each downstream interface.",
           "explain": "Inspect readiness of each downstream interface.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Inspect readiness of each downstream interface.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Lists downstream contracts and their review status.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2467,12 +2470,12 @@
           "tip": "Open the saved downstream interface to inspect its layout.",
           "explain": "Open the saved downstream interface to inspect its layout. Each matching row uses this control.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Open the saved downstream interface to inspect its layout.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Opens one saved layout and its mappings for editing.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2500,12 +2503,12 @@
           "tip": "Create an outbound interface and select its contract type.",
           "explain": "Create an outbound interface and select its contract type.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Create an outbound interface and select its contract type.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Adds a draft downstream interface to the project form.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2532,12 +2535,12 @@
           "tip": "Save the new downstream interface and continue to Rules.",
           "explain": "Save the new downstream interface and continue to Rules.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Save the new downstream interface and continue to Rules.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes downstream/account-eod-layout.yaml and downstream/account-eod-mapping.yaml.",
+          "effect": "Saves the new downstream contract and opens Rules.",
           "errors": [
             {
               "message": "The downstream interface could not be saved.",
@@ -2574,12 +2577,12 @@
           "tip": "Name the downstream contract so its layout and mappings can be identified in the package.",
           "explain": "Name the contract used for the end-of-day file. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Name the downstream contract so its layout and mappings can be identified in the package.",
             "example": "account-eod",
             "required": true,
             "author": "user"
           },
-          "effect": "Writes downstream/account-eod-layout.yaml and downstream/account-eod-mapping.yaml.",
+          "effect": "Identifies the downstream contract in its package references.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2607,12 +2610,12 @@
           "tip": "Choose the format of the downstream contract.",
           "explain": "Choose a fixed-width file for the Account downstream interface. Each matching row uses this control.",
           "enter": {
-            "format": "Choose an available option",
+            "format": "Choose the format of the downstream contract.",
             "example": "file-fixed-width",
             "required": true,
             "author": "user"
           },
-          "effect": "Writes downstream/account-eod-layout.yaml and downstream/account-eod-mapping.yaml.",
+          "effect": "Selects the layout and adapter configuration for the downstream format.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2640,12 +2643,12 @@
           "tip": "Record the downstream contract version.",
           "explain": "Record the downstream contract version. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Record the downstream contract version.",
             "example": "1.0",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes downstream/account-eod-layout.yaml and downstream/account-eod-mapping.yaml.",
+          "effect": "Records the version of the exported downstream contract.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2673,12 +2676,12 @@
           "tip": "Link the reviewed layout to a canonical entity.",
           "explain": "Link the reviewed layout to a canonical entity. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Link the reviewed layout to a canonical entity.",
             "example": "Account",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes downstream/account-eod-layout.yaml and downstream/account-eod-mapping.yaml.",
+          "effect": "Connects the outbound layout to its canonical source entity.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2706,12 +2709,12 @@
           "tip": "Add a fixed-width field in output order.",
           "explain": "Add a fixed-width field in output order. Each matching row uses this control.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Add a fixed-width field in output order.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Adds a field definition to the fixed-width layout.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2739,12 +2742,12 @@
           "tip": "Use the field name from the downstream layout.",
           "explain": "Use the field name from the downstream layout. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Use the field name from the downstream layout.",
             "example": "account_id",
             "required": true,
             "author": "user"
           },
-          "effect": "Writes downstream/account-eod-layout.yaml and downstream/account-eod-mapping.yaml.",
+          "effect": "Names the destination field used by the contract mapping.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2772,12 +2775,12 @@
           "tip": "Enter the one-based starting character position.",
           "explain": "Enter the one-based starting character position. Each matching row uses this control.",
           "enter": {
-            "format": "Positive whole number",
+            "format": "Enter the one-based starting character position.",
             "example": "1",
             "required": true,
             "author": "user"
           },
-          "effect": "Writes downstream/account-eod-layout.yaml and downstream/account-eod-mapping.yaml.",
+          "effect": "Sets the first character position of the fixed-width field.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2805,12 +2808,12 @@
           "tip": "Enter the width in characters.",
           "explain": "Enter the width in characters. Each matching row uses this control.",
           "enter": {
-            "format": "Positive whole number",
+            "format": "Enter the width in characters.",
             "example": "12",
             "required": true,
             "author": "user"
           },
-          "effect": "Writes downstream/account-eod-layout.yaml and downstream/account-eod-mapping.yaml.",
+          "effect": "Sets how many characters the field occupies in the record.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2838,12 +2841,12 @@
           "tip": "Create one canonical-to-contract mapping for each output field.",
           "explain": "Create one canonical-to-contract mapping for each output field. Each matching row uses this control.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Create one canonical-to-contract mapping for each output field.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Adds a mapping row linking a canonical value to an outbound field.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2871,12 +2874,12 @@
           "tip": "Enter the canonical field to write.",
           "explain": "Enter the canonical field to write. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Enter the canonical field to write.",
             "example": "Account.accountId",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes downstream/account-eod-layout.yaml and downstream/account-eod-mapping.yaml.",
+          "effect": "Chooses the canonical field written into the outbound record.",
           "errors": [],
           "when": {
             "app_types": [
@@ -2904,12 +2907,12 @@
           "tip": "Enter the output field from the layout.",
           "explain": "Enter the output field from the layout. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Enter the output field from the layout.",
             "example": "account_id",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes downstream/account-eod-layout.yaml and downstream/account-eod-mapping.yaml.",
+          "effect": "Identifies the layout field that receives that value.",
           "errors": [],
           "when": {
             "app_types": [
@@ -3001,12 +3004,12 @@
           "tip": "Review the number and origin of rules for each entity.",
           "explain": "Review the number and origin of rules for each entity.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Review the number and origin of rules for each entity.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Summarizes the saved and derived rules for each entity.",
           "errors": [],
           "when": {
             "app_types": [
@@ -3033,12 +3036,12 @@
           "tip": "Open the selected entity’s rule set.",
           "explain": "Open the selected entity’s rule set. Each matching row uses this control.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Open the selected entity’s rule set.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Opens the chosen entity’s field-level rule editor.",
           "errors": [],
           "when": {
             "app_types": [
@@ -3066,12 +3069,12 @@
           "tip": "Inspect the rule rows grouped under each canonical field.",
           "explain": "Inspect the rule rows grouped under each canonical field. Each matching row uses this control.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Inspect the rule rows grouped under each canonical field.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows the constraints attached to this field for review.",
           "errors": [],
           "when": {
             "app_types": [
@@ -3099,12 +3102,12 @@
           "tip": "Persist the focused entity’s rules.",
           "explain": "Persist the focused entity’s rules.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Persist the focused entity’s rules.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes reviewed rules under rules/ and retains optional project notes.",
+          "effect": "Stores the reviewed constraints for export under rules/.",
           "errors": [
             {
               "message": "Rule-set was not saved.",
@@ -3141,12 +3144,12 @@
           "tip": "Expand the optional notes for details that accompany the contract.",
           "explain": "Expand the optional notes for details that accompany the contract.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Expand the optional notes for details that accompany the contract.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Opens the optional legacy notes editor.",
           "errors": [],
           "when": {
             "app_types": [
@@ -3174,12 +3177,12 @@
           "tip": "Enter contextual notes to preserve with the project.",
           "explain": "Enter contextual notes to preserve with the project.",
           "enter": {
-            "format": "Text",
+            "format": "Enter contextual notes to preserve with the project.",
             "example": "Synthetic review notes",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes legacy/<slug>-notes.md when a slug and notes are present.",
+          "effect": "Includes the authored legacy notes in the export when a slug and notes are supplied.",
           "errors": [
             {
               "message": "Legacy notes were not saved.",
@@ -3289,12 +3292,12 @@
           "tip": "Trace one canonical entity across its contracts, handoffs and rules.",
           "explain": "Trace one canonical entity across its contracts, handoffs and rules.",
           "enter": {
-            "format": "Choose an available option",
+            "format": "Trace one canonical entity across its contracts, handoffs and rules.",
             "example": "Account",
             "required": false,
             "author": "user"
           },
-          "effect": "Review views describe the package. Mark reviewed updates the Studio project posture.",
+          "effect": "Filters the trace view to decisions about the chosen entity.",
           "errors": [],
           "when": {
             "app_types": [
@@ -3321,12 +3324,12 @@
           "tip": "Record your review posture for this version of the project.",
           "explain": "Record your review posture for this version of the project.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Record your review posture for this version of the project.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Records a reviewed decision in the project’s review history.",
           "errors": [
             {
               "message": "Review posture could not be updated.",
@@ -3364,12 +3367,12 @@
           "tip": "Inspect the manifest preview before writing the package.",
           "explain": "Inspect the manifest preview before writing the package.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Inspect the manifest preview before writing the package.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows the manifest comparison in the review drawer.",
           "errors": [],
           "when": {
             "app_types": [
@@ -3387,7 +3390,8 @@
               "line": 377,
               "snippet": "class=\"tab-btn\""
             }
-          ]
+          ],
+          "name": "Manifest Diff · tab"
         },
         {
           "id": "review.history-tab",
@@ -3397,12 +3401,12 @@
           "tip": "Read the retained decision history and latest-state sections.",
           "explain": "Read the retained decision history and latest-state sections.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Read the retained decision history and latest-state sections.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Opens the history of authoring and review decisions.",
           "errors": [],
           "when": {
             "app_types": [
@@ -3420,7 +3424,8 @@
               "line": 378,
               "snippet": "class=\"tab-btn\""
             }
-          ]
+          ],
+          "name": "Decision History · tab"
         },
         {
           "id": "review.completeness-tab",
@@ -3430,12 +3435,12 @@
           "tip": "Inspect manual follow-up items and resolve blockers before export.",
           "explain": "Inspect manual follow-up items and resolve blockers before export.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Inspect manual follow-up items and resolve blockers before export.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Opens the assessment of missing inputs and manual follow-up items.",
           "errors": [],
           "when": {
             "app_types": [
@@ -3453,7 +3458,8 @@
               "line": 379,
               "snippet": "class=\"tab-btn\""
             }
-          ]
+          ],
+          "name": "Completeness · tab"
         },
         {
           "id": "review.manifest",
@@ -3463,12 +3469,12 @@
           "tip": "Inspect the YAML Studio will write from these decisions.",
           "explain": "Inspect the YAML Studio will write from these decisions.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Inspect the YAML Studio will write from these decisions.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Displays differences between the compared manifest views.",
           "errors": [],
           "when": {
             "app_types": [
@@ -3486,7 +3492,8 @@
               "line": 392,
               "snippet": "id=\"manifest-preview\""
             }
-          ]
+          ],
+          "name": "Manifest Diff · results"
         },
         {
           "id": "review.completeness",
@@ -3496,12 +3503,12 @@
           "tip": "Review detailed completeness findings and follow their links back to authoring.",
           "explain": "Review detailed completeness findings and follow their links back to authoring.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Review detailed completeness findings and follow their links back to authoring.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows completeness findings and links back to authoring.",
           "errors": [],
           "when": {
             "app_types": [
@@ -3519,7 +3526,8 @@
               "line": 910,
               "snippet": "class=\"tab-panel shell-drawer-panel review-drawer-panel\""
             }
-          ]
+          ],
+          "name": "Completeness · results"
         },
         {
           "id": "review.history",
@@ -3529,12 +3537,12 @@
           "tip": "Inspect the sources and categories of recorded decisions.",
           "explain": "Inspect the sources and categories of recorded decisions.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Inspect the sources and categories of recorded decisions.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows which decisions were retained and how they were recorded.",
           "errors": [],
           "when": {
             "app_types": [
@@ -3552,7 +3560,8 @@
               "line": 421,
               "snippet": "class=\"tab-panel shell-drawer-panel review-drawer-panel\""
             }
-          ]
+          ],
+          "name": "Decision History · results"
         }
       ],
       "mistakes": [
@@ -3634,12 +3643,12 @@
           "tip": "Write the reviewed manifest and its referenced files to the chosen output folder.",
           "explain": "Write the reviewed manifest and its referenced files to the chosen output folder.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Write the reviewed manifest and its referenced files to the chosen output folder.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the package, then invokes the Engine. Build and Run operate on generated-app.",
+          "effect": "Writes app-definition.yaml and its referenced contracts and mappings to the selected output folder.",
           "errors": [],
           "when": {
             "app_types": [
@@ -3667,12 +3676,12 @@
           "tip": "Ask the Engine to validate the package Studio wrote.",
           "explain": "Ask the Engine to validate the package Studio wrote.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Ask the Engine to validate the package Studio wrote.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the package, then invokes the Engine. Build and Run operate on generated-app.",
+          "effect": "Runs Engine validation against the package on disk and displays its diagnostics.",
           "errors": [
             {
               "message": "Export the package first.",
@@ -3710,12 +3719,12 @@
           "tip": "Ask the Engine to assess the attached source contracts.",
           "explain": "Ask the Engine to assess the attached source contracts.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Ask the Engine to assess the attached source contracts.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the package, then invokes the Engine. Build and Run operate on generated-app.",
+          "effect": "Runs the Engine’s assessment of the reviewed source contracts.",
           "errors": [],
           "when": {
             "app_types": [
@@ -3743,12 +3752,12 @@
           "tip": "Run write, validate and assess in sequence and inspect each result.",
           "explain": "Run write, validate and assess in sequence and inspect each result.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Run write, validate and assess in sequence and inspect each result.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the package, then invokes the Engine. Build and Run operate on generated-app.",
+          "effect": "Writes the package and runs validation and source assessment in sequence.",
           "errors": [
             {
               "message": "❌ Export failed — fix blockers and try again.",
@@ -3786,12 +3795,12 @@
           "tip": "Invoke the Engine against the current exported package.",
           "explain": "Invoke the Engine against the current exported package.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Invoke the Engine against the current exported package.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the package, then invokes the Engine. Build and Run operate on generated-app.",
+          "effect": "Produces a standalone application from the reviewed package through the Engine.",
           "errors": [],
           "when": {
             "app_types": [
@@ -3819,12 +3828,12 @@
           "tip": "Compile and package the generated application. Studio’s build skips tests.",
           "explain": "Compile and package the generated application. Studio’s build skips tests.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Compile and package the generated application. Studio’s build skips tests.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the package, then invokes the Engine. Build and Run operate on generated-app.",
+          "effect": "Runs Maven on the generated project and packages the application with tests skipped.",
           "errors": [
             {
               "message": "Generate the app first.",
@@ -3864,12 +3873,12 @@
           "tip": "Launch the last successfully built application locally.",
           "explain": "Launch the last successfully built application locally.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Launch the last successfully built application locally.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the package, then invokes the Engine. Build and Run operate on generated-app.",
+          "effect": "Launches the built application locally and reports its address.",
           "errors": [
             {
               "message": "Build the app successfully first.",
@@ -3909,12 +3918,12 @@
           "tip": "Stop the generated process. In-memory H2 data ends with it.",
           "explain": "Stop the generated process. In-memory H2 data ends with it.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Stop the generated process. In-memory H2 data ends with it.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the package, then invokes the Engine. Build and Run operate on generated-app.",
+          "effect": "Stops the generated application and releases its listening port.",
           "errors": [],
           "when": {
             "app_types": [
@@ -3944,12 +3953,12 @@
           "tip": "Check that the generated application built successfully before choosing Run.",
           "explain": "Check that the generated application built successfully before choosing Run.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Check that the generated application built successfully before choosing Run.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Writes the package, then invokes the Engine. Build and Run operate on generated-app.",
+          "effect": "Reports the last build result so you can decide whether to run the application.",
           "errors": [],
           "when": {
             "app_types": [
@@ -3979,12 +3988,12 @@
           "tip": "Wait for the local runtime to report running.",
           "explain": "Wait for the local runtime to report running.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Wait for the local runtime to report running.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Writes the package, then invokes the Engine. Build and Run operate on generated-app.",
+          "effect": "Reports the lifecycle state of the generated application process.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4014,12 +4023,12 @@
           "tip": "Use the generated app address for create and read calls.",
           "explain": "Use the generated app address for create and read calls.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Use the generated app address for create and read calls.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Writes the package, then invokes the Engine. Build and Run operate on generated-app.",
+          "effect": "Identifies the running application endpoint for the lab’s HTTP calls.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4125,12 +4134,12 @@
           "tip": "Choose this tab when a source system publishes the reviewed OpenAPI contract.",
           "explain": "Choose this tab when a source system publishes the reviewed OpenAPI contract.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Choose this tab when a source system publishes the reviewed OpenAPI contract.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows the URL field for an upstream OpenAPI specification.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4157,12 +4166,12 @@
           "tip": "Choose a local file for the upstream contract.",
           "explain": "Choose a local file for the upstream contract.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Choose a local file for the upstream contract.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows the file picker for a local JSON or YAML specification.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4189,12 +4198,12 @@
           "tip": "Explore entity scope manually before bringing in an export-ready contract.",
           "explain": "Explore entity scope manually before bringing in an export-ready contract.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Explore entity scope manually before bringing in an export-ready contract.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Opens the manual input view for initial planning.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4221,12 +4230,12 @@
           "tip": "Enter the approved HTTP or HTTPS address for the specification.",
           "explain": "Enter the approved HTTP or HTTPS address for the specification.",
           "enter": {
-            "format": "Text",
+            "format": "Enter the approved HTTP or HTTPS address for the specification.",
             "example": "https://api.example.com/openapi.json",
             "required": false,
             "author": "user"
           },
-          "effect": "Provides the inbound OpenAPI source for the reviewed operation.",
+          "effect": "Supplies the address Studio will fetch when you classify the specification.",
           "errors": [
             {
               "message": "Enter a URL first.",
@@ -4263,12 +4272,12 @@
           "tip": "Fetch the chosen address under Studio’s URL policy and inspect the result.",
           "explain": "Fetch the chosen address under Studio’s URL policy and inspect the result.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Fetch the chosen address under Studio’s URL policy and inspect the result.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Retrieves the specified contract and populates the classification results.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4295,12 +4304,12 @@
           "tip": "Select a reviewed JSON or YAML OpenAPI file.",
           "explain": "Select a reviewed JSON or YAML OpenAPI file.",
           "enter": {
-            "format": "OpenAPI JSON or YAML file In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste.",
+            "format": "Select a reviewed JSON or YAML OpenAPI file. In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste.",
             "example": "account-api-spec.json",
             "required": false,
             "author": "user"
           },
-          "effect": "Provides the inbound OpenAPI source for the reviewed operation.",
+          "effect": "Selects the contract file that Upload & Classify will inspect.",
           "errors": [
             {
               "message": "Select a file first.",
@@ -4337,12 +4346,12 @@
           "tip": "Read the file into project state and classify its schemas and operations.",
           "explain": "Read the file into project state and classify its schemas and operations.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Read the file into project state and classify its schemas and operations.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Reads the selected file and makes its discovered operations available for review.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4366,15 +4375,15 @@
           "anchor": "[data-ef-guide=\"passthrough-upstream.ingest-status\"]",
           "label": "Select a file first.",
           "kind": "panel",
-          "tip": "Read the outcome before moving on to the next step.",
+          "tip": "Check the ingest result for a missing file or an error from the selected source.",
           "explain": "Read the outcome before moving on to the next step.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Read the message after classifying the specification.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Reports whether the preceding ingest action succeeded or needs attention.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4391,7 +4400,8 @@
               "line": 103,
               "snippet": "data-ef-guide=\"passthrough-upstream.ingest-status\""
             }
-          ]
+          ],
+          "name": "Contract ingest result"
         },
         {
           "id": "passthrough-upstream.operations",
@@ -4401,12 +4411,12 @@
           "tip": "Inspect the method and path for the inbound router operation.",
           "explain": "Inspect the method and path for the inbound router operation.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Inspect the method and path for the inbound router operation.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows the inbound operations available for selecting a router entry point.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4492,12 +4502,12 @@
           "tip": "Choose the single inbound operation the router accepts.",
           "explain": "Choose the single inbound operation the router accepts.",
           "enter": {
-            "format": "Choose an available option",
+            "format": "Choose the single inbound operation the router accepts.",
             "example": "submitClaim",
             "required": true,
             "author": "user"
           },
-          "effect": "Writes the filtered upstream spec, downstream specs and passthrough routing rules.",
+          "effect": "Selects the inbound operation included in the router package.",
           "errors": [
             {
               "message": "Ingest the upstream OpenAPI spec first.",
@@ -4534,12 +4544,12 @@
           "tip": "Create a downstream target and select its operation.",
           "explain": "Create a downstream target and select its operation.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Create a downstream target and select its operation.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Adds a downstream target for configuration.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4566,12 +4576,12 @@
           "tip": "Choose the inbound request field whose value selects the target.",
           "explain": "Choose the inbound request field whose value selects the target.",
           "enter": {
-            "format": "Text",
+            "format": "Choose the inbound request field whose value selects the target.",
             "example": "lineOfBusiness",
             "required": true,
             "author": "user"
           },
-          "effect": "Writes the filtered upstream spec, downstream specs and passthrough routing rules.",
+          "effect": "Sets the inbound field checked when choosing a destination.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4598,12 +4608,12 @@
           "tip": "Select the target used when no equality row matches.",
           "explain": "Select the target used when no equality row matches.",
           "enter": {
-            "format": "Choose an available option",
+            "format": "Select the target used when no equality row matches.",
             "example": "SPEC_CLAIMS",
             "required": true,
             "author": "user"
           },
-          "effect": "Writes the filtered upstream spec, downstream specs and passthrough routing rules.",
+          "effect": "Sets the destination used if none of the configured matches applies.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4630,12 +4640,12 @@
           "tip": "Add one equality match and its downstream system.",
           "explain": "Add one equality match and its downstream system.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Add one equality match and its downstream system.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Adds an equality condition and its destination to the route table.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4662,12 +4672,12 @@
           "tip": "Enter the literal inbound value that selects a downstream system.",
           "explain": "Enter the literal inbound value that selects a downstream system. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Enter the literal inbound value that selects a downstream system.",
             "example": "AUTO",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the filtered upstream spec, downstream specs and passthrough routing rules.",
+          "effect": "Sets the literal value tested against the incoming route field.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4695,12 +4705,12 @@
           "tip": "Select the system that handles this match.",
           "explain": "Select the system that handles this match. Each matching row uses this control.",
           "enter": {
-            "format": "Choose an available option",
+            "format": "Select the system that handles this match.",
             "example": "AUTO_CLAIMS",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the filtered upstream spec, downstream specs and passthrough routing rules.",
+          "effect": "Sends matching requests to the selected system.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4728,12 +4738,12 @@
           "tip": "Add a flat source-to-target field transformation.",
           "explain": "Add a flat source-to-target field transformation.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Add a flat source-to-target field transformation.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Adds a field transformation to the selected target.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4760,12 +4770,12 @@
           "tip": "Use a field from the inbound payload.",
           "explain": "Use a field from the inbound payload. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Use a field from the inbound payload.",
             "example": "amount",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the filtered upstream spec, downstream specs and passthrough routing rules.",
+          "effect": "Chooses the inbound value supplied to the transformation.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4793,12 +4803,12 @@
           "tip": "Use the field name expected by the target.",
           "explain": "Use the field name expected by the target. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Use the field name expected by the target.",
             "example": "claimAmount",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the filtered upstream spec, downstream specs and passthrough routing rules.",
+          "effect": "Names the field populated on the downstream request.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4826,12 +4836,12 @@
           "tip": "Persist the reviewed operation, targets, route matches and transforms.",
           "explain": "Persist the reviewed operation, targets, route matches and transforms.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Persist the reviewed operation, targets, route matches and transforms.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the filtered upstream spec, downstream specs and passthrough routing rules.",
+          "effect": "Saves the inbound choice, targets and routing decisions for export.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4902,12 +4912,12 @@
           "tip": "Expand the optional notes for details that accompany the contract.",
           "explain": "Expand the optional notes for details that accompany the contract.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Expand the optional notes for details that accompany the contract.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Opens the optional legacy notes editor.",
           "errors": [],
           "when": {
             "app_types": [
@@ -4935,12 +4945,12 @@
           "tip": "Enter contextual notes to preserve with the project.",
           "explain": "Enter contextual notes to preserve with the project.",
           "enter": {
-            "format": "Text",
+            "format": "Enter contextual notes to preserve with the project.",
             "example": "Synthetic review notes",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes legacy/<slug>-notes.md when a slug and notes are present.",
+          "effect": "Includes the authored legacy notes in the export when a slug and notes are supplied.",
           "errors": [
             {
               "message": "Legacy notes were not saved.",
@@ -4978,12 +4988,12 @@
           "tip": "Save shared notes and continue to Review.",
           "explain": "Save shared notes and continue to Review.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Save shared notes and continue to Review.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Saves the shared notes and opens Review.",
+          "effect": "Stores the shared notes and opens Review.",
           "errors": [],
           "when": {
             "app_types": [
@@ -5077,12 +5087,12 @@
           "tip": "Record your review posture for this version of the project.",
           "explain": "Record your review posture for this version of the project.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Record your review posture for this version of the project.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Records a reviewed decision in the project’s review history.",
           "errors": [
             {
               "message": "Review posture could not be updated.",
@@ -5120,12 +5130,12 @@
           "tip": "Inspect the manifest preview before writing the package.",
           "explain": "Inspect the manifest preview before writing the package.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Inspect the manifest preview before writing the package.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows the manifest comparison in the review drawer.",
           "errors": [],
           "when": {
             "app_types": [
@@ -5143,7 +5153,8 @@
               "line": 377,
               "snippet": "class=\"tab-btn\""
             }
-          ]
+          ],
+          "name": "Manifest Diff · tab"
         },
         {
           "id": "review.history-tab",
@@ -5153,12 +5164,12 @@
           "tip": "Read the retained decision history and latest-state sections.",
           "explain": "Read the retained decision history and latest-state sections.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Read the retained decision history and latest-state sections.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Opens the history of authoring and review decisions.",
           "errors": [],
           "when": {
             "app_types": [
@@ -5176,7 +5187,8 @@
               "line": 378,
               "snippet": "class=\"tab-btn\""
             }
-          ]
+          ],
+          "name": "Decision History · tab"
         },
         {
           "id": "review.completeness-tab",
@@ -5186,12 +5198,12 @@
           "tip": "Inspect manual follow-up items and resolve blockers before export.",
           "explain": "Inspect manual follow-up items and resolve blockers before export.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Inspect manual follow-up items and resolve blockers before export.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Opens the assessment of missing inputs and manual follow-up items.",
           "errors": [],
           "when": {
             "app_types": [
@@ -5209,7 +5221,8 @@
               "line": 379,
               "snippet": "class=\"tab-btn\""
             }
-          ]
+          ],
+          "name": "Completeness · tab"
         },
         {
           "id": "review.manifest",
@@ -5219,12 +5232,12 @@
           "tip": "Inspect the YAML Studio will write from these decisions.",
           "explain": "Inspect the YAML Studio will write from these decisions.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Inspect the YAML Studio will write from these decisions.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Displays differences between the compared manifest views.",
           "errors": [],
           "when": {
             "app_types": [
@@ -5242,7 +5255,8 @@
               "line": 392,
               "snippet": "id=\"manifest-preview\""
             }
-          ]
+          ],
+          "name": "Manifest Diff · results"
         },
         {
           "id": "review.completeness",
@@ -5252,12 +5266,12 @@
           "tip": "Review detailed completeness findings and follow their links back to authoring.",
           "explain": "Review detailed completeness findings and follow their links back to authoring.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Review detailed completeness findings and follow their links back to authoring.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows completeness findings and links back to authoring.",
           "errors": [],
           "when": {
             "app_types": [
@@ -5275,7 +5289,8 @@
               "line": 910,
               "snippet": "class=\"tab-panel shell-drawer-panel review-drawer-panel\""
             }
-          ]
+          ],
+          "name": "Completeness · results"
         },
         {
           "id": "review.history",
@@ -5285,12 +5300,12 @@
           "tip": "Inspect the sources and categories of recorded decisions.",
           "explain": "Inspect the sources and categories of recorded decisions.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Inspect the sources and categories of recorded decisions.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows which decisions were retained and how they were recorded.",
           "errors": [],
           "when": {
             "app_types": [
@@ -5308,7 +5323,8 @@
               "line": 421,
               "snippet": "class=\"tab-panel shell-drawer-panel review-drawer-panel\""
             }
-          ]
+          ],
+          "name": "Decision History · results"
         }
       ],
       "mistakes": [
@@ -5363,12 +5379,12 @@
           "tip": "Write the reviewed manifest and its referenced files to the chosen output folder.",
           "explain": "Write the reviewed manifest and its referenced files to the chosen output folder.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Write the reviewed manifest and its referenced files to the chosen output folder.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the package, then invokes the Engine. Build and Run operate on generated-app.",
+          "effect": "Writes app-definition.yaml and its referenced contracts and mappings to the selected output folder.",
           "errors": [],
           "when": {
             "app_types": [
@@ -5396,12 +5412,12 @@
           "tip": "Ask the Engine to validate the package Studio wrote.",
           "explain": "Ask the Engine to validate the package Studio wrote.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Ask the Engine to validate the package Studio wrote.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the package, then invokes the Engine. Build and Run operate on generated-app.",
+          "effect": "Runs Engine validation against the package on disk and displays its diagnostics.",
           "errors": [
             {
               "message": "Export the package first.",
@@ -5439,12 +5455,12 @@
           "tip": "Ask the Engine to assess the attached source contracts.",
           "explain": "Ask the Engine to assess the attached source contracts.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Ask the Engine to assess the attached source contracts.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the package, then invokes the Engine. Build and Run operate on generated-app.",
+          "effect": "Runs the Engine’s assessment of the reviewed source contracts.",
           "errors": [],
           "when": {
             "app_types": [
@@ -5472,12 +5488,12 @@
           "tip": "Run write, validate and assess in sequence and inspect each result.",
           "explain": "Run write, validate and assess in sequence and inspect each result.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Run write, validate and assess in sequence and inspect each result.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the package, then invokes the Engine. Build and Run operate on generated-app.",
+          "effect": "Writes the package and runs validation and source assessment in sequence.",
           "errors": [
             {
               "message": "❌ Export failed — fix blockers and try again.",
@@ -5515,12 +5531,12 @@
           "tip": "Invoke the Engine against the current exported package.",
           "explain": "Invoke the Engine against the current exported package.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Invoke the Engine against the current exported package.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Writes the package, then invokes the Engine. Build and Run operate on generated-app.",
+          "effect": "Produces a standalone application from the reviewed package through the Engine.",
           "errors": [],
           "when": {
             "app_types": [
@@ -5615,12 +5631,12 @@
           "tip": "Set the consumer group for the Kafka integration.",
           "explain": "Set the consumer group for the Kafka integration.",
           "enter": {
-            "format": "Text",
+            "format": "Set the consumer group for the Kafka integration.",
             "example": "synthetic.orders.group",
             "required": true,
             "author": "user"
           },
-          "effect": "Saves consumer settings and topic-pair contract inputs for a future Kafka package.",
+          "effect": "Sets the consumer group used by this Kafka integration.",
           "errors": [
             {
               "message": "consumer_group is required.",
@@ -5657,12 +5673,12 @@
           "tip": "Choose a consumer concurrency from 1 through 10.",
           "explain": "Choose a consumer concurrency from 1 through 10.",
           "enter": {
-            "format": "Whole number from 1 through 10.",
+            "format": "Choose a consumer concurrency from 1 through 10.",
             "example": "1",
             "required": true,
             "author": "user"
           },
-          "effect": "Saves consumer settings and topic-pair contract inputs for a future Kafka package.",
+          "effect": "Sets the number of concurrent consumers for the route.",
           "errors": [
             {
               "message": "concurrency must be between 1 and 10.",
@@ -5699,12 +5715,12 @@
           "tip": "Add a topic pair describing the inbound and outbound channels.",
           "explain": "Add a topic pair to describe a synthetic inbound and outbound channel.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Add a topic pair describing the inbound and outbound channels.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Adds an editable topic-pair row.",
           "errors": [],
           "when": {
             "app_types": [
@@ -5731,12 +5747,12 @@
           "tip": "Name this fixed topic pair before moving to the route model.",
           "explain": "Name this fixed topic pair before moving to the route model. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Name this fixed topic pair before moving to the route model.",
             "example": "synthetic-orders",
             "required": true,
             "author": "user"
           },
-          "effect": "Saves consumer settings and topic-pair contract inputs for a future Kafka package.",
+          "effect": "Identifies the saved pair when configuring its route model.",
           "errors": [
             {
               "message": "Each topic pair requires route_name, upstream_topic, and downstream_topic.",
@@ -5774,12 +5790,12 @@
           "tip": "Name the topic from which the generated integration consumes events.",
           "explain": "Enter the illustrative input topic. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Name the topic from which the generated integration consumes events.",
             "example": "synthetic.orders.in",
             "required": true,
             "author": "user"
           },
-          "effect": "Saves consumer settings and topic-pair contract inputs for a future Kafka package.",
+          "effect": "Names the input channel from which the route consumes events.",
           "errors": [],
           "when": {
             "app_types": [
@@ -5807,12 +5823,12 @@
           "tip": "Name the system that sends the input event.",
           "explain": "Name the illustrative sending system. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Name the system that sends the input event.",
             "example": "SyntheticInput",
             "required": false,
             "author": "user"
           },
-          "effect": "Saves consumer settings and topic-pair contract inputs for a future Kafka package.",
+          "effect": "Identifies the system supplying inbound events.",
           "errors": [],
           "when": {
             "app_types": [
@@ -5840,12 +5856,12 @@
           "tip": "Name the topic to which the generated integration sends events.",
           "explain": "Enter the illustrative output topic. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Name the topic to which the generated integration sends events.",
             "example": "synthetic.orders.out",
             "required": true,
             "author": "user"
           },
-          "effect": "Saves consumer settings and topic-pair contract inputs for a future Kafka package.",
+          "effect": "Names the destination channel for outgoing events.",
           "errors": [],
           "when": {
             "app_types": [
@@ -5873,12 +5889,12 @@
           "tip": "Name the system that receives the output event.",
           "explain": "Name the illustrative receiving system. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Name the system that receives the output event.",
             "example": "SyntheticOutput",
             "required": false,
             "author": "user"
           },
-          "effect": "Saves consumer settings and topic-pair contract inputs for a future Kafka package.",
+          "effect": "Identifies the system receiving outbound events.",
           "errors": [],
           "when": {
             "app_types": [
@@ -5906,12 +5922,12 @@
           "tip": "Expand the pair’s schema fields to describe both JSON payloads.",
           "explain": "Expand the pair’s schema fields to describe both JSON payloads. Each matching row uses this control.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Expand the pair’s schema fields to describe both JSON payloads.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows the input and output schema editors for this pair.",
           "errors": [],
           "when": {
             "app_types": [
@@ -5939,12 +5955,12 @@
           "tip": "Provide the JSON schema for the input event.",
           "explain": "Provide the JSON schema for the input event. Each matching row uses this control.",
           "enter": {
-            "format": "JSON text",
+            "format": "Provide the JSON schema for the input event.",
             "example": "{\"type\":\"object\",\"properties\":{\"orderId\":{\"type\":\"string\"}}}",
             "required": false,
             "author": "user"
           },
-          "effect": "Saves consumer settings and topic-pair contract inputs for a future Kafka package.",
+          "effect": "Describes the structure of the event read from the upstream topic.",
           "errors": [],
           "when": {
             "app_types": [
@@ -5972,12 +5988,12 @@
           "tip": "Provide the JSON schema for the output event.",
           "explain": "Provide the JSON schema for the output event. Each matching row uses this control.",
           "enter": {
-            "format": "JSON text",
+            "format": "Provide the JSON schema for the output event.",
             "example": "{\"type\":\"object\",\"properties\":{\"orderId\":{\"type\":\"string\"}}}",
             "required": false,
             "author": "user"
           },
-          "effect": "Saves consumer settings and topic-pair contract inputs for a future Kafka package.",
+          "effect": "Describes the structure written to the downstream topic.",
           "errors": [],
           "when": {
             "app_types": [
@@ -6005,12 +6021,12 @@
           "tip": "Save the topic pair to make its route model available.",
           "explain": "Save the topic pair to make its route model available.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Save the topic pair to make its route model available.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Saves consumer settings and topic-pair contract inputs for a future Kafka package.",
+          "effect": "Stores the configured pair and makes its route model available.",
           "errors": [],
           "when": {
             "app_types": [
@@ -6090,12 +6106,12 @@
           "tip": "Forward each request without awaiting a correlated reply.",
           "explain": "Use one-way delivery for the illustrative route. Each matching row uses this control.",
           "enter": {
-            "format": "Choose one pattern for this route.",
+            "format": "Forward each request without awaiting a correlated reply.",
             "example": "fire-and-forget",
             "required": false,
             "author": "user"
           },
-          "effect": "Saves the route pattern and its pattern-specific settings in the project.",
+          "effect": "Configures one-way forwarding without waiting for a reply.",
           "errors": [],
           "when": {
             "app_types": [
@@ -6123,12 +6139,12 @@
           "tip": "Select this pattern to show reply channels and correlation settings.",
           "explain": "Select this pattern to show reply channels and correlation settings. Each matching row uses this control.",
           "enter": {
-            "format": "Choose one pattern for this route.",
+            "format": "Select this pattern to show reply channels and correlation settings.",
             "example": "request-reply",
             "required": false,
             "author": "user"
           },
-          "effect": "Selects request-reply and reveals the reply topics, schemas, timeout and correlation controls.",
+          "effect": "Reveals the settings for routing replies and matching them to requests.",
           "errors": [],
           "when": {
             "app_types": [
@@ -6156,12 +6172,12 @@
           "tip": "Select this pattern to configure a request-path router.",
           "explain": "Select this pattern to configure a request-path router. Each matching row uses this control.",
           "enter": {
-            "format": "Choose one pattern for this route.",
+            "format": "Select this pattern to configure a request-path router.",
             "example": "router",
             "required": false,
             "author": "user"
           },
-          "effect": "Selects router and reveals routing configuration for this route.",
+          "effect": "Reveals the routing configuration for selecting a downstream destination.",
           "errors": [],
           "when": {
             "app_types": [
@@ -6189,12 +6205,12 @@
           "tip": "Specify the topic on which the upstream system receives replies.",
           "explain": "Specify the topic on which the upstream system receives replies. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Specify the topic on which the upstream system receives replies.",
             "example": "synthetic.orders.reply",
             "required": true,
             "author": "user"
           },
-          "effect": "Saves the route pattern and its pattern-specific settings in the project.",
+          "effect": "Names the channel where the upstream system receives the reply.",
           "errors": [],
           "when": {
             "app_types": [
@@ -6229,12 +6245,12 @@
           "tip": "Specify the topic that supplies downstream replies.",
           "explain": "Specify the topic that supplies downstream replies. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Specify the topic that supplies downstream replies.",
             "example": "synthetic.results.reply",
             "required": true,
             "author": "user"
           },
-          "effect": "Saves the route pattern and its pattern-specific settings in the project.",
+          "effect": "Names the channel that supplies the downstream reply.",
           "errors": [],
           "when": {
             "app_types": [
@@ -6269,12 +6285,12 @@
           "tip": "Describe the upstream reply payload with JSON Schema.",
           "explain": "Describe the upstream reply payload with JSON Schema. Each matching row uses this control.",
           "enter": {
-            "format": "Paste JSON Schema for the reply message.",
+            "format": "Describe the upstream reply payload with JSON Schema.",
             "example": "{\"type\":\"object\",\"properties\":{\"accepted\":{\"type\":\"boolean\"}}}",
             "required": true,
             "author": "user"
           },
-          "effect": "Saves the route pattern and its pattern-specific settings in the project.",
+          "effect": "Defines the payload structure sent back upstream.",
           "errors": [],
           "when": {
             "app_types": [
@@ -6309,12 +6325,12 @@
           "tip": "Describe the downstream reply payload with JSON Schema.",
           "explain": "Describe the downstream reply payload with JSON Schema. Each matching row uses this control.",
           "enter": {
-            "format": "Paste JSON Schema for the reply message.",
+            "format": "Describe the downstream reply payload with JSON Schema.",
             "example": "{\"type\":\"object\",\"properties\":{\"accepted\":{\"type\":\"boolean\"}}}",
             "required": true,
             "author": "user"
           },
-          "effect": "Saves the route pattern and its pattern-specific settings in the project.",
+          "effect": "Defines the payload structure received from downstream.",
           "errors": [],
           "when": {
             "app_types": [
@@ -6349,12 +6365,12 @@
           "tip": "Choose header or payload for the correlation value.",
           "explain": "Choose header or payload for the correlation value. Each matching row uses this control.",
           "enter": {
-            "format": "Choose header or payload. The default is header.",
+            "format": "Choose header or payload for the correlation value.",
             "example": "header",
             "required": false,
             "author": "user"
           },
-          "effect": "Saves the route pattern and its pattern-specific settings in the project.",
+          "effect": "Selects the header or payload as the location of the correlation identifier.",
           "errors": [],
           "when": {
             "app_types": [
@@ -6384,12 +6400,12 @@
           "tip": "Name the header or field carrying the correlation identifier.",
           "explain": "Name the header or field carrying the correlation identifier. Each matching row uses this control.",
           "enter": {
-            "format": "Text",
+            "format": "Name the header or field carrying the correlation identifier.",
             "example": "syntheticCorrelationId",
             "required": true,
             "author": "user"
           },
-          "effect": "Saves the route pattern and its pattern-specific settings in the project.",
+          "effect": "Names the key used to match a reply with its originating request.",
           "errors": [],
           "when": {
             "app_types": [
@@ -6424,12 +6440,12 @@
           "tip": "Enter the reply timeout in milliseconds, at least 1000.",
           "explain": "Enter the reply timeout in milliseconds, at least 1000. Each matching row uses this control.",
           "enter": {
-            "format": "Milliseconds, 1000 or more. Defaults to 5000.",
+            "format": "Enter the reply timeout in milliseconds, at least 1000.",
             "example": "5000",
             "required": false,
             "author": "user"
           },
-          "effect": "Saves the route pattern and its pattern-specific settings in the project.",
+          "effect": "Sets the maximum time the route waits for a response, in milliseconds.",
           "errors": [],
           "when": {
             "app_types": [
@@ -6459,12 +6475,12 @@
           "tip": "Save the route model to make Transform Mappings available.",
           "explain": "Save the route model to make Transform Mappings available.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Save the route model to make Transform Mappings available.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Saves the route pattern and its pattern-specific settings in the project.",
+          "effect": "Stores the selected route model and unlocks Transform Mappings.",
           "errors": [
             {
               "message": "Complete topic ingest first.",
@@ -6564,12 +6580,12 @@
           "tip": "Inspect how the incoming event maps to the outgoing request.",
           "explain": "Inspect the request transformation for the saved one-way route.",
           "enter": {
-            "format": "Read the displayed value.",
+            "format": "Inspect how the incoming event maps to the outgoing request.",
             "example": "",
             "required": false,
             "author": "studio"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Shows the request transformation from the inbound event to its outbound representation.",
           "errors": [],
           "when": {
             "app_types": [
@@ -6596,12 +6612,12 @@
           "tip": "Add a field translation from the input event to the output.",
           "explain": "Add a field translation from the input event to the output.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Add a field translation from the input event to the output.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Inspect or navigate the current project. Viewing this control does not write a package.",
+          "effect": "Adds a source-to-target field row for the request transformation.",
           "errors": [],
           "when": {
             "app_types": [
@@ -6628,12 +6644,12 @@
           "tip": "Save the route’s transform mappings when you are ready to leave the screen.",
           "explain": "Save the route’s transform mappings when you are ready to leave the screen.",
           "enter": {
-            "format": "Activate this control.",
+            "format": "Save the route’s transform mappings when you are ready to leave the screen.",
             "example": "",
             "required": false,
             "author": "user"
           },
-          "effect": "Saves configured transform rows for the route when you continue.",
+          "effect": "Stores the configured transformations for the saved route model.",
           "errors": [
             {
               "message": "Unable to save transform mappings.",

@@ -148,7 +148,13 @@ def lab_md(key, lab, pages, citations, status, screens, looks, art):
         "A checkpoint records your own observation.",
     ]
     for n, step in enumerate(lab["steps"], 1):
-        text.extend([f'<a id="step-{n}"></a>', f"## {n}. {step['title']}", *step["do"]])
+        text.extend(
+            [
+                f'<a id="step-{n}"></a>',
+                f"## {n}. {step['title']}",
+                *[p.replace("Lab 1 Step 5", "[Lab 1 Step 5](lab-1.md#step-5)") for p in step["do"]],
+            ]
+        )
         if items := looks.get(key, {}).get(str(n)):
             text.append(art.look(items, key, n, False))
         for cmd in step["commands"]:
@@ -394,14 +400,12 @@ def build():
         directory.labs_index(labs, pages["lab_cards"], False),
     )
     for k, s in screens.items():
-        args = (k, s, pages, status, images, screens, css)
-        tour = k in ("crud/project-setup", "crud/entity-model")
         group = s["app_type"]
         parent = [("Studio screens", "#screens")]
         if group in directory.GROUPS:
             parent.append((directory.GROUPS[group], "#screens-" + group))
         menu, pager = directory.screen_navigation(k, screens)
-        body = art.tour(k, s, status, pages) if tour else v.screen(*args, True)
+        body = art.tour(k, s, status, pages)
         header = directory.heading(s["title"], s["purpose"], parent)
         rendered = (
             '<div class="screen-layout">'
@@ -412,7 +416,13 @@ def build():
             + pager
             + "</div></div>"
         )
-        add_page(v.slug(k), s["title"], rendered, v.screen(*args, False), True)
+        add_page(
+            v.slug(k),
+            s["title"],
+            rendered,
+            v.screen_markdown(k, s, pages, status, images, screens),
+            True,
+        )
         add_entry(s["title"], s["purpose"], "index.html#" + v.slug(k))
         for e in s["elements"]:
             add_entry(

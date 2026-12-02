@@ -156,40 +156,32 @@ class Illustrations:
         marks, rows = defaultdict(list), []
         for n, anchor in enumerate(screen["tour"], 1):
             e = elements[anchor]
-            image = next(im for im in captures if anchor in im["boxes"])
-            file = image["file"]
-            x, y, w, h = image["boxes"][anchor]
+            image = next((im for im in captures if anchor in im["boxes"]), None)
             eid = views.slug(key) + "--" + anchor
-            mid = "pin-" + anchor.replace(".", "-")
-            self.css.append(
-                f"#{mid}-box,.{mid}-box{{left:{x / 14.4:.4f}%;top:{y / 9:.4f}%;width:{w / 14.4:.4f}%;height:{h / 9:.4f}%}}"
-            )
-            marks[file].append(
-                f'<div class="pin-box" id="{mid}-box"><button type="button" id="{mid}" aria-label="{n}. {escape(self.name(file, anchor))}" '
-                f'data-control="{eid}">{n}</button></div>'
-            )
-            entry = e["enter"]
-            name = self.name(file, anchor)
-            if e["kind"] in ("button", "disclosure"):
-                badge = "Action"
-            elif e["kind"] in ("panel", "table", "status", "display"):
-                badge = "Display"
-            else:
-                badge = views.requirement(entry)
-            details = [
-                ("What to enter", entry["format"]),
-                ("Example", entry["example"]),
-                ("Effect", e["effect"]),
-            ]
-            details.extend((error["message"], error["fix"]) for error in e["errors"])
-            fields = "".join(f"<dt>{escape(k)}</dt><dd>{escape(v)}</dd>" for k, v in details if v)
+            attributes, crop, back = "", "", ""
+            if image:
+                file = image["file"]
+                x, y, w, h = image["boxes"][anchor]
+                mid = "pin-" + eid.replace(".", "-")
+                self.css.append(
+                    f"#{mid}-box,.{mid}-box{{left:{x / 14.4:.4f}%;top:{y / 9:.4f}%;width:{w / 14.4:.4f}%;height:{h / 9:.4f}%}}"
+                )
+                marks[file].append(
+                    f'<div class="pin-box" id="{mid}-box"><button type="button" id="{mid}" aria-label="{n}. {escape(self.name(file, anchor))}" data-control="{eid}">{n}</button></div>'
+                )
+                attributes = f' data-capture="{file}" data-pin="{mid}"'
+                crop = (
+                    f'<div class="inline-crop">{self.crop(file, [(n, anchor)], compact=True)}</div>'
+                )
+                back = '<button type="button" class="back-shot">Back to screenshot ↑</button>'
+            name, badges, details = views.control_content(e)
+            fields = "".join(f"<dt>{escape(k)}</dt><dd>{escape(v)}</dd>" for k, v in details)
+            explanation = f"<p>{escape(e['explain'])}</p>" if e["explain"] != e["tip"] else ""
             rows.append(
-                f'<li><details data-capture="{file}" data-element="{eid}" id="{eid}" data-pin="{mid}"><summary><span class="row-number">{n:02}</span>'
+                f'<li><details{attributes} data-element="{eid}" id="{eid}"><summary><span class="row-number">{n:02}</span>'
                 f'<span><strong>{escape(name)}</strong><small>{escape(e["tip"])}</small></span><span class="chev" aria-hidden="true"></span></summary>'
-                f'<div class="control-detail"><div class="inline-crop">{self.crop(file, [(n, anchor)], compact=True)}</div>'
-                f'<p class="tags">{badge} · {"You fill this" if entry["author"] == "user" else "Studio fills this"}</p>'
-                f'<dl>{fields}</dl><p class="source-link">{views.sources(e["sources"], status["capture_revision"], True)}</p>'
-                '<button type="button" class="back-shot">Back to screenshot ↑</button></div></details></li>'
+                f'<div class="control-detail">{crop}<p class="tags">{escape(" · ".join(badges))}</p>{explanation}'
+                f'<dl>{fields}</dl><p class="source-link">{views.sources(e["sources"], status["capture_revision"], True)}</p>{back}</div></details></li>'
             )
         scenes = []
         states = {st["id"]: st["title"] for st in screen["states"]}
@@ -200,7 +192,7 @@ class Illustrations:
                 f'<div class="scene" data-scene="{file}"'
                 + (" hidden" if i else "")
                 + f'><div class="frame-head"><strong>{escape(label)}</strong><button type="button" data-zoom="assets/screens/{file}">View full size ↗</button></div>'
-                f'<div class="overview"><img width="2880" height="1800" alt="{escape(label)} in {escape(screen["title"])}" src="assets/screens/{file}">{"".join(marks[file])}</div>'
+                f'<div class="screen-mat"><div class="overview"><img width="2880" height="1800" alt="{escape(label)} in {escape(screen["title"])}" src="assets/screens/{file}">{"".join(marks[file])}</div></div>'
                 f'<button type="button" class="thumb-open" data-zoom="assets/screens/{file}">Open screenshot</button></div>'
             )
         selector = ""
@@ -226,7 +218,8 @@ class Illustrations:
             True,
         )
         return (
-            '<div class="inspect"><div class="scene-stack">'
+            "".join(views.screen_notes(screen, pages, True))
+            + '<div class="inspect"><div class="scene-stack">'
             + selector
             + "".join(scenes)
             + note
@@ -235,14 +228,9 @@ class Illustrations:
             + "".join(rows)
             + "</ol></div></div>"
             f"<h2>Before you start</h2><p>{escape(screen['before'])}</p>"
-            + (
-                views.callout("Data handling", pages["privacy"], True, warning=True)
-                if "uploads" in screen["notes"]
-                else ""
-            )
             + f"<h2>Done when</h2><p>{escape(screen['done'])}</p><h2>Common mistakes</h2>"
             + views.bullet([escape(m) for m in screen["mistakes"]], True)
-            + "<h2>Related lab steps</h2>"
-            + related
+            + ("<h2>Related lab steps</h2>" + related if screen["lab_steps"] else "")
+            + f"<p>{views.sources(screen['sources'], status['capture_revision'], True)}</p>"
             + '<p>Screens from Studio after v5.0.0. In v5.0.0, only the brand panel looks different. <a href="#versions">Tested setups</a></p>'
         )

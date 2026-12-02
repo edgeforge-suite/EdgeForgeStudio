@@ -49,7 +49,7 @@
       "kind": "path",
       "label": "Folder for your checkouts",
       "noun": "the checkouts folder",
-      "default": "",
+      "default": "$HOME/edgeforge",
       "example": "/tmp/guide-demo/checkouts",
       "help": "Use the checkouts folder prepared in Lab 1."
     },
@@ -77,13 +77,22 @@
       "noun": "the app port",
       "default": "",
       "help": "Read the generated app port in Step 8."
+    },
+    {
+      "key": "WORKSPACE_NAME",
+      "kind": "folder",
+      "label": "Session folder name",
+      "noun": "the session folder name",
+      "default": "",
+      "help": "Paste the session folder listed in Lab 2 step 1."
     }
   ],
   "derived": {
     "ENGINE_DIR": "{{WORKDIR}}/EdgeForge",
     "STUDIO_DIR": "{{WORKDIR}}/EdgeForgeStudio",
     "SAMPLE_PROJECT": "{{STUDIO_DIR}}/docs/sample-packs/fs-account-servicing/project/fs-account-servicing.edgeforge-project.json",
-    "ACCOUNT_PACK": "{{STUDIO_DIR}}/docs/sample-packs/fs-account-servicing"
+    "ACCOUNT_PACK": "{{STUDIO_DIR}}/docs/sample-packs/fs-account-servicing",
+    "OUTPUT_DIR": "{{STATE_DIR}}/workspaces/{{WORKSPACE_NAME}}/output"
   },
   "names": {
     "WORKDIR": "your checkouts folder",
@@ -93,17 +102,43 @@
     "STUDIO_PORT": "Studio's port (8080 unless you change it)",
     "STATE_DIR": "the Studio state folder printed in step 5",
     "APP_PORT": "the generated app’s port, shown in Studio Step 8",
-    "ACCOUNT_PACK": "the Account sample pack in the released Studio checkout"
+    "ACCOUNT_PACK": "the Account sample pack in the released Studio checkout",
+    "WORKSPACE_NAME": "the name of your new Studio session folder",
+    "OUTPUT_DIR": "the calculated Output Path for your new Studio session"
   },
   "steps": [
     {
       "title": "Set up a fresh CRUD project",
       "do": [
-        "Start an isolated Studio instance using Lab 1 step 5. Open its loopback address in one browser session. Leave Open Project alone for this lab.",
+        "Start a fresh Studio session with the command in Lab 1 Step 5. Use its loopback address and leave Open Project alone.",
         "Choose **CRUD**, enter **Synthetic Account Servicing** and bounded context `account-servicing`. Choose `springboot-legacy-compatible` and leave Knowledge Assist off. Use `{{ENGINE_DIR}}` as the Engine path.",
-        "List the single session folder as in Lab 1 step 7. Set Output Path to `{{STATE_DIR}}/workspaces/<listed folder>/output`. Choose **Save & Continue**."
+        "Paste the new state folder below. In Terminal 2, list the session folder and paste its name. Copy the calculated Output Path into Studio, then choose **Save & Continue**."
       ],
-      "commands": [],
+      "commands": [
+        {
+          "label": "Engine path for Step 1",
+          "mode": "plain",
+          "lines": [
+            "{{ENGINE_DIR}}"
+          ]
+        },
+        {
+          "label": "Terminal 2",
+          "mode": "chained",
+          "lines": [
+            "export EDGEFORGE_STUDIO_STATE_DIR={{STATE_DIR}} &&",
+            "ls \"$EDGEFORGE_STUDIO_STATE_DIR/workspaces\""
+          ],
+          "intro": "Open a second terminal. List the workspace that Studio created when you opened the project."
+        },
+        {
+          "label": "Output Path for Step 1",
+          "lines": [
+            "{{OUTPUT_DIR}}"
+          ],
+          "mode": "plain"
+        }
+      ],
       "see": "Step 2 opens with a new upstream contract form.",
       "ifnot": [
         {
@@ -116,7 +151,8 @@
         "steps": [],
         "values": [
           "WORKDIR",
-          "STATE_DIR"
+          "STATE_DIR",
+          "WORKSPACE_NAME"
         ]
       }
     },
@@ -271,7 +307,7 @@
     {
       "title": "Generate, compare and stop",
       "do": [
-        "Choose **Write to Disk**, **Validate Package**, **Generate App**, **Build** and **Run**. Set App port to the port in the running address.",
+        "Choose **Write to Disk**, **Validate Package**, **Generate App**, **Build** and **Run**. Paste the Local app base URL below.",
         "Run the three calls below. Compare the exported project against the expected differences below. Choose **Stop**, then stop Studio and list the temporary folder as in Lab 1 step 11.",
         "In the two exported packages, open app-definition.yaml and follow its file references. Compare the Account fields, the selected createAccount operation, the six mappings in each direction, the staging SQL and its three mappings, and the five-field downstream layout and its five mappings. Check the allowed-status rule in both sets. Compare the three HTTP results after running each app."
       ],

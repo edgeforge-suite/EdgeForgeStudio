@@ -20,6 +20,9 @@ def test_built_guide_is_current():
         ("unknown-block", "Unknown"),
         ("unknown-anchor", "Unknown anchor"),
         ("overlong-tip", "Invalid tip"),
+        ("repeated-effect", "Repeated effect"),
+        ("repeated-instruction", "Repeated what to enter"),
+        ("duplicate-name", "Duplicate control name"),
         ("stale-file", "Stale built files"),
     ],
 )
@@ -44,6 +47,16 @@ def test_guide_rejects_drift(damage, diagnostic, monkeypatch, tmp_path):
         labs["lab-1"]["steps"][0]["unknown-block"] = []
     elif damage == "unknown-anchor":
         first["id"] = "shell.unregistered"
+    elif damage.startswith("repeated-"):
+        for element in next(iter(catalog["screens"].values()))["elements"][:6]:
+            if damage == "repeated-effect":
+                element["effect"] = "Repeated sample effect."
+            else:
+                element["enter"]["format"] = "Repeated sample instruction."
+    elif damage == "duplicate-name":
+        next(iter(catalog["screens"].values()))["elements"][1]["name"] = first.get(
+            "name", first["label"]
+        )
     else:
         first["tip"] = "x" * 141
     with pytest.raises(ValueError, match="(?i)" + diagnostic):

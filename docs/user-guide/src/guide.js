@@ -53,9 +53,15 @@
   if (store) { try { saved = JSON.parse(store.getItem(STORE_KEY) || 'null'); } catch (e) { saved = null; } }
   if (!saved || saved.v !== 2) saved = null;
 
+  // A second project can reuse the checkout location. State folders and ports belong to one session.
+  let previousWorkdir;
+  if (store && cfg.lab === 'lab-2' && !saved) {
+    try { previousWorkdir = JSON.parse(store.getItem('edgeforge-studio-guide:lab-1'))?.values?.WORKDIR; } catch { /* Start with the default. */ }
+  }
   var state = { values: {}, marks: {} };
   cfg.setup.forEach(function (s) {
     var want = saved && saved.values && saved.values.hasOwnProperty(s.key) ? saved.values[s.key] : s['default'];
+    if (s.key === 'WORKDIR' && previousWorkdir) want = previousWorkdir;
     var r = validate(s.key, want);
     state.values[s.key] = r.ok ? r.v : validate(s.key, s['default']).v;
   });

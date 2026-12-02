@@ -18,15 +18,17 @@ In the commands below, substitute your own values for the double-braced names. U
 | Name | Meaning | Default |
 | --- | --- | --- |
 | PLATFORM | Your platform. Changes the platform-specific fixes. Commands are the same on both. | mac |
-| WORKDIR | Folder for your checkouts. Use the checkouts folder prepared in Lab 1. | Set this value |
+| WORKDIR | Folder for your checkouts. Use the checkouts folder prepared in Lab 1. | $HOME/edgeforge |
 | STUDIO_PORT | Studio port. Where Studio listens on this machine only. Change it if 8080 is taken. | 8080 |
 | STATE_DIR | Studio state folder. Use the new state folder printed when starting the fresh Studio instance. | Set this value |
 | APP_PORT | App port. Read the generated app port in Step 8. | Set this value |
+| WORKSPACE_NAME | Session folder name. Paste the session folder listed in Lab 2 step 1. | Set this value |
 
 - ENGINE_DIR = your checkouts folder/EdgeForge
 - STUDIO_DIR = your checkouts folder/EdgeForgeStudio
 - SAMPLE_PROJECT = your Studio checkout/docs/sample-packs/fs-account-servicing/project/fs-account-servicing.edgeforge-project.json
 - ACCOUNT_PACK = your Studio checkout/docs/sample-packs/fs-account-servicing
+- OUTPUT_DIR = your Studio state folder/workspaces/your session folder name/output
 
 A checkpoint records your own observation.
 
@@ -34,11 +36,39 @@ A checkpoint records your own observation.
 
 ## 1. Set up a fresh CRUD project
 
-Start an isolated Studio instance using Lab 1 step 5. Open its loopback address in one browser session. Leave Open Project alone for this lab.
+Start a fresh Studio session with the command in [Lab 1 Step 5](lab-1.md#step-5). Use its loopback address and leave Open Project alone.
 
 Choose **CRUD**, enter **Synthetic Account Servicing** and bounded context `account-servicing`. Choose `springboot-legacy-compatible` and leave Knowledge Assist off. Use `your Engine checkout` as the Engine path.
 
-List the single session folder as in Lab 1 step 7. Set Output Path to `your Studio state folder/workspaces/<listed folder>/output`. Choose **Save & Continue**.
+Paste the new state folder below. In Terminal 2, list the session folder and paste its name. Copy the calculated Output Path into Studio, then choose **Save & Continue**.
+
+**Look for this**
+
+1. **Target Profile** — Choose Spring Boot Legacy Compatible (Java 17 + H2).
+2. **Output Path** — Use the calculated Output Path for this new session.
+
+[Full screenshot 1](../assets/screens/crud-project-setup-settings-1.webp)
+
+**Engine path for Step 1**
+
+```text
+{{ENGINE_DIR}}
+```
+
+Open a second terminal. List the workspace that Studio created when you opened the project.
+
+**Terminal 2**
+
+```sh
+export EDGEFORGE_STUDIO_STATE_DIR={{STATE_DIR}} &&
+ls "$EDGEFORGE_STUDIO_STATE_DIR/workspaces"
+```
+
+**Output Path for Step 1**
+
+```text
+{{OUTPUT_DIR}}
+```
 
 **You should see** Step 2 opens with a new upstream contract form.
 
@@ -55,6 +85,13 @@ List the single session folder as in Lab 1 step 7. Set Output Path to `your Stud
 Choose **Upload Spec File**. Select the file below, then **Upload & Classify**. Read Classification Results and continue to Entity Model.
 
 In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste.
+
+**Look for this**
+
+1. **OpenAPI JSON or YAML file** — Select the Account OpenAPI file from your checkout.
+2. **Upload & Classify** — Upload the file and inspect the classified Account schema.
+
+[Full screenshot 1](../assets/screens/crud-upstream-ingest-before-1.webp)
 
 **OpenAPI file**
 
@@ -80,6 +117,13 @@ Choose `accountId` under **Persistence identity**, then **Save Role Decisions**.
 
 Expand **Field Mappings**. For request and response, verify `accountId`, `customerId`, `status`, `balance`, `currencyCode`, and `openedAt` each point to `Account.<field>`. Save & Continue to Step 4.
 
+**Look for this**
+
+1. **Save Selection →** — Save Account and createAccount first. Reopen Entity Model from the rail.
+2. **Persistence identity** — Select accountId, then save the role decisions.
+
+[Full screenshot 1](../assets/screens/crud-entity-model-scope-2.webp) · [Full screenshot 2](../assets/screens/crud-entity-model-scope-1.webp)
+
 **You should see** The interface is named `account-servicing-account-api`. Six request mappings and six response mappings are saved.
 
 **If not**
@@ -97,6 +141,13 @@ Choose **+ Add Data Handoff**. Set name `account-staging-table`, version `1.0`, 
 Open **Manual DDL override (advanced)** and paste the entire contents of `your Account sample pack/contracts/account-staging-table.sql`. Preserve the `staging_row_id` primary key.
 
 Add three mappings: `Account.accountId → account_id`, `Account.customerId → customer_id`, and `Account.balance → balance`. Choose **Save New & Continue**.
+
+**Look for this**
+
+1. **Table Name** — Enter account_staging as the staging table name.
+2. **Manual DDL override · expand editor** — Expand the override and paste the reviewed staging SQL.
+
+[Full screenshot 1](../assets/screens/crud-data-handoffs-edit-1.webp) · [Full screenshot 2](../assets/screens/crud-data-handoffs-edit-2.webp)
 
 **You should see** The effective SQL contains the primary key and the handoff has three mappings.
 
@@ -116,6 +167,13 @@ Use **+ Add Field** five times. Enter field name, start and length in this order
 
 Add five canonical-to-contract mappings: `Account.accountId → account_id`, `Account.customerId → customer_id`, `Account.status → status`, `Account.balance → balance`, `Account.openedAt → opened_at`. Choose **Save New & Continue**.
 
+**Look for this**
+
+1. **Type** — Choose Fixed-width file for account-eod.
+2. **Field Name** — Enter each field name alongside its start and length.
+
+[Full screenshot 1](../assets/screens/crud-downstream-interfaces-edit-1.webp) · [Full screenshot 2](../assets/screens/crud-downstream-interfaces-edit-2.webp)
+
 **You should see** The saved downstream layout contains five fields and five mappings.
 
 **If not**
@@ -132,6 +190,13 @@ Choose **Edit** for Account. Review maximum lengths of 12 for accountId, 12 for 
 
 Choose **Save rule-set**. Keep these six rules for the runtime comparison.
 
+**Look for this**
+
+1. **Edit** — Open the Account rule set.
+2. **Save rule-set** — Save all six contract-derived rules.
+
+[Full screenshot 1](../assets/screens/crud-rules-mappings-board-1.webp) · [Full screenshot 2](../assets/screens/crud-rules-mappings-edit-2.webp)
+
 **You should see** Studio reports Rule-set saved. The fresh project has six rules.
 
 **If not**
@@ -146,6 +211,13 @@ Choose **Save rule-set**. Keep these six rules for the runtime comparison.
 
 Trace Account in the Contract Trace Lens. Open **Toggle Review Drawer** if necessary. Inspect **Completeness**, **Decision History** and **Manifest Diff**. Follow any manual follow-up item to its authoring step.
 
+**Look for this**
+
+1. **Completeness · tab** — Inspect remaining decisions and follow up before export.
+2. **Manifest Diff · tab** — Read the package changes for the Account project.
+
+[Full screenshot 1](../assets/screens/crud-review-completeness-1.webp) · [Full screenshot 2](../assets/screens/crud-review-manifest-1.webp)
+
 **You should see** There are no manual follow-up items. The manifest refers to the authored interface, staging table and end-of-day file.
 
 **If not**
@@ -158,11 +230,18 @@ Trace Account in the Contract Trace Lens. Open **Toggle Review Drawer** if neces
 
 ## 8. Generate, compare and stop
 
-Choose **Write to Disk**, **Validate Package**, **Generate App**, **Build** and **Run**. Set App port to the port in the running address.
+Choose **Write to Disk**, **Validate Package**, **Generate App**, **Build** and **Run**. Paste the Local app base URL below.
 
 Run the three calls below. Compare the exported project against the expected differences below. Choose **Stop**, then stop Studio and list the temporary folder as in Lab 1 step 11.
 
 In the two exported packages, open app-definition.yaml and follow its file references. Compare the Account fields, the selected createAccount operation, the six mappings in each direction, the staging SQL and its three mappings, and the five-field downstream layout and its five mappings. Check the allowed-status rule in both sets. Compare the three HTTP results after running each app.
+
+**Look for this**
+
+1. **Write to Disk** — Write the reviewed package to your session output.
+2. **Stop** — After the three calls and package comparison, stop the app.
+
+[Full screenshot 1](../assets/screens/crud-export-build-run-package-1.webp) · [Full screenshot 2](../assets/screens/crud-export-build-run-running-1.webp)
 
 **Terminal 2**
 

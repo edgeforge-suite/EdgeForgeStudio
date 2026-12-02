@@ -109,7 +109,9 @@ def labs(page, start, http):
         expect(button).to_have_attribute("aria-pressed", "true")
         expect(page.locator("#announce")).to_contain_text("your own note")
         work = page.locator("#setup-WORKDIR")
-        work.fill("/tmp/guide's working folder")
+        if k == 2 and http:
+            expect(work).to_have_value("/tmp/guide's working folder 1")
+        work.fill(f"/tmp/guide's working folder {k}")
         work.press("Enter")
         expect(button).to_have_attribute("aria-pressed", "false")
         expect(page.locator(".cleared:visible").last).to_contain_text("note")

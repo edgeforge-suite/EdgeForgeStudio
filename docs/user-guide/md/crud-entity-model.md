@@ -14,7 +14,7 @@ Upload the Account specification or open the Account sample.
 
 ## Screen tour
 
-Studio main at fb7c49fe9376. Captured with guide anchors at 4ba50f3de87f.
+Screens from Studio after v5.0.0. In v5.0.0, only the brand panel looks different. [Tested setups](versions.md)
 
 ![Saved Account selection and identity, view 1](../assets/screens/crud-entity-model-scope-1.webp)
 
@@ -24,7 +24,7 @@ Studio main at fb7c49fe9376. Captured with guide anchors at 4ba50f3de87f.
 
 ![Expanded operation and field mappings, view 2](../assets/screens/crud-entity-model-samples-2.webp)
 
-## Elements in tour order
+## Controls on this screen
 
 <a id="crud-entity-model--entity-model.entity"></a>
 
@@ -32,11 +32,12 @@ Studio main at fb7c49fe9376. Captured with guide anchors at 4ba50f3de87f.
 
 Required · You fill this
 
+Include the canonical entity used by the selected operation.
+
 Include the canonical entity used by the selected operation. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | checkbox |
 | What to enter | Keep Account selected for the Account project. |
 | Example | Account |
 | Effect | Keeps the entity definition in the project for the selected upstream operations. |
@@ -50,11 +51,12 @@ Include the canonical entity used by the selected operation. Each matching row u
 
 Optional in Studio · required in Lab 2 · You fill this
 
+Choose the field used for repository identity and read-by-ID routes.
+
 In a fresh project, save the entity and operation selection, reopen Entity Model and choose the field. The Account labs use accountId to look up persisted records.
 
 | Property | Details |
 | --- | --- |
-| Control | select |
 | What to enter | Choose accountId (string) after saving the Account selection. |
 | Example | accountId |
 | Effect | Records Account.accountId as the persistence identity used by the Engine. |
@@ -65,15 +67,13 @@ In a fresh project, save the entity and operation selection, reopen Entity Model
 
 ### 3. Save Role Decisions
 
-Optional · You fill this
+Action
 
 Save the explicit persistence identity before exporting.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Choose Save Role Decisions after selecting the identity field. |
-| Example | — |
+| What to do | Choose Save Role Decisions after selecting the identity field. |
 | Effect | Persists the field role used by the Engine for repository identity. |
 
 [app/templates/step3_entities.html:374](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step3_entities.html#L374)
@@ -82,15 +82,13 @@ Save the explicit persistence identity before exporting.
 
 ### 4. Operations
 
-Optional · Studio fills this
+Display · Studio fills this
 
 Review which operations are included and which entity each one belongs to.
 
 | Property | Details |
 | --- | --- |
-| Control | table |
-| What to enter | Read the entity assignment and selection for each discovered operation. |
-| Example | — |
+| What to read | Read the entity assignment and selection for each discovered operation. |
 | Effect | Shows which operations will be included when you save the selection. |
 
 [app/templates/step3_entities.html:393](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step3_entities.html#L393)
@@ -101,11 +99,13 @@ Review which operations are included and which entity each one belongs to.
 
 Required · You fill this
 
+Select the source operations to include in the upstream interface.
+
 In the Account walkthrough select createAccount. The source contract also lists two read operations. They remain outside the operation selection in these labs.
 
 | Property | Details |
 | --- | --- |
-| Control | checkbox |
+| Studio label | createAccount |
 | What to enter | Select createAccount for the Account lab and clear the other operations. |
 | Example | createAccount |
 | Effect | Includes the operation in the upstream interface when you save the selection. |
@@ -118,11 +118,12 @@ In the Account walkthrough select createAccount. The source contract also lists 
 
 Optional · You fill this
 
+Assign the selected operation to its canonical entity.
+
 Assign the selected operation to its canonical entity. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | select |
 | What to enter | Choose Account for the selected createAccount operation. |
 | Example | Account |
 | Effect | Associates the upstream operation with its canonical entity when saved. |
@@ -133,15 +134,13 @@ Assign the selected operation to its canonical entity. Each matching row uses th
 
 ### 7. Save Selection →
 
-Optional · You fill this
+Action
 
 Save the selection to create the upstream interface and reveal sample editing.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Save the entity, operation and assignment. In Lab 2, reopen Step 3 to choose the persistence identity. |
-| Example | — |
+| What to do | Save the entity, operation and assignment. In Lab 2, reopen Step 3 to choose the persistence identity. |
 | Effect | Creates or updates the selected entities and upstream interface in project state. |
 
 [app/templates/step3_entities.html:428](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step3_entities.html#L428)
@@ -150,15 +149,13 @@ Save the selection to create the upstream interface and reveal sample editing.
 
 ### 8. Save & Continue to Step 4 →
 
-Optional · You fill this
+Action
 
 Save both sets of samples and mappings and open Data Handoffs.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Save the request and response mappings and continue to Data Handoffs. |
-| Example | — |
+| What to do | Save the request and response mappings and continue to Data Handoffs. |
 | Effect | Saves both samples and mapping directions for the interface. Step 8 writes their files. |
 
 [app/templates/step3_entities.html:461](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step3_entities.html#L461)
@@ -167,15 +164,16 @@ Save both sets of samples and mappings and open Data Handoffs.
 
 ### 9. createAccount · sample bodies
 
-Optional · You fill this
+Action
+
+Expand the operation to review its request and response bodies.
 
 Expand the operation to review its request and response bodies. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | disclosure |
-| What to enter | Expand createAccount to enter its sample bodies. |
-| Example | — |
+| Studio label | createAccount |
+| What to do | Expand createAccount to enter its sample bodies. |
 | Effect | Opens the request and response editors for the selected operation. |
 
 [app/static/js/step3_entities.js:1927](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/static/js/step3_entities.js#L1927)
@@ -186,11 +184,12 @@ Expand the operation to review its request and response bodies. Each matching ro
 
 Optional · You fill this
 
+Paste a synthetic request body that follows the operation’s request contract.
+
 Paste the synthetic request body from the sample pack. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
 | What to enter | Paste the JSON body contained in the example file. |
 | Example | sample-createaccount-request.json |
 | Effect | Supplies the upstream request sample JSON referenced from the exported interface. |
@@ -203,11 +202,12 @@ Paste the synthetic request body from the sample pack. Each matching row uses th
 
 Optional · You fill this
 
+Paste a synthetic response body that follows the operation’s response contract.
+
 Paste the synthetic response body from the sample pack. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
 | What to enter | Paste the JSON body contained in the example file. |
 | Example | sample-createaccount-response.json |
 | Effect | Supplies the upstream response sample JSON referenced from the exported interface. |
@@ -218,15 +218,15 @@ Paste the synthetic response body from the sample pack. Each matching row uses t
 
 ### 12. Field Mappings
 
-Optional · You fill this
+Action
+
+Inspect the property-to-field pairs in both request and response directions.
 
 Check both tables. The Account example maps six request fields and six response fields. The request and response use opposite directions.
 
 | Property | Details |
 | --- | --- |
-| Control | disclosure |
-| What to enter | Expand Field Mappings to review both directions. |
-| Example | — |
+| What to do | Expand Field Mappings to review both directions. |
 | Effect | Shows the editable API-to-entity and entity-to-API field pairs. |
 
 [app/static/js/step3_entities.js:1968](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/static/js/step3_entities.js#L1968)
@@ -237,11 +237,12 @@ Check both tables. The Account example maps six request fields and six response 
 
 Optional · You fill this
 
+Use the property name as it appears in the API payload.
+
 Use the property name as it appears in the API payload. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
 | What to enter | Enter the field name from the source side of this mapping. |
 | Example | accountId |
 | Effect | Sets the source property in the corresponding request or response mapping row. |
@@ -254,11 +255,12 @@ Use the property name as it appears in the API payload. Each matching row uses t
 
 Optional · You fill this
 
+Choose the destination field for this direction of the mapping.
+
 Set the canonical destination for this API field. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
 | What to enter | Enter its matching field on the destination side. |
 | Example | Account.accountId |
 | Effect | Sets the destination field in the corresponding request or response mapping row. |
@@ -275,8 +277,8 @@ Only createAccount is selected, accountId is the persistence identity and both m
 
 ## Related lab steps
 
-- [Lab 2 · step 3](lab-2.md#step-3)
-- [Lab 1 · step 8](lab-1.md#step-8)
+- [Lab 2 · Step 3](lab-2.md#step-3)
+- [Lab 1 · Step 8](lab-1.md#step-8)
 
 [Next screen · Step 4: Data Handoffs](crud-data-handoffs.md)
 

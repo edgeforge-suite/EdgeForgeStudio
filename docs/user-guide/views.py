@@ -1,7 +1,6 @@
 """Render screen cards, measured hotspots and the shared reference pages."""
 
 from html import escape
-from itertools import product
 
 STUDIO = "https://github.com/edgeforge-suite/EdgeForgeStudio/blob/"
 ENGINE = "https://github.com/edgeforge-suite/EdgeForge/blob/"
@@ -84,173 +83,124 @@ def requirement(entry):
     return "Required" if entry["required"] else "Optional"
 
 
-def element_card(key, e, n, revision, html):
-    eid = slug(key) + "--" + e["id"]
-    entry, when = e["enter"], e["when"]
-    condition = []
+def control_content(e):
+    entry = e["enter"]
+    kind = e["kind"]
+    action = kind in {"link", "button", "disclosure"}
+    display = kind in {"panel", "table", "status", "display", "preview", "navigation", "header"}
+    badge = "Action" if action else "Display" if display else requirement(entry)
+    badges = [badge]
+    if not action:
+        badges.append(
+            "Studio fills this" if display or entry["author"] == "studio" else "You fill this"
+        )
+    name = e.get("name", e["label"])
+    rows = []
+    if name != e["label"]:
+        rows.append(("Studio label", e["label"]))
+    rows.append(
+        (
+            "What to do" if action else "What to read" if display else "What to enter",
+            entry["format"],
+        )
+    )
+    if entry["example"]:
+        rows.append(("Example", entry["example"]))
+    rows.append(("Effect", e["effect"]))
+    when = e["when"]
     if when["patterns"] == ["request-reply"]:
-        condition.append("Request-reply only · not shown in this capture")
+        name += " · not shown"
+        rows.append(("Shown when", "Choose Request-reply to see this field."))
     if when["mode"] != "any":
-        condition.append(when["mode"].capitalize() + " mode")
+        rows.append(("Mode", when["mode"].capitalize()))
     if when["ka"] != "any":
-        condition.append("Knowledge Assist " + when["ka"])
-    condition.extend(when["flags"])
-    badges = [
-        requirement(entry),
-        "You fill this" if entry["author"] == "user" else "Studio fills this",
-    ]
-    rows = [
-        ("Control", e["kind"]),
-        ("What to enter", entry["format"]),
-        ("Example", entry["example"] or "—"),
-        ("Effect", e["effect"]),
-    ]
-    if condition:
-        rows.append(("Shown when", " · ".join(condition)))
-    rows.extend(("Message and fix", f"{x['message']} → {x['fix']}") for x in e["errors"])
-    label = e.get("name", e["label"])
-    if when["patterns"] == ["request-reply"]:
-        label += " · not shown"
-    if html:
-        grid = table(["Property", "Details"], [[escape(a), escape(b)] for a, b in rows], True)
-        status = "".join(f'<span class="badge-guide">{escape(s)}</span>' for s in badges)
-        return (
-            f'<li><details id="{eid}" data-element="{eid}"><summary>{escape(label)}</summary>'
-            f'<div class="card-body">{status}<p>{escape(e["explain"])}</p>{grid}'
-            f"<p>{sources(e['sources'], revision, True)}</p></div></details></li>"
-        )
-    return "\n\n".join(
-        [
-            f'<a id="{eid}"></a>',
-            f"### {n}. {label}",
-            " · ".join(badges),
-            e["explain"],
-            table(["Property", "Details"], rows, False),
-            sources(e["sources"], revision, False),
-        ]
-    )
+        rows.append(("Knowledge Assist", when["ka"]))
+    if when["flags"]:
+        rows.append(("Feature flags", ", ".join(when["flags"])))
+    rows.extend(("Message and fix", x["message"] + " → " + x["fix"]) for x in e["errors"])
+    return name, badges, rows
 
 
-def marker_positions(boxes):
-    """Choose the best-separated point inside each measured element, including nested panels."""
-    used = []
-    for x, y, w, h in boxes:
-        candidates = [
-            (min(1419, max(21, x + w * fx)), min(879, max(21, y + h * fy)))
-            for fx, fy in product((0.5, 0.12, 0.88, 0.32, 0.68), (0.5, 0.2, 0.8))
-        ]
-
-        def clearance(point):
-            return min(((point[0] - px) ** 2 + (point[1] - py) ** 2 for px, py in used), default=0)
-
-        choice = next((point for point in candidates if clearance(point) >= 46**2), None)
-        choice = choice or max(candidates, key=clearance)
-        used.append(choice)
-        yield choice
-
-
-def figure(key, s, image, state, part, labels, css):
-    name = image["file"]
-    boxes = image["boxes"]
-    ids = [a for a in s["tour"] if a in boxes]
-    caption = state["title"] + (f" · view {part}" if part else "")
-    markers = []
-    for a, (x, y) in zip(ids, marker_positions([boxes[a] for a in ids]), strict=True):
-        number = s["tour"].index(a) + 1
-        mid = f"m-{name[:-5]}-{number}"
-        css.append(f"#{mid}{{left:{100 * x / 1440:.3f}%;top:{100 * y / 900:.3f}%}}")
-        markers.append(
-            f'<button type="button" class="spot" id="{mid}" data-card="{slug(key)}--{a}" '
-            f'aria-label="{escape(str(number) + ". " + labels[a])}">{number}</button>'
-        )
-    alt = caption + ". Visible controls include " + ", ".join(labels[a] for a in ids) + "."
-    return (
-        f'<figure><figcaption>{escape(caption)}</figcaption><div class="figure-scroll" tabindex="0" '
-        f'role="region" aria-label="{escape(caption)}"><div class="shot"><img width="2880" height="1800" '
-        f'src="assets/screens/{name}" alt="{escape(alt)}">{"".join(markers)}</div></div></figure>'
-    )
-
-
-def screen(key, s, pages, status, images, screens, css, html):
-    def h(title):
-        return heading(title, 2, html)
-
-    def p(value):
-        return paragraph(value, html)
-
-    a = link if html else mdlink
-    prefix = "" if html else "../"
-    items = [p(s["purpose"]), h("Before you start"), p(s["before"])]
-    if key.startswith("kafka-"):
-        items.append(callout("Kafka reference", pages["kafka"], html))
-    if "uploads" in s["notes"]:
-        items.append(callout("Data handling", pages["privacy"], html, warning=True))
-    if "shared-build" in s["notes"]:
-        items.append(
+def screen_notes(screen, pages, html):
+    notes = []
+    if "illustrative" in screen["notes"]:
+        notes.append(callout("Kafka reference", pages["kafka"], html))
+    if "uploads" in screen["notes"]:
+        notes.append(callout("Data handling", pages["privacy"], html, warning=True))
+    if "shared-build" in screen["notes"]:
+        notes.append(
             callout(
                 "Shared mode",
-                "Build and Run are available in local mode. The shared-mode workspace disables these actions.",
+                "Build and Run are available in local mode. The shared workspace disables these actions.",
                 html,
             )
         )
-    items.extend(
+    notes.extend(
         callout("Authoring note", note, html)
-        for note in s["notes"]
+        for note in screen["notes"]
         if note not in {"uploads", "shared-build", "illustrative"}
     )
-    if html:
-        items.pop(0)  # The shared page header contains the purpose.
-    items.append(h("Screen tour"))
-    items.append(
-        p(
-            "Studio main at "
-            + status["studio_main"][:12]
-            + ". Captured with guide anchors at "
-            + status["capture_revision"][:12]
-            + "."
-        )
-    )
-    by_id = {e["id"]: e for e in s["elements"]}
-    labels = {a: e["label"] for a, e in by_id.items()}
-    for st in s["states"]:
-        subset = [img for img in images if img["screen"] == key and img["state"] == st["id"]]
-        for i, img in enumerate(subset, 1):
-            if html:
-                items.append(figure(key, s, img, st, i if len(subset) > 1 else None, labels, css))
-            else:
-                items.append(f"![{st['title']}, view {i}]({prefix}assets/screens/{img['file']})")
-    cards = [
-        element_card(key, by_id[a], i, status["capture_revision"], html)
-        for i, a in enumerate(s["tour"], 1)
+    return notes
+
+
+def screen_markdown(key, s, pages, status, images, screens):
+    items = [
+        s["purpose"],
+        "## Before you start",
+        s["before"],
+        *screen_notes(s, pages, False),
+        "## Screen tour",
+        "Screens from Studio after v5.0.0. In v5.0.0, only the brand panel looks different. [Tested setups](versions.md)",
     ]
-    items.extend(
-        [
-            h("Elements in tour order"),
-            '<ol class="tour">' + "".join(cards) + "</ol>" if html else "\n\n".join(cards),
-        ]
-    )
-    items.extend(
-        [
-            h("Done when"),
-            p(s["done"]),
-            h("Common mistakes"),
-            bullet([escape(v) if html else v for v in s["mistakes"]], html),
-        ]
-    )
+    for state in s["states"]:
+        subset = [i for i in images if i["screen"] == key and i["state"] == state["id"]]
+        items.extend(
+            f"![{state['title']}, view {n}](../assets/screens/{im['file']})"
+            for n, im in enumerate(subset, 1)
+        )
+    items.append("## Controls on this screen")
+    elements = {e["id"]: e for e in s["elements"]}
+    for n, anchor in enumerate(s["tour"], 1):
+        e = elements[anchor]
+        name, badges, details = control_content(e)
+        items.extend(
+            [
+                f'<a id="{slug(key)}--{anchor}"></a>',
+                f"### {n}. {name}",
+                " · ".join(badges),
+                e["tip"],
+            ]
+        )
+        if e["explain"] != e["tip"]:
+            items.append(e["explain"])
+        items.extend(
+            [
+                table(["Property", "Details"], details, False),
+                sources(e["sources"], status["capture_revision"], False),
+            ]
+        )
+    items.extend(["## Done when", s["done"], "## Common mistakes", bullet(s["mistakes"], False)])
     if s["lab_steps"]:
-        items += [
-            h("Related lab steps"),
-            bullet(
-                [
-                    a(ref.replace("-", " ").replace("#", " · ").capitalize(), lab_url(ref, html))
-                    for ref in s["lab_steps"]
-                ],
-                html,
-            ),
-        ]
+        items.extend(
+            [
+                "## Related lab steps",
+                bullet(
+                    [
+                        mdlink(
+                            ref.replace("lab-", "Lab ").replace("#step-", " · Step "),
+                            lab_url(ref, False),
+                        )
+                        for ref in s["lab_steps"]
+                    ],
+                    False,
+                ),
+            ]
+        )
     if s["next"]:
-        items.append(a("Next screen · " + screens[s["next"]]["title"], screen_url(s["next"], html)))
-    items.append(sources(s["sources"], status["capture_revision"], html))
+        items.append(
+            mdlink("Next screen · " + screens[s["next"]]["title"], screen_url(s["next"], False))
+        )
+    items.append(sources(s["sources"], status["capture_revision"], False))
     return "\n\n".join(items)
 
 

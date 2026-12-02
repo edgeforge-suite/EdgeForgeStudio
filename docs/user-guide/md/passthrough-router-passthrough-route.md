@@ -14,7 +14,7 @@ A raw inbound OpenAPI contract must be present.
 
 ## Screen tour
 
-Studio main at fb7c49fe9376. Captured with guide anchors at 4ba50f3de87f.
+Screens from Studio after v5.0.0. In v5.0.0, only the brand panel looks different. [Tested setups](versions.md)
 
 ![Saved Claims Intake routing and transforms, view 1](../assets/screens/passthrough-router-passthrough-route-route-1.webp)
 
@@ -22,7 +22,7 @@ Studio main at fb7c49fe9376. Captured with guide anchors at 4ba50f3de87f.
 
 ![Saved Claims Intake routing and transforms, view 3](../assets/screens/passthrough-router-passthrough-route-route-3.webp)
 
-## Elements in tour order
+## Controls on this screen
 
 <a id="passthrough-router-passthrough-route--passthrough-route.inbound"></a>
 
@@ -34,10 +34,9 @@ Choose the single inbound operation the router accepts.
 
 | Property | Details |
 | --- | --- |
-| Control | select |
-| What to enter | Choose an available option |
+| What to enter | Choose the single inbound operation the router accepts. |
 | Example | submitClaim |
-| Effect | Writes the filtered upstream spec, downstream specs and passthrough routing rules. |
+| Effect | Selects the inbound operation included in the router package. |
 | Message and fix | Ingest the upstream OpenAPI spec first. → Return to Upstream Contract, upload and classify the Claims Intake spec, then choose the inbound operation. |
 
 [app/templates/step3_passthrough.html:38](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step3_passthrough.html#L38) · [app/routes/passthrough.py:679](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/routes/passthrough.py#L679)
@@ -46,16 +45,14 @@ Choose the single inbound operation the router accepts.
 
 ### 2. + Add Target
 
-Optional · You fill this
+Action
 
 Create a downstream target and select its operation.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Create a downstream target and select its operation. |
+| Effect | Adds a downstream target for configuration. |
 
 [app/templates/step3_passthrough.html:57](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step3_passthrough.html#L57)
 
@@ -69,10 +66,9 @@ Choose the inbound request field whose value selects the target.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
-| What to enter | Text |
+| What to enter | Choose the inbound request field whose value selects the target. |
 | Example | lineOfBusiness |
-| Effect | Writes the filtered upstream spec, downstream specs and passthrough routing rules. |
+| Effect | Sets the inbound field checked when choosing a destination. |
 
 [app/templates/step3_passthrough.html:71](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step3_passthrough.html#L71)
 
@@ -86,10 +82,9 @@ Select the target used when no equality row matches.
 
 | Property | Details |
 | --- | --- |
-| Control | select |
-| What to enter | Choose an available option |
+| What to enter | Select the target used when no equality row matches. |
 | Example | SPEC_CLAIMS |
-| Effect | Writes the filtered upstream spec, downstream specs and passthrough routing rules. |
+| Effect | Sets the destination used if none of the configured matches applies. |
 
 [app/templates/step3_passthrough.html:76](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step3_passthrough.html#L76)
 
@@ -97,16 +92,14 @@ Select the target used when no equality row matches.
 
 ### 5. + Add Route
 
-Optional · You fill this
+Action
 
 Add one equality match and its downstream system.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Add one equality match and its downstream system. |
+| Effect | Adds an equality condition and its destination to the route table. |
 
 [app/templates/step3_passthrough.html:84](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step3_passthrough.html#L84)
 
@@ -116,14 +109,15 @@ Add one equality match and its downstream system.
 
 Optional · You fill this
 
+Enter the literal inbound value that selects a downstream system.
+
 Enter the literal inbound value that selects a downstream system. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
-| What to enter | Text |
+| What to enter | Enter the literal inbound value that selects a downstream system. |
 | Example | AUTO |
-| Effect | Writes the filtered upstream spec, downstream specs and passthrough routing rules. |
+| Effect | Sets the literal value tested against the incoming route field. |
 
 [app/templates/step3_passthrough.html:293](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step3_passthrough.html#L293)
 
@@ -133,14 +127,15 @@ Enter the literal inbound value that selects a downstream system. Each matching 
 
 Optional · You fill this
 
+Select the system that handles this match.
+
 Select the system that handles this match. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | select |
-| What to enter | Choose an available option |
+| What to enter | Select the system that handles this match. |
 | Example | AUTO_CLAIMS |
-| Effect | Writes the filtered upstream spec, downstream specs and passthrough routing rules. |
+| Effect | Sends matching requests to the selected system. |
 
 [app/templates/step3_passthrough.html:294](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step3_passthrough.html#L294)
 
@@ -148,16 +143,14 @@ Select the system that handles this match. Each matching row uses this control.
 
 ### 8. + Add Transform
 
-Optional · You fill this
+Action
 
 Add a flat source-to-target field transformation.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Add a flat source-to-target field transformation. |
+| Effect | Adds a field transformation to the selected target. |
 
 [app/templates/step3_passthrough.html:106](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step3_passthrough.html#L106)
 
@@ -167,14 +160,15 @@ Add a flat source-to-target field transformation.
 
 Optional · You fill this
 
+Use a field from the inbound payload.
+
 Use a field from the inbound payload. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
-| What to enter | Text |
+| What to enter | Use a field from the inbound payload. |
 | Example | amount |
-| Effect | Writes the filtered upstream spec, downstream specs and passthrough routing rules. |
+| Effect | Chooses the inbound value supplied to the transformation. |
 
 [app/templates/step3_passthrough.html:310](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step3_passthrough.html#L310)
 
@@ -184,14 +178,15 @@ Use a field from the inbound payload. Each matching row uses this control.
 
 Optional · You fill this
 
+Use the field name expected by the target.
+
 Use the field name expected by the target. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
-| What to enter | Text |
+| What to enter | Use the field name expected by the target. |
 | Example | claimAmount |
-| Effect | Writes the filtered upstream spec, downstream specs and passthrough routing rules. |
+| Effect | Names the field populated on the downstream request. |
 
 [app/templates/step3_passthrough.html:311](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step3_passthrough.html#L311)
 
@@ -199,16 +194,14 @@ Use the field name expected by the target. Each matching row uses this control.
 
 ### 11. Save & Continue →
 
-Optional · You fill this
+Action
 
 Persist the reviewed operation, targets, route matches and transforms.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Writes the filtered upstream spec, downstream specs and passthrough routing rules. |
+| What to do | Persist the reviewed operation, targets, route matches and transforms. |
+| Effect | Saves the inbound choice, targets and routing decisions for export. |
 
 [app/templates/step3_passthrough.html:115](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step3_passthrough.html#L115)
 

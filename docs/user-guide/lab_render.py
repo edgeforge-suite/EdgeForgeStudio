@@ -104,6 +104,45 @@ def render(data, screen_link, source_link, extra, status, looks, art):
         after = "".join("<p>%s</p>" % inline(p) for p in st.get("after", []))
         figure = art.look(looks[str(n)], LAB["id"], n) if str(n) in looks else ""
         secondary = ""
+        if LAB["id"] == "lab-2" and n == 1:
+            boxes.insert(
+                0,
+                value_field(
+                    "WORKDIR",
+                    "Checkouts folder used in Lab 1",
+                    "Use the same Engine and Studio checkouts.",
+                    "~/edgeforge",
+                ),
+            )
+            boxes.insert(
+                2,
+                value_field(
+                    "STATE_DIR",
+                    "Paste the new folder Studio printed",
+                    "Use the folder from this fresh Studio session.",
+                    "/tmp/…/studio-state",
+                ),
+            )
+            boxes.insert(
+                -1,
+                value_field(
+                    "WORKSPACE_NAME",
+                    "Paste the session folder name",
+                    "The Output Path below uses this session.",
+                    "Session folder name",
+                ),
+            )
+        if LAB["id"] == "lab-2" and n == 8:
+            boxes.insert(
+                0,
+                value_field(
+                    "APP_PORT",
+                    "Paste the Local app base URL",
+                    "Fills the three calls below.",
+                    "http://127.0.0.1:18080",
+                ),
+            )
+
         if LAB["id"] == "lab-1":
             if n == 5:
                 boxes.append(
@@ -170,7 +209,13 @@ def render(data, screen_link, source_link, extra, status, looks, art):
                 n,
                 len(STEPS),
                 inline(st["title"]),
-                "".join("<p>%s</p>" % inline(p) for p in st["do"]),
+                "".join(
+                    "<p>%s</p>"
+                    % inline(p).replace(
+                        "Lab 1 Step 5", '<a href="lab-1.html#step-5">Lab 1 Step 5</a>'
+                    )
+                    for p in st["do"]
+                ),
                 cmds,
                 after,
                 inline(st["see"]),

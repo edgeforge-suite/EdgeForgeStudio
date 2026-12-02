@@ -12,11 +12,11 @@ Use a fresh local state folder or open your synthetic project.
 
 ## Screen tour
 
-Studio main at fb7c49fe9376. Captured with guide anchors at 4ba50f3de87f.
+Screens from Studio after v5.0.0. In v5.0.0, only the brand panel looks different. [Tested setups](versions.md)
 
 ![Account project settings, view 1](../assets/screens/crud-project-setup-settings-1.webp)
 
-## Elements in tour order
+## Controls on this screen
 
 <a id="crud-project-setup--project-setup.app-type"></a>
 
@@ -24,12 +24,13 @@ Studio main at fb7c49fe9376. Captured with guide anchors at 4ba50f3de87f.
 
 Required · You fill this
 
+Choose the authoring flow. Changing it resets later wizard state.
+
 Choose the authoring flow. Changing it resets later wizard state. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | choice |
-| What to enter | Select the displayed option |
+| What to enter | Choose CRUD for Account, Passthrough Router for Claims, or Kafka Integration for topic-based routing. |
 | Example | crud |
 | Effect | Sets project identity and runtime configuration for app-definition.yaml. |
 
@@ -45,8 +46,7 @@ Give the application a recognizable display name.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
-| What to enter | Text |
+| What to enter | Enter the human-readable application name. |
 | Example | Synthetic Account Servicing |
 | Effect | Sets the application display name in app-definition.yaml. |
 
@@ -62,8 +62,7 @@ Choose the name used in the package root and output folder.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
-| What to enter | Text |
+| What to enter | Enter the bounded context used for this application. |
 | Example | account-servicing |
 | Effect | Sets bounded_context and the default generated Java package root. |
 
@@ -75,12 +74,13 @@ Choose the name used in the package root and output folder.
 
 Required · You fill this
 
+Choose the runtime profile used by the Engine to generate the application.
+
 Use the Java 17 H2 profile to run both Account labs locally.
 
 | Property | Details |
 | --- | --- |
-| Control | select |
-| What to enter | Choose an available option |
+| What to enter | Select Spring Boot Legacy Compatible (Java 17 + H2) for both labs. |
 | Example | springboot-legacy-compatible |
 | Effect | Sets target_profile in app-definition.yaml. |
 
@@ -92,11 +92,12 @@ Use the Java 17 H2 profile to run both Account labs locally.
 
 Optional in Studio · required in Labs 1 and 2 · You fill this
 
+Set the directory where Studio writes the exported manifest package.
+
 Use a writable directory for the exported package. With regeneration preview enabled, Studio confines the path to this session’s workspace.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
 | What to enter | Choose the output folder inside your session workspace. |
 | Example | /tmp/guide-demo/workspaces/SESSION/output |
 | Effect | Sets the local destination for the package and generated app. |
@@ -113,7 +114,6 @@ Point Studio at the Engine checkout with its own installed Python environment.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
 | What to enter | Local directory path |
 | Example | /tmp/guide-demo/EdgeForge |
 | Effect | Used to invoke the Engine. This machine-specific path is not a runtime setting of the generated app. |
@@ -126,12 +126,14 @@ Point Studio at the Engine checkout with its own installed Python environment.
 
 Optional · You fill this
 
+Enable local Knowledge Assist for this project, or leave it off to author without it.
+
 The switch shows “Off” in the Account walkthrough.
 
 | Property | Details |
 | --- | --- |
-| Control | choice |
-| What to enter | Select the displayed option |
+| Studio label | Off |
+| What to enter | Leave the switch showing “Off” for the Account labs. |
 | Example | Off |
 | Effect | Stores the project capability. Off keeps Knowledge Assist out of the authoring workflow. |
 
@@ -141,15 +143,13 @@ The switch shows “Off” in the Account walkthrough.
 
 ### 8. Save & Continue →
 
-Optional · You fill this
+Action
 
 Save the project settings and open the first contract screen.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Choose Save & Continue when the project settings are ready. |
-| Example | — |
+| What to do | Choose Save & Continue when the project settings are ready. |
 | Effect | Saves Step 1 and opens the first contract screen. |
 
 [app/templates/step1_project.html:193](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step1_project.html#L193)
@@ -164,8 +164,8 @@ Save & Continue opens the upstream contract screen for the chosen app type.
 
 ## Related lab steps
 
-- [Lab 2 · step 1](lab-2.md#step-1)
-- [Lab 1 · step 7](lab-1.md#step-7)
+- [Lab 2 · Step 1](lab-2.md#step-1)
+- [Lab 1 · Step 7](lab-1.md#step-7)
 
 [Next screen · Step 2: Upstream Contract](crud-upstream-ingest.md)
 

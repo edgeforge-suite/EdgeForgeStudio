@@ -8,32 +8,30 @@ Write a package, validate it with the Engine and run its generated app locally.
 
 Resolve manual follow-up items and select a working Engine checkout.
 
-> **Shared mode** Build and Run are available in local mode. The shared-mode workspace disables these actions.
+> **Shared mode** Build and Run are available in local mode. The shared workspace disables these actions.
 
 ## Screen tour
 
-Studio main at fb7c49fe9376. Captured with guide anchors at 4ba50f3de87f.
+Screens from Studio after v5.0.0. In v5.0.0, only the brand panel looks different. [Tested setups](versions.md)
 
 ![Package actions, view 1](../assets/screens/passthrough-router-export-build-run-package-1.webp)
 
 ![Package actions, view 2](../assets/screens/passthrough-router-export-build-run-package-2.webp)
 
-## Elements in tour order
+## Controls on this screen
 
 <a id="passthrough-router-export-build-run--export-build-run.write"></a>
 
 ### 1. Write to Disk
 
-Optional · You fill this
+Action
 
 Write the reviewed manifest and its referenced files to the chosen output folder.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Writes the package, then invokes the Engine. Build and Run operate on generated-app. |
+| What to do | Write the reviewed manifest and its referenced files to the chosen output folder. |
+| Effect | Writes app-definition.yaml and its referenced contracts and mappings to the selected output folder. |
 
 [app/templates/step8_export.html:39](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step8_export.html#L39)
 
@@ -41,16 +39,14 @@ Write the reviewed manifest and its referenced files to the chosen output folder
 
 ### 2. Validate Package
 
-Optional · You fill this
+Action
 
 Ask the Engine to validate the package Studio wrote.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Writes the package, then invokes the Engine. Build and Run operate on generated-app. |
+| What to do | Ask the Engine to validate the package Studio wrote. |
+| Effect | Runs Engine validation against the package on disk and displays its diagnostics. |
 | Message and fix | Export the package first. → Choose Write to Disk, wait for the written file count, then choose Validate Package. |
 
 [app/templates/step8_export.html:43](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step8_export.html#L43) · [app/routes/export.py:616](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/routes/export.py#L616)
@@ -59,16 +55,14 @@ Ask the Engine to validate the package Studio wrote.
 
 ### 3. Assess Source APIs
 
-Optional · You fill this
+Action
 
 Ask the Engine to assess the attached source contracts.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Writes the package, then invokes the Engine. Build and Run operate on generated-app. |
+| What to do | Ask the Engine to assess the attached source contracts. |
+| Effect | Runs the Engine’s assessment of the reviewed source contracts. |
 
 [app/templates/step8_export.html:47](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step8_export.html#L47)
 
@@ -76,16 +70,14 @@ Ask the Engine to assess the attached source contracts.
 
 ### 4. Export & Validate
 
-Optional · You fill this
+Action
 
 Run write, validate and assess in sequence and inspect each result.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Writes the package, then invokes the Engine. Build and Run operate on generated-app. |
+| What to do | Run write, validate and assess in sequence and inspect each result. |
+| Effect | Writes the package and runs validation and source assessment in sequence. |
 | Message and fix | ❌ Export failed — fix blockers and try again. → Open Completeness in Review, resolve the listed authoring blockers and repeat Export & Validate. |
 
 [app/templates/step8_export.html:68](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step8_export.html#L68) · [app/templates/step8_export.html:320](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step8_export.html#L320)
@@ -94,16 +86,14 @@ Run write, validate and assess in sequence and inspect each result.
 
 ### 5. Generate App
 
-Optional · You fill this
+Action
 
 Invoke the Engine against the current exported package.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Writes the package, then invokes the Engine. Build and Run operate on generated-app. |
+| What to do | Invoke the Engine against the current exported package. |
+| Effect | Produces a standalone application from the reviewed package through the Engine. |
 
 [app/templates/step8_export.html:200](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step8_export.html#L200)
 

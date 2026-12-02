@@ -36,6 +36,11 @@ def load(name):
 def validate_figures(looks, labs, images):
     by_file = {image["file"]: image for image in images}
     require(isinstance(looks, dict), "Expected lab figures by lab")
+    require(
+        {k: set(v) for k, v in looks.items()}
+        == {"lab-1": set("6789") | {"11"}, "lab-2": set("12345678")},
+        "Missing Studio lab figures",
+    )
     for lab, steps in looks.items():
         require(lab in labs and isinstance(steps, dict), f"Unknown lab for figure: {lab}")
         allowed = {str(n) for n in range(1, len(labs[lab]["steps"]) + 1)}
@@ -261,6 +266,16 @@ def validate(labs, catalog, hotspots, pages, status, citations):
             visible | conditional == set(ids) and not visible & conditional,
             f"Missing or unexpected conditional hotspot: {screen_key}",
         )
+    elements = [e for s in catalog["screens"].values() for e in s["elements"]]
+    for label, phrases in (
+        ("what to enter", [e["enter"]["format"] for e in elements]),
+        ("effect", [e["effect"] for e in elements]),
+    ):
+        repeated = [phrase for phrase, count in Counter(phrases).items() if count > 5]
+        require(not repeated, f"Repeated {label}: {repeated}")
+    for key, s in catalog["screens"].items():
+        names = [e.get("name", e["label"]).casefold() for e in s["elements"]]
+        require(len(names) == len(set(names)), f"Duplicate control name on {key}")
     require(states == set(image_anchors), "Unexpected capture state")
     require(used == expected, f"Uncatalogued fixture values: {expected - used}")
 

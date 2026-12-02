@@ -103,10 +103,59 @@
   function zoom(level) {
     pan.dataset.level = String(Math.max(0, Math.min(3, level)));
   }
+  // Keep each number outside its measured control at the actual display scale.
+  // Shared shell panels and their first rows can have the very same top-left corner.
+  function arrangePins(picture) {
+    const bounds = picture.getBoundingClientRect();
+    if (!bounds.width) return;
+    const occupied = [];
+    for (const box of picture.querySelectorAll(".pin-box")) {
+      const button = box.querySelector("button");
+      const height = button.offsetHeight;
+      if (!height) continue;
+      const target = box.getBoundingClientRect();
+      const x = target.left - button.offsetWidth - 2;
+      let top = Math.max(
+        bounds.top,
+        Math.min(target.top - height * 0.4, bounds.bottom - height),
+      );
+      const neighbors = occupied.filter(
+        (b) => x < b.right + 2 && x + button.offsetWidth > b.left - 2,
+      );
+      const positions = [
+        top,
+        ...neighbors.flatMap((b) => [b.bottom + 3, b.top - height - 3]),
+      ];
+      positions.sort((a, b) => Math.abs(a - top) - Math.abs(b - top));
+      top =
+        positions.find(
+          (y) =>
+            y >= bounds.top &&
+            y + height <= bounds.bottom &&
+            neighbors.every(
+              (b) => y >= b.bottom + 2 || y + height <= b.top - 2,
+            ),
+        ) ?? top;
+      button.style.top = top - target.top + "px";
+      occupied.push({
+        left: x,
+        right: x + button.offsetWidth,
+        top,
+        bottom: top + height,
+      });
+    }
+  }
+  const pinSizes = new ResizeObserver((entries) => {
+    for (const item of entries) arrangePins(item.target);
+  });
+  for (const picture of all(".overview")) pinSizes.observe(picture);
+
   function openViewer(button) {
     opener = button;
     const src = button.dataset.zoom;
     const scene = button.closest(".scene");
+    const previous = pan.querySelector(".viewer-picture");
+    if (previous) pinSizes.unobserve(previous);
     pan.replaceChildren();
     const picture = document.createElement("div");
     picture.className = "viewer-picture";
@@ -122,12 +171,15 @@
         pin.removeAttribute("id");
         btn.removeAttribute("id");
         pin.classList.add("viewer-pin", original.id);
+        btn.style.removeProperty("top");
         btn.dataset.returnPin = original.querySelector("button").id;
         picture.append(pin);
       }
     pan.append(picture);
     zoom(1);
     viewer.showModal();
+    pinSizes.observe(picture);
+    arrangePins(picture);
     pan.focus();
   }
   one(".viewer-close").addEventListener("click", hideViewer);
@@ -155,6 +207,7 @@
     }
   });
   function highlightPin(card) {
+    if (!card.dataset.pin) return;
     revealScene(card.closest(".inspect"), card.dataset.capture);
     for (const box of all(".overview .pin-box"))
       box.classList.toggle(
@@ -180,6 +233,7 @@
   }
   function back(card) {
     const pin = byId(card.dataset.pin);
+    card.closest(".control-list").classList.remove("from-viewer");
     if (getComputedStyle(pin.parentElement).display !== "none") {
       pin.focus();
       return;
@@ -200,9 +254,11 @@
     if (el.dataset.control) {
       const card = byId(el.dataset.control);
       if (viewer.open) {
+        if (matchMedia("(max-width:767px)").matches)
+          card.closest(".control-list").classList.add("from-viewer");
         opener = null;
         hideViewer();
-        card.scrollIntoView({ block: "nearest" });
+        card.closest(".control-list").scrollIntoView({ block: "nearest" });
       }
       inspect(card, el);
       return;
@@ -221,7 +277,7 @@
     if (el.closest("#mobile-menu")) closeMenus();
     if (el.matches("[data-print]")) window.print();
   });
-  for (const row of all(".control-list details")) {
+  for (const row of all(".control-list [data-pin]")) {
     for (const type of ["pointerenter", "focusin"])
       row.addEventListener(type, () => highlightPin(row));
   }
@@ -319,7 +375,7 @@
       activate("labs");
       if (target?.id.startsWith("fix-")) {
         target.closest(".step-details").open = true;
-        target.scrollIntoView({block:"center"});
+        target.scrollIntoView({ block: "center" });
       }
       return;
     }
@@ -368,7 +424,9 @@
   }
   let expanded = [];
   window.addEventListener("beforeprint", () => {
-    expanded = all("[data-page]:not([hidden]) details:not([open]), .step-details:not([open])");
+    expanded = all(
+      "[data-page]:not([hidden]) details:not([open]), .step-details:not([open])",
+    );
     expanded.forEach((d) => (d.open = true));
   });
   window.addEventListener("afterprint", () => {

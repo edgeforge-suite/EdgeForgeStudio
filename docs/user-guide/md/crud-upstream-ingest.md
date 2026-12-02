@@ -12,7 +12,7 @@ Save a CRUD project in Step 1.
 
 ## Screen tour
 
-Studio main at fb7c49fe9376. Captured with guide anchors at 4ba50f3de87f.
+Screens from Studio after v5.0.0. In v5.0.0, only the brand panel looks different. [Tested setups](versions.md)
 
 ![Choose a contract source, view 1](../assets/screens/crud-upstream-ingest-source-1.webp)
 
@@ -22,22 +22,20 @@ Studio main at fb7c49fe9376. Captured with guide anchors at 4ba50f3de87f.
 
 ![After Upload & Classify, view 1](../assets/screens/crud-upstream-ingest-after-1.webp)
 
-## Elements in tour order
+## Controls on this screen
 
 <a id="crud-upstream-ingest--upstream-ingest.url-tab"></a>
 
 ### 1. OpenAPI URL
 
-Optional · You fill this
+Action
 
 Choose this tab when a source system publishes the reviewed OpenAPI contract.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Choose this tab when a source system publishes the reviewed OpenAPI contract. |
+| Effect | Shows the URL field for an upstream OpenAPI specification. |
 
 [app/templates/step2_upstream.html:30](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step2_upstream.html#L30)
 
@@ -45,16 +43,14 @@ Choose this tab when a source system publishes the reviewed OpenAPI contract.
 
 ### 2. Upload Spec File
 
-Optional · You fill this
+Action
 
 Choose a local file for the upstream contract.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Choose a local file for the upstream contract. |
+| Effect | Shows the file picker for a local JSON or YAML specification. |
 
 [app/templates/step2_upstream.html:31](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step2_upstream.html#L31)
 
@@ -62,16 +58,14 @@ Choose a local file for the upstream contract.
 
 ### 3. Manual / Samples Only
 
-Optional · You fill this
+Action
 
 Explore entity scope manually before bringing in an export-ready contract.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Explore entity scope manually before bringing in an export-ready contract. |
+| Effect | Opens the manual input view for initial planning. |
 
 [app/templates/step2_upstream.html:32](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step2_upstream.html#L32)
 
@@ -85,10 +79,9 @@ Enter the approved HTTP or HTTPS address for the specification.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
-| What to enter | Text |
+| What to enter | Enter the approved HTTP or HTTPS address for the specification. |
 | Example | https://api.example.com/openapi.json |
-| Effect | Supplies the specification referenced by the upstream interface in app-definition.yaml. |
+| Effect | Supplies the address Studio will fetch when you classify the specification. |
 | Message and fix | Enter a URL first. → Enter the approved specification address or switch to Upload Spec File. |
 
 [app/templates/step2_upstream.html:49](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step2_upstream.html#L49) · [app/templates/step2_upstream.html:636](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step2_upstream.html#L636)
@@ -97,16 +90,14 @@ Enter the approved HTTP or HTTPS address for the specification.
 
 ### 5. Fetch & Classify
 
-Optional · You fill this
+Action
 
 Fetch the chosen address under Studio’s URL policy and inspect the result.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Fetch the chosen address under Studio’s URL policy and inspect the result. |
+| Effect | Retrieves the specified contract and populates the classification results. |
 
 [app/templates/step2_upstream.html:53](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step2_upstream.html#L53)
 
@@ -120,10 +111,9 @@ Select a reviewed JSON or YAML OpenAPI file.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
-| What to enter | OpenAPI JSON or YAML file In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste. |
+| What to enter | Select a reviewed JSON or YAML OpenAPI file. In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste. |
 | Example | account-api-spec.json |
-| Effect | Supplies the specification referenced by the upstream interface in app-definition.yaml. |
+| Effect | Selects the contract file that Upload & Classify will inspect. |
 | Message and fix | Select a file first. → Choose the local OpenAPI JSON or YAML file before selecting Upload & Classify. |
 
 [app/templates/step2_upstream.html:71](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step2_upstream.html#L71) · [app/templates/step2_upstream.html:653](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step2_upstream.html#L653)
@@ -132,33 +122,32 @@ Select a reviewed JSON or YAML OpenAPI file.
 
 ### 7. Upload & Classify
 
-Optional · You fill this
+Action
 
 Read the file into project state and classify its schemas and operations.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Read the file into project state and classify its schemas and operations. |
+| Effect | Reads the selected file and makes its discovered operations available for review. |
 
 [app/templates/step2_upstream.html:74](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step2_upstream.html#L74)
 
 <a id="crud-upstream-ingest--upstream-ingest.ingest-status"></a>
 
-### 8. Select a file first.
+### 8. Contract ingest result
 
-Optional · Studio fills this
+Display · Studio fills this
+
+Check the ingest result for a missing file or an error from the selected source.
 
 Read the outcome before moving on to the next step.
 
 | Property | Details |
 | --- | --- |
-| Control | panel |
-| What to enter | Read the displayed value. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| Studio label | Select a file first. |
+| What to read | Read the message after classifying the specification. |
+| Effect | Reports whether the preceding ingest action succeeded or needs attention. |
 
 [app/templates/step2_upstream.html:103](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step2_upstream.html#L103)
 
@@ -166,16 +155,16 @@ Read the outcome before moving on to the next step.
 
 ### 9. Classification Results
 
-Optional · Studio fills this
+Display · Studio fills this
+
+Check the schema, classification, confidence and reason before selecting entities.
 
 Check the schema, classification, confidence and reason for Account.
 
 | Property | Details |
 | --- | --- |
-| Control | table |
-| What to enter | Read the displayed value. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to read | Check the schema, classification, confidence and reason before selecting entities. |
+| Effect | Lists the discovered schemas for the subsequent entity selection. |
 
 [app/templates/step2_upstream.html:596](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step2_upstream.html#L596)
 
@@ -189,8 +178,8 @@ Classification Results shows Account. Continue to Entity Model.
 
 ## Related lab steps
 
-- [Lab 2 · step 2](lab-2.md#step-2)
-- [Lab 1 · step 8](lab-1.md#step-8)
+- [Lab 2 · Step 2](lab-2.md#step-2)
+- [Lab 1 · Step 8](lab-1.md#step-8)
 
 [Next screen · Step 3: Entity Model](crud-entity-model.md)
 

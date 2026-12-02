@@ -14,26 +14,26 @@ Studio requires a saved route model. Otherwise Step 4 redirects to Route Model, 
 
 ## Screen tour
 
-Studio main at fb7c49fe9376. Captured with guide anchors at 4ba50f3de87f.
+Screens from Studio after v5.0.0. In v5.0.0, only the brand panel looks different. [Tested setups](versions.md)
 
 ![After saving the one-way route, view 1](../assets/screens/kafka-integration-kafka-transform-mappings-mapping-1.webp)
 
-## Elements in tour order
+## Controls on this screen
 
 <a id="kafka-integration-kafka-transform-mappings--kafka-transform-mappings.request"></a>
 
 ### 1. Request Mappings
 
-Optional · Studio fills this
+Display · Studio fills this
+
+Inspect how the incoming event maps to the outgoing request.
 
 Inspect the request transformation for the saved one-way route.
 
 | Property | Details |
 | --- | --- |
-| Control | panel |
-| What to enter | Read the displayed value. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to read | Inspect how the incoming event maps to the outgoing request. |
+| Effect | Shows the request transformation from the inbound event to its outbound representation. |
 
 [app/templates/kafka_step3_transforms.html:180](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/kafka_step3_transforms.html#L180)
 
@@ -41,16 +41,14 @@ Inspect the request transformation for the saved one-way route.
 
 ### 2. + Add Mapping
 
-Optional · You fill this
+Action
 
 Add a field translation from the input event to the output.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Add a field translation from the input event to the output. |
+| Effect | Adds a source-to-target field row for the request transformation. |
 
 [app/templates/kafka_step3_transforms.html:183](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/kafka_step3_transforms.html#L183)
 
@@ -58,16 +56,14 @@ Add a field translation from the input event to the output.
 
 ### 3. Save & Continue →
 
-Optional · You fill this
+Action
 
 Save the route’s transform mappings when you are ready to leave the screen.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Saves configured transform rows for the route when you continue. |
+| What to do | Save the route’s transform mappings when you are ready to leave the screen. |
+| Effect | Stores the configured transformations for the saved route model. |
 | Message and fix | Unable to save transform mappings. → Reopen the saved route in Step 3. Check each request mapping against the input and output schema before retrying. |
 
 [app/templates/kafka_step3_transforms.html:14](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/kafka_step3_transforms.html#L14) · [app/templates/kafka_step3_transforms.html:254](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/kafka_step3_transforms.html#L254)

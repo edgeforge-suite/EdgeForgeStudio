@@ -62,6 +62,111 @@
         "export-build-run.run",
         "Choose Run and wait for the Local app base URL."
       ]
+    ],
+    "11": [
+      [
+        "crud-export-build-run-running-1.webp",
+        "export-build-run.stop",
+        "Stop the generated app before closing Studio."
+      ]
+    ]
+  },
+  "lab-2": {
+    "1": [
+      [
+        "crud-project-setup-settings-1.webp",
+        "project-setup.runtime-profile",
+        "Choose Spring Boot Legacy Compatible (Java 17 + H2)."
+      ],
+      [
+        "crud-project-setup-settings-1.webp",
+        "project-setup.output",
+        "Use the calculated Output Path for this new session."
+      ]
+    ],
+    "2": [
+      [
+        "crud-upstream-ingest-before-1.webp",
+        "upstream-ingest.source-file",
+        "Select the Account OpenAPI file from your checkout."
+      ],
+      [
+        "crud-upstream-ingest-before-1.webp",
+        "upstream-ingest.classify",
+        "Upload the file and inspect the classified Account schema."
+      ]
+    ],
+    "3": [
+      [
+        "crud-entity-model-scope-2.webp",
+        "entity-model.save-selection",
+        "Save Account and createAccount first. Reopen Entity Model from the rail."
+      ],
+      [
+        "crud-entity-model-scope-1.webp",
+        "entity-model.persistence-identity",
+        "Select accountId, then save the role decisions."
+      ]
+    ],
+    "4": [
+      [
+        "crud-data-handoffs-edit-1.webp",
+        "data-handoffs.table",
+        "Enter account_staging as the staging table name."
+      ],
+      [
+        "crud-data-handoffs-edit-2.webp",
+        "data-handoffs.manual-sql",
+        "Expand the override and paste the reviewed staging SQL."
+      ]
+    ],
+    "5": [
+      [
+        "crud-downstream-interfaces-edit-1.webp",
+        "downstream-interfaces.type",
+        "Choose Fixed-width file for account-eod."
+      ],
+      [
+        "crud-downstream-interfaces-edit-2.webp",
+        "downstream-interfaces.field-name",
+        "Enter each field name alongside its start and length."
+      ]
+    ],
+    "6": [
+      [
+        "crud-rules-mappings-board-1.webp",
+        "rules-mappings.edit",
+        "Open the Account rule set."
+      ],
+      [
+        "crud-rules-mappings-edit-2.webp",
+        "rules-mappings.save",
+        "Save all six contract-derived rules."
+      ]
+    ],
+    "7": [
+      [
+        "crud-review-completeness-1.webp",
+        "review.completeness-tab",
+        "Inspect remaining decisions and follow up before export."
+      ],
+      [
+        "crud-review-manifest-1.webp",
+        "review.manifest-tab",
+        "Read the package changes for the Account project."
+      ]
+    ],
+    "8": [
+      [
+        "crud-export-build-run-package-1.webp",
+        "export-build-run.write",
+        "Write the reviewed package to your session output."
+      ],
+      [
+        "crud-export-build-run-running-1.webp",
+        "export-build-run.stop",
+        "After the three calls and package comparison, stop the app."
+      ]
     ]
   }
 }

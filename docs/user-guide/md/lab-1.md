@@ -367,6 +367,12 @@ curl -i http://127.0.0.1:{{APP_PORT}}/accounts/ACCT-MISSING
 
 Choose **Stop** in Studio’s Step 8. After the app stops, press Ctrl+C in terminal 1 to stop Studio. Check both loopback ports and list your temporary folder.
 
+**Look for this**
+
+1. **Stop** — Stop the generated app before closing Studio.
+
+[Full screenshot 1](../assets/screens/crud-export-build-run-running-1.webp)
+
 **Any terminal**
 
 ```sh

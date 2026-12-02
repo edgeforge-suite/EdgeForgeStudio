@@ -12,7 +12,7 @@ Select Account and save Step 3.
 
 ## Screen tour
 
-Studio main at fb7c49fe9376. Captured with guide anchors at 4ba50f3de87f.
+Screens from Studio after v5.0.0. In v5.0.0, only the brand panel looks different. [Tested setups](versions.md)
 
 ![Saved staging handoff, view 1](../assets/screens/crud-data-handoffs-board-1.webp)
 
@@ -22,22 +22,20 @@ Studio main at fb7c49fe9376. Captured with guide anchors at 4ba50f3de87f.
 
 ![Focused staging table with manual override, view 3](../assets/screens/crud-data-handoffs-edit-3.webp)
 
-## Elements in tour order
+## Controls on this screen
 
 <a id="crud-data-handoffs--data-handoffs.handoff-board"></a>
 
 ### 1. Data handoff triage board
 
-Optional · Studio fills this
+Display · Studio fills this
 
 Review the readiness of previously saved staging handoffs.
 
 | Property | Details |
 | --- | --- |
-| Control | panel |
-| What to enter | Read the displayed value. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to read | Review the readiness of previously saved staging handoffs. |
+| Effect | Shows which saved handoffs are ready for review. |
 
 [app/templates/step4_handoffs.html:64](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step4_handoffs.html#L64)
 
@@ -45,16 +43,16 @@ Review the readiness of previously saved staging handoffs.
 
 ### 2. Edit
 
-Optional · You fill this
+Action
+
+Open a saved handoff to inspect its SQL and field mappings.
 
 Open a saved handoff to inspect its SQL and field mappings. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | link |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Open a saved handoff to inspect its SQL and field mappings. |
+| Effect | Opens the saved handoff’s SQL and mappings for editing. |
 
 [app/templates/step4_handoffs.html:49](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step4_handoffs.html#L49)
 
@@ -62,16 +60,14 @@ Open a saved handoff to inspect its SQL and field mappings. Each matching row us
 
 ### 3. + Add Data Handoff
 
-Optional · You fill this
+Action
 
 Start a new staging-table handoff.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Start a new staging-table handoff. |
+| Effect | Adds a draft staging-table handoff to the form. |
 
 [app/templates/step4_handoffs.html:144](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step4_handoffs.html#L144)
 
@@ -79,16 +75,14 @@ Start a new staging-table handoff.
 
 ### 4. Save New & Continue →
 
-Optional · You fill this
+Action
 
 Save the newly authored handoff and proceed to Downstream Interfaces.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Writes data-handoffs/account-staging-table.sql and its mapping YAML. |
+| What to do | Save the newly authored handoff and proceed to Downstream Interfaces. |
+| Effect | Saves the new handoff configuration and opens Downstream Interfaces. |
 
 [app/templates/step4_handoffs.html:149](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step4_handoffs.html#L149)
 
@@ -98,14 +92,15 @@ Save the newly authored handoff and proceed to Downstream Interfaces.
 
 Required · You fill this
 
+Give the exported staging handoff a unique name.
+
 Give the exported staging handoff a unique name. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
-| What to enter | Text |
+| What to enter | Give the exported staging handoff a unique name. |
 | Example | account-staging-table |
-| Effect | Writes data-handoffs/account-staging-table.sql and its mapping YAML. |
+| Effect | Identifies the staging handoff in the exported package. |
 
 [app/templates/step4_handoffs.html:168](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step4_handoffs.html#L168)
 
@@ -115,14 +110,15 @@ Give the exported staging handoff a unique name. Each matching row uses this con
 
 Optional · You fill this
 
+Record the version of this staging contract.
+
 Record the version of this staging contract. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
-| What to enter | Text |
+| What to enter | Record the version of this staging contract. |
 | Example | 1.0 |
-| Effect | Writes data-handoffs/account-staging-table.sql and its mapping YAML. |
+| Effect | Sets the version associated with this staging-table contract. |
 
 [app/templates/step4_handoffs.html:180](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step4_handoffs.html#L180)
 
@@ -132,14 +128,15 @@ Record the version of this staging contract. Each matching row uses this control
 
 Optional · You fill this
 
+Name the canonical entity whose fields feed the staging table.
+
 Name the canonical entity whose fields feed the staging table. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
-| What to enter | Text |
+| What to enter | Name the canonical entity whose fields feed the staging table. |
 | Example | Account |
-| Effect | Writes data-handoffs/account-staging-table.sql and its mapping YAML. |
+| Effect | Associates the handoff with the named canonical entity. |
 
 [app/templates/step4_handoffs.html:184](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step4_handoffs.html#L184)
 
@@ -149,48 +146,52 @@ Name the canonical entity whose fields feed the staging table. Each matching row
 
 Required · You fill this
 
+Use the table identifier from the reviewed SQL.
+
 Use the table identifier from the reviewed SQL. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
-| What to enter | Text |
+| What to enter | Use the table identifier from the reviewed SQL. |
 | Example | account_staging |
-| Effect | Writes data-handoffs/account-staging-table.sql and its mapping YAML. |
+| Effect | Names the staging table that receives the mapped fields. |
 
 [app/templates/step4_handoffs.html:188](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step4_handoffs.html#L188)
 
 <a id="crud-data-handoffs--data-handoffs.manual-sql"></a>
 
-### 9. Manual DDL override (advanced)
+### 9. Manual DDL override · expand editor
 
-Optional · You fill this
+Action
+
+Expand the override to supply reviewed SQL, including constraints missing from the column editor.
 
 Open the SQL override to preserve the primary key in the sample DDL. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | disclosure |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| Studio label | Manual DDL override (advanced) |
+| What to do | Expand the override to supply reviewed SQL, including constraints missing from the column editor. |
+| Effect | Opens the editor for supplying reviewed SQL. |
 
 [app/templates/step4_handoffs.html:247](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step4_handoffs.html#L247)
 
 <a id="crud-data-handoffs--data-handoffs.sql"></a>
 
-### 10. Manual DDL override (advanced)
+### 10. Staging SQL · override text
 
 Optional · You fill this
+
+Paste the complete CREATE TABLE statement including its primary key.
 
 Paste the complete CREATE TABLE statement including its primary key. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
-| What to enter | Complete SQL CREATE TABLE statement |
+| Studio label | Manual DDL override (advanced) |
+| What to enter | Paste the complete CREATE TABLE statement including its primary key. |
 | Example | account-staging-table.sql |
-| Effect | Writes data-handoffs/account-staging-table.sql and its mapping YAML. |
+| Effect | Uses the supplied DDL, including its constraints, for the exported staging contract. |
 
 [app/templates/step4_handoffs.html:256](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step4_handoffs.html#L256)
 
@@ -198,16 +199,16 @@ Paste the complete CREATE TABLE statement including its primary key. Each matchi
 
 ### 11. + Add Mapping
 
-Optional · You fill this
+Action
+
+Insert a canonical-field to staging-column mapping row.
 
 Insert a canonical-field to staging-column mapping row. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Insert a canonical-field to staging-column mapping row. |
+| Effect | Adds a row for one canonical-field to staging-column mapping. |
 
 [app/templates/step4_handoffs.html:266](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step4_handoffs.html#L266)
 
@@ -217,14 +218,15 @@ Insert a canonical-field to staging-column mapping row. Each matching row uses t
 
 Optional · You fill this
 
+Choose the source using a qualified canonical field name.
+
 Choose the source using a qualified canonical field name. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
-| What to enter | Text |
+| What to enter | Choose the source using a qualified canonical field name. |
 | Example | Account.accountId |
-| Effect | Writes data-handoffs/account-staging-table.sql and its mapping YAML. |
+| Effect | Identifies the canonical value supplied to this staging column. |
 
 [app/templates/step4_handoffs.html:683](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step4_handoffs.html#L683)
 
@@ -234,14 +236,15 @@ Choose the source using a qualified canonical field name. Each matching row uses
 
 Optional · You fill this
 
+Enter the corresponding column from the reviewed SQL.
+
 Enter the corresponding column from the reviewed SQL. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
-| What to enter | Text |
+| What to enter | Enter the corresponding column from the reviewed SQL. |
 | Example | account_id |
-| Effect | Writes data-handoffs/account-staging-table.sql and its mapping YAML. |
+| Effect | Names the column that receives the selected canonical value. |
 
 [app/templates/step4_handoffs.html:684](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step4_handoffs.html#L684)
 
@@ -249,16 +252,14 @@ Enter the corresponding column from the reviewed SQL. Each matching row uses thi
 
 ### 14. Save
 
-Optional · You fill this
+Action
 
 Save changes to the focused handoff.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Writes data-handoffs/account-staging-table.sql and its mapping YAML. |
+| What to do | Save changes to the focused handoff. |
+| Effect | Stores changes to the focused handoff for the next export. |
 | Message and fix | The data handoff could not be saved. → Open the focused handoff, check the highlighted field and effective SQL, and save it again. |
 
 [app/templates/step4_handoffs.html:136](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step4_handoffs.html#L136) · [app/templates/step4_handoffs.html:1239](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step4_handoffs.html#L1239)
@@ -273,8 +274,8 @@ The table shows its primary key and all three canonical-to-column mappings.
 
 ## Related lab steps
 
-- [Lab 2 · step 4](lab-2.md#step-4)
-- [Lab 1 · step 8](lab-1.md#step-8)
+- [Lab 2 · Step 4](lab-2.md#step-4)
+- [Lab 1 · Step 8](lab-1.md#step-8)
 
 [Next screen · Step 5: Downstream Interfaces](crud-downstream-interfaces.md)
 

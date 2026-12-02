@@ -10,7 +10,7 @@ Finish the contract authoring steps for the chosen app type.
 
 ## Screen tour
 
-Studio main at fb7c49fe9376. Captured with guide anchors at 4ba50f3de87f.
+Screens from Studio after v5.0.0. In v5.0.0, only the brand panel looks different. [Tested setups](versions.md)
 
 ![Entity rule-set board, view 1](../assets/screens/crud-rules-mappings-board-1.webp)
 
@@ -20,22 +20,20 @@ Studio main at fb7c49fe9376. Captured with guide anchors at 4ba50f3de87f.
 
 ![Expanded legacy notes, view 1](../assets/screens/crud-rules-mappings-notes-1.webp)
 
-## Elements in tour order
+## Controls on this screen
 
 <a id="crud-rules-mappings--rules-mappings.rules-board"></a>
 
 ### 1. Rules triage board
 
-Optional · Studio fills this
+Display · Studio fills this
 
 Review the number and origin of rules for each entity.
 
 | Property | Details |
 | --- | --- |
-| Control | panel |
-| What to enter | Read the displayed value. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to read | Review the number and origin of rules for each entity. |
+| Effect | Summarizes the saved and derived rules for each entity. |
 
 [app/templates/step6_rules.html:85](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step6_rules.html#L85)
 
@@ -43,16 +41,16 @@ Review the number and origin of rules for each entity.
 
 ### 2. Edit
 
-Optional · You fill this
+Action
+
+Open the selected entity’s rule set.
 
 Open the selected entity’s rule set. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | link |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Open the selected entity’s rule set. |
+| Effect | Opens the chosen entity’s field-level rule editor. |
 
 [app/templates/step6_rules.html:34](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step6_rules.html#L34)
 
@@ -60,16 +58,16 @@ Open the selected entity’s rule set. Each matching row uses this control.
 
 ### 3. accountId
 
-Optional · Studio fills this
+Display · Studio fills this
+
+Inspect the rule rows grouped under each canonical field.
 
 Inspect the rule rows grouped under each canonical field. Each matching row uses this control.
 
 | Property | Details |
 | --- | --- |
-| Control | panel |
-| What to enter | Read the displayed value. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to read | Inspect the rule rows grouped under each canonical field. |
+| Effect | Shows the constraints attached to this field for review. |
 
 [app/templates/step6_rules.html:125](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step6_rules.html#L125)
 
@@ -77,16 +75,14 @@ Inspect the rule rows grouped under each canonical field. Each matching row uses
 
 ### 4. Save rule-set
 
-Optional · You fill this
+Action
 
 Persist the focused entity’s rules.
 
 | Property | Details |
 | --- | --- |
-| Control | button |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Writes reviewed rules under rules/ and retains optional project notes. |
+| What to do | Persist the focused entity’s rules. |
+| Effect | Stores the reviewed constraints for export under rules/. |
 | Message and fix | Rule-set was not saved. → Review the first rule blocker for this entity, correct its field or value and save again. |
 
 [app/templates/step6_rules.html:147](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step6_rules.html#L147) · [app/templates/step6_rules.html:1508](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step6_rules.html#L1508)
@@ -95,16 +91,14 @@ Persist the focused entity’s rules.
 
 ### 5. Legacy Notes
 
-Optional · You fill this
+Action
 
 Expand the optional notes for details that accompany the contract.
 
 | Property | Details |
 | --- | --- |
-| Control | disclosure |
-| What to enter | Activate this control. |
-| Example | — |
-| Effect | Inspect or navigate the current project. Viewing this control does not write a package. |
+| What to do | Expand the optional notes for details that accompany the contract. |
+| Effect | Opens the optional legacy notes editor. |
 
 [app/templates/step6_rules.html:150](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step6_rules.html#L150)
 
@@ -118,10 +112,9 @@ Enter contextual notes to preserve with the project.
 
 | Property | Details |
 | --- | --- |
-| Control | field |
-| What to enter | Text |
+| What to enter | Enter contextual notes to preserve with the project. |
 | Example | Synthetic review notes |
-| Effect | Writes legacy/<slug>-notes.md when a slug and notes are present. |
+| Effect | Includes the authored legacy notes in the export when a slug and notes are supplied. |
 | Message and fix | Legacy notes were not saved. → Check the note slug and retry saving the notes before leaving this step. |
 
 [app/templates/step6_rules.html:150](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step6_rules.html#L150) · [app/templates/step6_rules.html:1548](https://github.com/edgeforge-suite/EdgeForgeStudio/blob/4ba50f3de87fb80d55faeb805c5448b46f65908c/app/templates/step6_rules.html#L1548)
@@ -136,8 +129,8 @@ The saved rule set or shared notes reflect the decisions you reviewed.
 
 ## Related lab steps
 
-- [Lab 2 · step 6](lab-2.md#step-6)
-- [Lab 1 · step 8](lab-1.md#step-8)
+- [Lab 2 · Step 6](lab-2.md#step-6)
+- [Lab 1 · Step 8](lab-1.md#step-8)
 
 [Next screen · Step 7: Review Checkpoint](crud-review.md)
 

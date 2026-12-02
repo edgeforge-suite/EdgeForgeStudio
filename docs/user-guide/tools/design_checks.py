@@ -12,6 +12,7 @@ def check_layout(page, start, widths, contrast):
         for path in (
             "index.html",
             "lab-1.html#step-7",
+            "lab-2.html#step-1",
             "index.html#crud-project-setup",
             "index.html?q=output%20path#search",
         ):
@@ -27,8 +28,9 @@ def check_layout(page, start, widths, contrast):
                 assert not audit["errors"], (width, path, audit["errors"])
                 count += audit["checked"]
             if path.startswith("lab"):
-                assert page.locator(".step-inline input:visible").count() == 3
-                for n in range(6, 10):
+                lab1 = path.startswith("lab-1")
+                assert page.locator(".step-inline input:visible").count() == (3 if lab1 else 4)
+                for n in [6, 7, 8, 9, 11] if lab1 else range(1, 9):
                     step = page.locator(f"#step-{n}")
                     instructions = step.locator(".look-instructions li").count()
                     assert instructions > 0
@@ -59,9 +61,9 @@ def check_screen(page, start, width):
     card = page.locator('[data-element="crud-project-setup--project-setup.output"]')
     if width < 768:
         page.locator(".thumb-open:visible").click()
-        pin = page.locator('[data-return-pin="pin-project-setup-output"]')
+        pin = page.locator('[data-return-pin="pin-crud-project-setup--project-setup-output"]')
     else:
-        pin = page.locator("#pin-project-setup-output")
+        pin = page.locator("#pin-crud-project-setup--project-setup-output")
     for marker in page.locator(
         (".viewer-picture" if width < 768 else ".overview") + " .pin-box button:visible"
     ).all():
