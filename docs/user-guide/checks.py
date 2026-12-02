@@ -77,7 +77,7 @@ def citation(source):
 def validate(labs, catalog, hotspots, pages, status, citations):
     keys(catalog, "studio_revision screens")
     keys(hotspots, "studio_revision images")
-    keys(pages, "paths differences untoured docs a11y privacy kafka")
+    keys(pages, "paths differences untoured docs a11y privacy kafka lab_cards")
     keys(status, "runs pending studio_main capture_revision engine_docs capture guide_qa")
     keys(
         status["capture"],
@@ -94,13 +94,30 @@ def validate(labs, catalog, hotspots, pages, status, citations):
             ),
             f"Invalid rows in {key}",
         )
+    require(set(pages["lab_cards"]) == set(labs), "Lab descriptions mismatch")
+    for card in pages["lab_cards"].values():
+        keys(card, "stages learn before")
+        require(
+            card["before"]
+            and all(
+                len(card[k]) == 3 and all(isinstance(s, str) and s.strip() for s in card[k])
+                for k in ("stages", "learn")
+            ),
+            "Incomplete lab description",
+        )
     for row in status["runs"]:
         keys(
             row,
-            "lab date platform architecture python jdk maven browser studio engine profile result actions calls",
+            "lab date platform architecture python jdk maven browser studio engine profile result actions calls credit guide_revision guide_basis",
         )
         require(
             row["lab"] in labs
+            and row["credit"]
+            and row["guide_basis"]
+            and (
+                row["guide_revision"] is None
+                or re.fullmatch(r"[0-9a-f]{40}", row["guide_revision"])
+            )
             and all(re.fullmatch(r"[0-9a-f]{40}", row[k]) for k in ("studio", "engine")),
             "Invalid lab run",
         )
@@ -189,7 +206,13 @@ def validate(labs, catalog, hotspots, pages, status, citations):
             require(a in expected, f"Unknown anchor: {a}")
             ids.append(a)
             used.add(a)
-            keys(element["enter"], "format example required author")
+            keys(element["enter"], "format example required author", "required_in_labs")
+            if "required_in_labs" in element["enter"]:
+                require(
+                    element["enter"]["required_in_labs"] in ([1], [2], [1, 2])
+                    and not element["enter"]["required"],
+                    "Invalid lab requirement",
+                )
             require(
                 isinstance(element["enter"]["required"], bool)
                 and element["enter"]["author"] in ("studio", "user"),
@@ -322,7 +345,7 @@ class ParityParser(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if "data-tpl" in attrs:
-            self.commands.append(attrs["data-tpl"])
+            self.commands.append((attrs["id"], attrs["data-tpl"]))
         if tag == "li" and "data-step" in attrs:
             self.names.append("step-" + attrs["data-step"])
         if tag == "details" and "data-element" in attrs:
@@ -364,12 +387,14 @@ def parity(outputs, labs, screens):
         doc = ParityParser()
         doc.feed(outputs[key + ".html"])
         md = outputs["md/" + key + ".md"]
-        commands = [x for step in lab["steps"] for x in step["commands"]]
+        commands = [
+            (f"cmd-{n}-{i}", "\n".join(c["lines"]))
+            for n, step in enumerate(lab["steps"], 1)
+            for i, c in enumerate(step["commands"])
+        ]
+        require(sorted(doc.commands) == sorted(commands), f"HTML command parity: {key}")
         require(
-            doc.commands == ["\n".join(c["lines"]) for c in commands], f"HTML command parity: {key}"
-        )
-        require(
-            re.findall(r"```(?:sh|text)\n(.*?)\n```", md, re.S) == doc.commands,
+            re.findall(r"```(?:sh|text)\n(.*?)\n```", md, re.S) == [c for _, c in commands],
             f"Markdown command parity: {key}",
         )
         require(doc.names == re.findall(r'<a id="(step-\d+)"></a>', md), f"Step parity: {key}")

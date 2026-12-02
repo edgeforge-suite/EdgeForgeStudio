@@ -113,9 +113,9 @@ def labs(page, start, http):
         work.press("Enter")
         expect(button).to_have_attribute("aria-pressed", "false")
         expect(page.locator(".cleared:visible").last).to_contain_text("note")
-        first = page.locator(".btn-else").first
+        first = page.locator(".step-details summary").first
         first.press("Enter")
-        expect(first).to_have_attribute("aria-expanded", "true")
+        expect(page.locator(".step-details").first).to_have_attribute("open", "")
         copy = page.locator("button.copy").first
         copy.click()
         if http:

@@ -4,23 +4,45 @@
 
 Python 3.11 · JDK 17 · Maven 3.9+ · macOS or Linux
 
-Contracts in → Reviewed package → Generated Spring Boot app.
+## Studio in seven steps
 
-[Bring your contracts](md/crud-upstream-ingest.md) — Upload or link an OpenAPI spec to classify its entities and operations.
+Step 2. [Bring your contracts](md/crud-upstream-ingest.md) — Find the entities and operations in your OpenAPI contract.
 
-[Shape the model](md/crud-entity-model.md) — Choose the entity, its persistence identity and the operations you expose.
+Step 3. [Shape the model](md/crud-entity-model.md) — Choose which records the app stores and how to identify them.
 
-[Hand off to staging](md/crud-data-handoffs.md) — Describe staging tables with DDL and map entity fields to their columns.
+Step 4. [Hand off to staging](md/crud-data-handoffs.md) — Connect Account fields to staging table columns.
 
-[Map downstream contracts](md/crud-downstream-interfaces.md) — Map fixed-width, CSV, XML/XSD and SOAP layouts field by field.
+Step 5. [Map downstream contracts](md/crud-downstream-interfaces.md) — Map each field to the layout its recipient expects.
 
-[Declare the rules](md/crud-rules-mappings.md) — Review and edit contract-derived lengths, allowed values and required fields.
+Step 6. [Declare the rules](md/crud-rules-mappings.md) — Check required fields, lengths and allowed values.
 
-[Review every decision](md/crud-review.md) — Inspect completeness, decision history and a manifest diff before export.
+Step 7. [Review every decision](md/crud-review.md) — Catch missing decisions before you export.
 
-[Generate and run](md/crud-export-build-run.md) — Generate a standalone Spring Boot project with the Engine. Build and run it locally.
+Step 8. [Generate and run](md/crud-export-build-run.md) — Build and start the standalone app locally.
 
-[What you’ll have at the end: the running address](assets/screens/crud-export-build-run-running-1.webp)
+## Studio in 60 seconds
+
+Bring contracts and a sample record. Review fields, mappings and rules. The Engine generates a standalone Spring Boot app. You add the business logic.
+
+### Glossary
+
+**Contract** — A file that describes the requests, responses or records another system expects.
+
+**Entity** — A type of record your app works with, such as an Account.
+
+**Persistence identity** — The field used to identify a stored record, such as accountId.
+
+**Operation** — One action in a contract, such as creating an account or reading its balance.
+
+**Data handoff** — A description of how entity fields map to columns in a staging table.
+
+**Downstream interface** — The file or service that receives data from your app, together with its expected layout.
+
+**Rule** — A check on a value, such as a required field or an allowed account status.
+
+**Package / manifest** — The package holds the decisions you export. Its manifest lists what the Engine needs to validate and generate the app.
+
+[Compare the two labs](md/labs.md)
 
 ## Already in Studio? Find a control
 
@@ -41,4 +63,4 @@ Contracts in → Reviewed package → Generated Spring Boot app.
 - [Engine glossary](https://github.com/edgeforge-suite/EdgeForge/blob/f4f30081eec421552634b86e63ebabaa1d021ab1/docs/glossary.md)
 - [Engine quickstart](https://github.com/edgeforge-suite/EdgeForge/blob/f4f30081eec421552634b86e63ebabaa1d021ab1/docs/quickstart.md)
 
-[Accessibility notes and test status](md/versions.md)
+[Tested setups and accessibility](md/versions.md)

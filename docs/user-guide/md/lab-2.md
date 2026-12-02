@@ -1,6 +1,6 @@
 # Build the Account project yourself
 
-[Guide home](../README.md) · [Run records](versions.md)
+[Guide home](../README.md) · [Tested setups](versions.md)
 
 Author a CRUD project from the Account contract files and compare its generated behavior with the saved sample.
 

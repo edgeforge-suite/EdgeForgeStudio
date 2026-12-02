@@ -12,7 +12,7 @@
       "Two terminals and one browser session. The in-memory H2 profile needs no separate database service.",
       "Paste each command box whole. A box marked **stops at the first failure** runs as one command, so a failed line can't leave the rest running in the wrong folder."
     ],
-    "tested": "See Versions and test status for the exact revisions and observed results.",
+    "tested": "See Tested setups for the exact revisions and observed results.",
     "learned": "You opened a saved Studio project, used the Engine to generate an H2 application, and checked it with create and read requests.",
     "sources": [
       {

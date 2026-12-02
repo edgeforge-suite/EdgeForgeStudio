@@ -1,6 +1,6 @@
 # Run the Account sample
 
-[Guide home](../README.md) · [Run records](versions.md)
+[Guide home](../README.md) · [Tested setups](versions.md)
 
 Get a generated app running on your machine, then create and read an account through it.
 

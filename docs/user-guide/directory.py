@@ -81,9 +81,9 @@ def screens_index(screens, images, pages):
                 else ""
             )
             cards.append(
-                f'<a class="screen-card" href="#{views.slug(key)}">'
+                '<article class="screen-card">'
                 + preview(first_img(images, key)["file"], title)
-                + f'<div class="card-pad"><p class="overline">Step {n} · {len(s["tour"])} controls</p><h3>{escape(title)} <span>→</span></h3><p>{escape(s["purpose"])}</p>{badge}</div></a>'
+                + f'<div class="card-pad"><p class="overline">Step {n}</p><h3><a href="#{views.slug(key)}">{escape(title)} <span>→</span></a></h3><p>{escape(s["purpose"])}</p>{badge}</div></article>'
             )
         out.append(
             f'<section id="screens-{group}" data-screen-group="{group}"'
@@ -113,20 +113,14 @@ def screen_navigation(key, screens):
     if group in ("passthrough-router", "kafka-integration"):
         entries.insert(0, ("crud/project-setup", screens["crud/project-setup"]))
     links = []
-    options = []
     for k, s in entries:
-        title = s["title"]
-        if k.endswith("kafka-transform-mappings"):
-            title = "Step 4: Transform Mappings"
+        title = (
+            "Step 4: Transform Mappings" if k.endswith("kafka-transform-mappings") else s["title"]
+        )
         links.append(
             f'<a href="#{views.slug(k)}"'
             + (' aria-current="step"' if k == key else "")
             + f">{escape(title)}</a>"
-        )
-        options.append(
-            f'<option value="{views.slug(k)}"'
-            + (" selected" if k == key else "")
-            + f">{escape(title)}</option>"
         )
     idx = [k for k, s in entries].index(key)
     prev = entries[idx - 1][0] if idx else None
@@ -143,37 +137,50 @@ def screen_navigation(key, screens):
         )
         + "</nav>"
     )
-    rail = (
-        '<aside class="screen-side"><strong>Studio screens</strong>'
+    menu = (
+        f'<details class="screen-menu"><summary>Studio screens · {SHORT[group]}</summary>'
         + group_switch(group, True)
-        + f'<nav aria-label="{SHORT[group]} steps">{"".join(links)}</nav></aside>'
+        + f'<nav aria-label="{SHORT[group]} steps">{"".join(links)}</nav></details>'
     )
-    mobile = f'<label class="screen-jump">Studio screens · {SHORT[group]}<select aria-label="Jump to Studio screen">{"".join(options)}</select></label>'
-    return rail, mobile, pager
+    return menu, pager
 
 
-def labs_index(labs, art):
+def labs_index(labs, descriptions, html):
     cards = []
     for key, lab in labs.items():
         number = lab["lab"]["number"]
-        title = lab["lab"]["title"]
-        goal = lab["lab"]["goal"]
-        file, anchor = (
-            ("crud-export-build-run-running-1.webp", "export-build-run.address")
-            if number == 1
-            else ("crud-upstream-ingest-before-1.webp", "upstream-ingest.classify")
-        )
-        controls = (
-            [(1, anchor)] if number == 1 else [(1, "upstream-ingest.source-file"), (2, anchor)]
-        )
-        shot = art.crop(file, controls, compact=True, badges=False)
+        content = descriptions[key]
+        stages, skills, prereq = content["stages"], content["learn"], content["before"]
+        if not html:
+            cards.extend(
+                [
+                    views.heading(f"Lab {number} · {lab['lab']['title']}", 2, False),
+                    " → ".join(stages),
+                    f"{len(lab['steps'])} steps",
+                    "**You’ll learn**",
+                    views.bullet(skills, False),
+                    "**Before you start** " + prereq,
+                    views.mdlink(f"Start Lab {number} →", key + ".md"),
+                ]
+            )
+            continue
+        diagram = '<span aria-hidden="true">→</span>'.join(f"<b>{escape(s)}</b>" for s in stages)
         cards.append(
-            f'<article class="lab-card"><div class="lab-preview">{shot}</div><div class="card-pad"><div class="meta"><span class="overline">Lab {number} · {len(lab["steps"])} steps</span><a class="badge-pass" href="#versions">Tested by the maintainers</a></div><h2>{escape(title)}</h2><p>{escape(goal)}</p><p class="requirements">{("Python 3.11 · JDK 17 · Maven 3.9+" if number == 1 else "Lab 1 setup · Account contracts · JDK 17")}</p><a class="primary-btn" href="{key}.html">Start Lab {number} →</a></div></article>'
+            f'<article class="lab-card"><div class="lab-flow flow-{number}">{diagram}</div>'
+            f'<div class="card-pad"><span class="overline">Lab {number} · {len(lab["steps"])} steps</span>'
+            f"<h2>{escape(lab['lab']['title'])}</h2><h3>You’ll learn</h3>"
+            + views.bullet(list(skills), True)
+            + f'<p class="requirements"><strong>Before you start</strong><br>{escape(prereq)}</p>'
+            f'<a class="primary-btn" href="{key}.html">Start Lab {number} →</a></div></article>'
+        )
+    if not html:
+        return "\n\n".join(
+            [*cards, "[Tested setups](versions.md) · [Browse the Studio screens](screens.md)"]
         )
     return (
-        '<div class="lab-cards">'
-        + "".join(cards)
-        + '</div><p class="cross-link">Need a specific control? <a href="#screens">Browse the Studio screens →</a></p>'
+        '<div class="lab-cards">' + "".join(cards) + '</div><p class="cross-link">'
+        '<a href="#versions">Tested by the maintainers</a> · Need a specific control? '
+        '<a href="#screens">Browse the Studio screens →</a></p>'
     )
 
 
@@ -298,55 +305,100 @@ def platform_name(value):
     return name + (" in Docker" if ", Docker," in value else "")
 
 
-def tested(status, pages):
-    intro = (
-        '<p class="evidence-note">These are runs recorded by the EdgeForge maintainers on '
-        + escape(friendly_date(status["runs"][0]["date"]))
-        + ". The guide reads test-status.json when it is built. Running a lab yourself does not update these results. Your notes are separate and stay in your browser.</p>"
-    )
-    cards = []
-    for rec in status["runs"]:
-        platform = platform_name(rec["platform"])
-        num = rec["lab"].split("-")[1]
-        rows = [
-            ("Platform", rec["platform"]),
-            ("Architecture", rec["architecture"]),
-            ("Python", rec["python"]),
-            ("JDK", rec["jdk"]),
-            ("Maven", rec["maven"]),
-            ("Browser", rec["browser"]),
-            ("Profile", rec["profile"]),
-        ]
-        details = "".join(f"<dt>{k}</dt><dd>{escape(v)}</dd>" for k, v in rows)
-        calls = "".join(
-            f"<li>{label} <strong>{code}</strong></li>"
-            for label, (_, _, code) in zip(("Create", "Read", "Missing"), rec["calls"], strict=True)
+def tested(status, pages, pointers, html):
+    runs = status["runs"]
+    # Different versions on the same OS are distinct setups in the matrix.
+    tools = {
+        "Architecture": "architecture",
+        "Python": "python",
+        "JDK": "jdk",
+        "Maven": "maven",
+        "Browser": "browser",
+        "Profile": "profile",
+    }
+    groups = {}
+    for run in runs:
+        signature = tuple(run[k] for k in ("credit", "platform", *tools.values()))
+        groups.setdefault(signature, []).append(run)
+    setups = list(groups.values())
+    names = [platform_name(group[0]["platform"]) for group in setups]
+    clean = escape if html else str
+    matrix = []
+    for name, group in zip(names, setups, strict=True):
+        credit = group[0]["credit"]
+        cells = [clean(name) + ("<br>" if html else " · ") + clean(credit)]
+        for lab in ("lab-1", "lab-2"):
+            observations = [
+                clean(r["result"] + " · " + friendly_date(r["date"]))
+                for r in group
+                if r["lab"] == lab
+            ]
+            cells.append(("<br>" if html else ", ").join(observations) or "No run recorded")
+        matrix.append(cells)
+    parts = [
+        views.paragraph(
+            "These results come from recorded runs. Running a lab yourself does not change them. Your notes stay in your browser.",
+            html,
+        ),
+        views.heading("Recorded runs", 2, html),
+        views.table(["Setup", "Lab 1", "Lab 2"], matrix, html),
+        views.heading("Tool versions", 2, html),
+        views.table(
+            ["Tool", *names],
+            [[label, *[clean(group[0][k]) for group in setups]] for label, k in tools.items()],
+            html,
+        ),
+    ]
+
+    def disclosure(title, body):
+        return (
+            f'<details class="evidence-note"><summary>{escape(title)}</summary>{body}</details>'
+            if html
+            else "## " + title + "\n\n" + body
         )
-        stop = (
-            "<li>Stop <strong>✓</strong></li>"
-            if any("stop" in a.lower() for a in rec["actions"])
-            else ""
-        )
-        cards.append(
-            f'<article class="run-card"><div class="meta"><span class="overline">Lab {num} · {friendly_date(rec["date"])}</span><span class="badge-pass">✓ {escape(rec["result"])}</span></div><h2>{escape(platform)}</h2><ul class="http-results">{calls}{stop}</ul><dl>{details}</dl><details><summary>Exact revisions and run evidence</summary><p>Studio <code>{rec["studio"]}</code><br>Engine <code>{rec["engine"]}</code></p>'
-            + views.bullet([escape(a) for a in rec["actions"]], True)
-            + views.table(
-                ["Method", "Path", "HTTP"],
-                [[escape(m), escape(p), str(c)] for m, p, c in rec["calls"]],
-                True,
+
+    evidence = []
+    for group in setups:
+        for r in group:
+            evidence.append(
+                views.heading(f"{platform_name(r['platform'])} · Lab {r['lab'][-1]}", 3, html)
             )
-            + "</details></article>"
-        )
-    extra = "".join(views.browser_evidence(status, True))
-    return (
-        intro
-        + '<div class="run-grid">'
-        + "".join(cards)
-        + "</div><h2>Still to test</h2>"
-        + views.bullet(status["pending"], True)
-        + "<p>"
-        + escape(pages["a11y"])
-        + '</p><details class="evidence-note"><summary>Screen revisions and browser checks</summary>'
-        + extra
-        + "</details>"
+            revision = r["guide_revision"] or "Pre-publication walkthrough"
+            evidence.append(
+                views.paragraph(f"Guide revision: {revision}. {r['guide_basis']}", html)
+            )
+            evidence.append(views.paragraph(f"Studio {r['studio']} · Engine {r['engine']}", html))
+            evidence.append(
+                views.table(
+                    ["Method", "Path", "HTTP"],
+                    [[clean(m), clean(p), str(c)] for m, p, c in r["calls"]],
+                    html,
+                )
+            )
+            evidence.append(views.bullet([clean(a) for a in r["actions"]], html))
+    parts.extend(
+        [
+            disclosure("Exact revisions, HTTP results and Stop", "\n\n".join(evidence)),
+            views.heading("Still to test", 2, html),
+            views.bullet(status["pending"], html),
+            views.paragraph(pages["a11y"], html),
+            disclosure(
+                "Screen revisions and browser checks",
+                "\n\n".join(views.browser_evidence(status, html)),
+            ),
+        ]
     )
+    link = views.link if html else views.mdlink
+    parts.append(
+        disclosure(
+            "Sources for the seven tour pointers",
+            views.bullet(
+                [
+                    link(p["title"], views.doc_url(p["source"], status["capture_revision"]))
+                    for p in pointers
+                ],
+                html,
+            ),
+        )
+    )
+    return "\n\n".join(parts)

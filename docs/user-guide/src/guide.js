@@ -205,8 +205,8 @@
   // ---- steps, checkpoints and progress
   var steps = $$('.step');
   function stepParts(li) {
-    return { n: li.getAttribute('data-step'), seen: li.querySelector('.btn-seen'), other: li.querySelector('.btn-else'),
-      panel: li.querySelector('.ifnot'), badge: li.querySelector('.seen-badge'), cleared: li.querySelector('.cleared'),
+    return { n: li.getAttribute('data-step'), seen: li.querySelector('.btn-seen'),
+      badge: li.querySelector('.seen-badge'), cleared: li.querySelector('.cleared'),
       title: li.querySelector('h3') };
   }
   function paintStep(li) {
@@ -225,7 +225,7 @@
     if(progress)progress.value=n;
     progText.textContent = 'Your notes: ' + n + ' of ' + NSTEPS + ' steps marked as seen. Not verified: the guide can\'t see your machine.';
     var next = steps.filter(function (li) { return !state.marks[li.getAttribute('data-step')]; })[0];
-    resume.hidden = !next;
+    resume.hidden = !n || !next;
     if (next) { resume.href = '#' + next.id; resume.textContent = 'Resume at step ' + next.getAttribute('data-step'); }
   }
   function goToStep(li) {
@@ -236,16 +236,10 @@
   steps.forEach(function (li) {
     var p = stepParts(li);
     li.querySelector('.check').hidden = false;
-    p.panel.hidden = true;
     p.seen.addEventListener('click', function () {
       if (state.marks[p.n]) { delete state.marks[p.n]; announce('Step ' + p.n + ': your note removed.'); }
       else { state.marks[p.n] = true; p.cleared.hidden = true; announce('Step ' + p.n + ' marked as seen. This is your own note, not a verified result.'); }
       persist(); paintStep(li); paintProgress();
-    });
-    p.other.addEventListener('click', function () {
-      var open = p.panel.hidden;
-      p.panel.hidden = !open;
-      p.other.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     paintStep(li);
   });
@@ -384,6 +378,5 @@
     announce('Cleared your values and notes.');
   });
 
-  doc.querySelector('.progress').hidden = false;
   showStore(); fillAll(); paintProgress();
 })();

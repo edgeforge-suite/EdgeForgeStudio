@@ -38,8 +38,11 @@ def document(title, body, entries, marker_css, config=None):
 
     style = re.sub(r'url\("(fonts/[^"]+)"\)', font, (src / "guide.css").read_text())
     style += (src / "reference.css").read_text() + "\n" + "\n".join(marker_css)
-    scripts = [(src / "navigation.js").read_text()]
-    data = {"search-index": json_html(entries)}
+    scripts = [(src / "navigation.js").read_text(), (src / "glossary.js").read_text()]
+    data = {
+        "search-index": json_html(entries),
+        "guide-glossary": json_html(checks.load("content/glossary.json")),
+    }
     style += (src / "suite.css").read_text() + (src / "directories.css").read_text()
     if config is not None:
         scripts.append((src / "guide.js").read_text())
@@ -72,6 +75,7 @@ def document(title, body, entries, marker_css, config=None):
 
 
 def lab_status(lab, runs):
+    runs = [run for run in runs if run["credit"] == "EdgeForge maintainers"]
     passed = []
     for run in runs:
         if run["lab"] != lab or run["result"].lower() != "passed":
@@ -109,7 +113,7 @@ def lab_md(key, lab, pages, citations, status, screens, looks, art):
     info = lab["lab"]
     text = [
         "# " + info["title"],
-        "[Guide home](../README.md) · [Run records](versions.md)",
+        "[Guide home](../README.md) · [Tested setups](versions.md)",
         info["goal"],
         "## Before you start",
         v.bullet(info["before"], False),
@@ -204,13 +208,39 @@ def build():
     looks = checks.load("content/look-for.json")
     checks.validate_figures(looks, labs, images)
 
+    glossary = checks.load("content/glossary.json")
+    forms = set()
+    for term in glossary:
+        checks.keys(term, "label forms definition")
+        checks.require(
+            isinstance(term["label"], str)
+            and term["label"].strip()
+            and isinstance(term["definition"], str)
+            and term["definition"].strip()
+            and isinstance(term["forms"], list)
+            and term["forms"],
+            "Empty glossary entry",
+        )
+        for form in term["forms"]:
+            checks.require(
+                isinstance(form, str)
+                and re.fullmatch("[a-z]+(?: [a-z]+)*", form)
+                and form not in forms,
+                "Invalid or duplicate glossary form",
+            )
+            forms.add(form)
     pointers = checks.load("content/showcase.json")
     checks.require(
         [p["screen"] for p in pointers] == list(k for k in screens if k.startswith("crud/"))[1:],
         "Showcase step order",
     )
     for pointer in pointers:
-        checks.keys(pointer, "screen title description source")
+        checks.keys(pointer, "screen title description source file anchor")
+        checks.require(
+            art.images[pointer["file"]]["screen"] == pointer["screen"]
+            and pointer["anchor"] in art.images[pointer["file"]]["boxes"],
+            "Tour preview capture mismatch",
+        )
         checks.citation(pointer["source"])
 
     def add_entry(label, text, url, group="Screens & controls"):
@@ -241,7 +271,7 @@ def build():
     add_page(
         "home",
         "From reviewed contracts to a running Spring Boot app.",
-        shell.home(pages, art, docs(True), pointers, status["capture_revision"]),
+        shell.home(pages, art, docs(True), pointers, glossary),
         None,
         True,
     )
@@ -249,12 +279,19 @@ def build():
         "# From reviewed contracts to a running Spring Boot app.",
         "[Start Lab 1: run the sample →](md/lab-1.md)",
         "Python 3.11 · JDK 17 · Maven 3.9+ · macOS or Linux",
-        "Contracts in → Reviewed package → Generated Spring Boot app.",
+        "## Studio in seven steps",
         *[
-            v.mdlink(p["title"], "md/" + v.slug(p["screen"]) + ".md") + " — " + p["description"]
-            for p in pointers
+            f"Step {n}. "
+            + v.mdlink(p["title"], "md/" + v.slug(p["screen"]) + ".md")
+            + " — "
+            + p["description"]
+            for n, p in enumerate(pointers, 2)
         ],
-        "[What you’ll have at the end: the running address](assets/screens/crud-export-build-run-running-1.webp)",
+        "## Studio in 60 seconds",
+        "Bring contracts and a sample record. Review fields, mappings and rules. The Engine generates a standalone Spring Boot app. You add the business logic.",
+        "### Glossary",
+        *[f"**{t['label']}** — {t['definition']}" for t in glossary],
+        "[Compare the two labs](md/labs.md)",
         "## Already in Studio? Find a control",
         "[Find a control in the interactive guide](index.html#search)",
     ]
@@ -266,7 +303,7 @@ def build():
         [
             "## Related documents",
             docs(False),
-            "[Accessibility notes and test status](md/versions.md)",
+            "[Tested setups and accessibility](md/versions.md)",
         ]
     )
     out["README.md"] = "\n\n".join(mdhome) + "\n"
@@ -314,7 +351,12 @@ def build():
         directory.screens_index(screens, images, pages),
         screen_list(False),
     )
-    add_page("labs", "Labs", directory.labs_index(labs, art), None)
+    add_page(
+        "labs",
+        "Labs",
+        directory.labs_index(labs, pages["lab_cards"], True),
+        directory.labs_index(labs, pages["lab_cards"], False),
+    )
     for k, s in screens.items():
         args = (k, s, pages, status, images, screens, css)
         tour = k in ("crud/project-setup", "crud/entity-model")
@@ -322,15 +364,14 @@ def build():
         parent = [("Studio screens", "#screens")]
         if group in directory.GROUPS:
             parent.append((directory.GROUPS[group], "#screens-" + group))
-        rail, mobile, pager = directory.screen_navigation(k, screens)
+        menu, pager = directory.screen_navigation(k, screens)
         body = art.tour(k, s, status, pages) if tour else v.screen(*args, True)
         header = directory.heading(s["title"], s["purpose"], parent)
         rendered = (
-            mobile
-            + '<div class="screen-layout">'
-            + rail
+            '<div class="screen-layout">'
             + '<div class="screen-main"><a hidden class="lab-return"></a>'
             + header
+            + menu
             + body
             + pager
             + "</div></div>"
@@ -352,8 +393,8 @@ def build():
     add_page(
         "versions",
         "Tested setups",
-        directory.tested(status, pages),
-        v.versions(status, pages, False),
+        directory.tested(status, pages, pointers, True),
+        directory.tested(status, pages, pointers, False),
     )
     add_page(
         "captures",

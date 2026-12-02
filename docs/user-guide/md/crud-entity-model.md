@@ -48,7 +48,7 @@ Include the canonical entity used by the selected operation. Each matching row u
 
 ### 2. Persistence identity
 
-Optional · You fill this
+Optional in Studio · required in Lab 2 · You fill this
 
 In a fresh project, save the entity and operation selection, reopen Entity Model and choose the field. The Account labs use accountId to look up persisted records.
 

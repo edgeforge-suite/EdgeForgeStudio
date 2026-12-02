@@ -8,25 +8,36 @@ def exercise(page, start, widths, audit):
     for width in widths:
         page.set_viewport_size({"width": width, "height": 900 if width > 767 else 844})
         page.goto(start + "index.html")
-        expect(page.locator("#home .show-chip")).to_have_count(7)
-        for link in page.locator("#home .show-chip").all():
-            dest = link.get_attribute("href")
-            assert page.locator(dest).count() == 1
-        for sel in (
-            ".hero-intro h1",
-            ".hero-actions .primary-btn",
-            *(
-                (".hero-actions .secondary-btn", ".show-browser", ".chip-7")
-                if width == 1440
-                else ()
-            ),
-        ):
-            box = page.locator(sel).bounding_box()
-            assert 0 <= box["y"] and box["y"] + box["height"] <= page.viewport_size["height"], (
-                width,
-                sel,
-                box,
-            )
+        cards = page.locator("#home .seven li")
+        expect(cards).to_have_count(7)
+        expect(page.locator(".quiet-hero a")).to_have_count(2)
+        expect(page.locator(".quiet-hero img")).to_have_count(1)
+        assert not page.locator(".quiet-hero svg, .quiet-hero .show-dot").count()
+        for n, card in enumerate(cards.all(), 2):
+            expect(card.locator(".overline")).to_have_text(f"Step {n}")
+            expect(card.locator("img")).to_be_visible()
+            assert card.locator("img").evaluate("im=>im.width / im.naturalWidth >= 0.42")
+            assert page.locator(card.locator("a").get_attribute("href")).count() == 1
+        if width in (390, 1440):
+            for sel in (".home-intro h1", ".hero-actions", ".prereq", ".studio-overview"):
+                box = page.locator(sel).bounding_box()
+                assert 0 <= box["y"] and box["y"] + box["height"] <= page.viewport_size["height"], (
+                    width,
+                    sel,
+                    box,
+                )
+            assert page.locator(".seven").bounding_box()["y"] >= page.viewport_size["height"]
+        term = page.locator("#home h1 .term")
+        term.press("Enter")
+        expect(page.locator("#term-definition")).to_be_visible()
+        expect(page.locator("#term-definition")).to_contain_text("requests")
+        term.press("Escape")
+        expect(page.locator("#term-definition")).to_be_hidden()
+        expect(term).to_be_focused()
+        term.click()
+        expect(page.locator("#term-definition")).to_be_visible()
+        term.click()
+        expect(page.locator("#term-definition")).to_be_hidden()
         assert page.locator(".suite-head [aria-current=page]").count() == 0
         for key, section in [
             ("labs", "labs"),
@@ -53,6 +64,23 @@ def exercise(page, start, widths, audit):
                 result = page.evaluate(audit)
                 assert not result["errors"], (width, key, result["errors"][:8])
                 checked += result["checked"]
+        page.goto(start + "index.html#labs")
+        lab_cards = page.locator(".lab-card")
+        for card in lab_cards.all():
+            expect(card.locator("li")).to_have_count(3)
+            expect(card.locator(".lab-flow b")).to_have_count(3)
+        if width >= 768:
+            a, b = [c.bounding_box() for c in lab_cards.all()]
+            assert abs(a["height"] - b["height"]) < 1
+            y = [link.bounding_box()["y"] for link in lab_cards.locator(".primary-btn").all()]
+            assert abs(y[0] - y[1]) < 1
+        if width == 1440:
+            for anchor in ("crud-project-setup", "crud-entity-model"):
+                page.goto(start + "index.html#" + anchor)
+                panel = page.locator("#" + anchor)
+                shot = panel.locator(".overview:visible").first.bounding_box()
+                assert shot["width"] >= 0.6 * panel.bounding_box()["width"]
+                assert not panel.locator(".screen-menu").evaluate("d=>d.open")
         page.goto(start + "index.html#screens")
         for group in ("passthrough-router", "kafka-integration", "crud"):
             page.locator(f'[data-switch="{group}"]').click()
@@ -72,12 +100,31 @@ def exercise(page, start, widths, audit):
         assert hits.count() == 1
         expect(hits.first).to_contain_text("your Studio port")
         page.goto(start + "index.html#versions")
-        expect(page.locator(".run-card")).to_have_count(4)
-        for card in page.locator(".run-card").all():
-            for phrase in ("JDK", "201", "200", "404", "Stop"):
-                expect(card).to_contain_text(phrase)
+        matrix = page.locator("#versions table").nth(0)
+        expect(matrix.locator("tbody tr")).to_have_count(3)
+        expect(matrix).to_contain_text("Independent review run (Claude QA)")
+        expect(matrix).to_contain_text("No run recorded")
+        expect(page.locator("#versions table").nth(1)).to_contain_text("JDK")
+        evidence = page.locator("#versions details").first
+        evidence.locator("summary").click()
+        for phrase in ("201", "200", "404", "Stop", "Guide revision"):
+            expect(evidence).to_contain_text(phrase)
+        counts = []
         for lab in (1, 2):
             page.goto(start + f"lab-{lab}.html")
+            counts.append(
+                page.evaluate("""() => [...document.querySelectorAll(
+                'a[href],button,input:not([type=hidden]),select,textarea,summary,[tabindex="0"]'
+            )].filter(e=>e.checkVisibility() && !e.disabled).length""")
+            )
+            assert counts[-1] <= counts[0] <= 107, (width, counts)
+            first_mark = page.locator("#step-1 .btn-seen")
+            first_mark.click()
+            expect(page.locator(".lab-context .resume")).to_have_text("Resume at step 2")
+            first_mark.click()
+            expect(page.locator(".lab-context .resume")).to_be_hidden()
+            expect(page.locator(".step-details")).to_have_count(11 if lab == 1 else 8)
+            assert page.locator(".step-ordinal").all_text_contents().count("In Studio") >= 4
             title = page.locator("#lab-title").inner_text()
             expect(page.locator(".lab-side>strong")).to_contain_text(title)
             steps = page.locator("[data-step]").all()

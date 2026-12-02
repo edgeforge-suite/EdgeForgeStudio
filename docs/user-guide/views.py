@@ -76,6 +76,14 @@ def screen_url(key, html):
     return "#" + slug(key) if html else slug(key) + ".md"
 
 
+def requirement(entry):
+    labs = entry.get("required_in_labs", [])
+    if labs:
+        suffix = "Labs " if len(labs) > 1 else "Lab "
+        return "Optional in Studio · required in " + suffix + " and ".join(map(str, labs))
+    return "Required" if entry["required"] else "Optional"
+
+
 def element_card(key, e, n, revision, html):
     eid = slug(key) + "--" + e["id"]
     entry, when = e["enter"], e["when"]
@@ -88,7 +96,7 @@ def element_card(key, e, n, revision, html):
         condition.append("Knowledge Assist " + when["ka"])
     condition.extend(when["flags"])
     badges = [
-        "Required" if entry["required"] else "Optional",
+        requirement(entry),
         "You fill this" if entry["author"] == "user" else "Studio fills this",
     ]
     rows = [
@@ -301,46 +309,6 @@ def troubleshoot(labs, screens, html):
                 ]
             )
     return "\n\n".join(chunks)
-
-
-def versions(status, pages, html):
-    parts = []
-    for run in status["runs"]:
-        parts += [
-            heading(run["lab"].replace("-", " ").title() + " · " + run["result"], 2, html),
-            table(
-                ["Tested", "Value"],
-                [
-                    [("JDK" if k == "jdk" else k.title()), run[k]]
-                    for k in (
-                        "date",
-                        "platform",
-                        "architecture",
-                        "python",
-                        "jdk",
-                        "maven",
-                        "browser",
-                        "studio",
-                        "engine",
-                        "profile",
-                    )
-                ],
-                html,
-            ),
-            bullet(run["actions"], html),
-            table(
-                ["Method", "Path", "HTTP"],
-                [[m, path, str(code)] for m, path, code in run["calls"]],
-                html,
-            ),
-        ]
-    parts += browser_evidence(status, html)
-    parts += [
-        heading("Not yet tested", 2, html),
-        bullet(status["pending"], html),
-        paragraph(pages["a11y"], html),
-    ]
-    return "\n\n".join(parts)
 
 
 def browser_evidence(status, html):

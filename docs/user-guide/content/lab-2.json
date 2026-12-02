@@ -9,7 +9,7 @@
       "Complete Lab 1 through setup. Start a fresh local Studio state folder as in Lab 1 step 5. Use the same tagged checkouts, JDK 17 and Maven.",
       "Use synthetic or approved content only. Studio retains the uploaded contract and pasted bodies in project state and exports."
     ],
-    "tested": "See Versions and test status for the exact revisions and observed results.",
+    "tested": "See Tested setups for the exact revisions and observed results.",
     "learned": "You traced six fields from an OpenAPI contract through identity, mappings, a staging table and an end-of-day file, then exercised the generated app.",
     "sources": [
       {

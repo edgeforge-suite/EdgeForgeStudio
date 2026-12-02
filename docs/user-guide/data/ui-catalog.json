@@ -744,10 +744,14 @@
           "tip": "Set the directory where Studio writes the exported manifest package.",
           "explain": "Use a writable directory for the exported package. With regeneration preview enabled, Studio confines the path to this session’s workspace.",
           "enter": {
-            "format": "Required in Labs 1 and 2. Choose the output folder inside your session workspace.",
+            "format": "Choose the output folder inside your session workspace.",
             "example": "/tmp/guide-demo/workspaces/SESSION/output",
             "required": false,
-            "author": "user"
+            "author": "user",
+            "required_in_labs": [
+              1,
+              2
+            ]
           },
           "effect": "Sets the local destination for the package and generated app.",
           "errors": [],
@@ -1385,7 +1389,10 @@
             "format": "Choose accountId (string) after saving the Account selection.",
             "example": "accountId",
             "required": false,
-            "author": "user"
+            "author": "user",
+            "required_in_labs": [
+              2
+            ]
           },
           "effect": "Records Account.accountId as the persistence identity used by the Engine.",
           "errors": [],

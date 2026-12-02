@@ -103,6 +103,7 @@ def render(data, screen_link, source_link, extra, status, looks, art):
         boxes = [command_html(n, i, c) for i, c in enumerate(st["commands"])]
         after = "".join("<p>%s</p>" % inline(p) for p in st.get("after", []))
         figure = art.look(looks[str(n)], LAB["id"], n) if str(n) in looks else ""
+        secondary = ""
         if LAB["id"] == "lab-1":
             if n == 5:
                 boxes.append(
@@ -113,7 +114,8 @@ def render(data, screen_link, source_link, extra, status, looks, art):
                         "/tmp/…/studio-state",
                     )
                 )
-                after = f'<details class="docker-note"><summary>Running Studio inside Docker?</summary>{after}</details>'
+                secondary = f"<h4>Running Studio inside Docker?</h4>{after}"
+                after = ""
             elif n == 7:
                 boxes.insert(
                     -1,
@@ -134,34 +136,37 @@ def render(data, screen_link, source_link, extra, status, looks, art):
                     )
                 )
         if LAB["id"] == "lab-1" and n == 7:
-            # The figure has Copy buttons. Keep the standalone values available in reading order.
-            boxes[0] = (
-                '<details class="value-alternative"><summary>Show the Engine path as text</summary>'
-                + boxes[0]
-                + "</details>"
-            )
+            secondary = boxes.pop(0)
+        if LAB["id"] == "lab-1" and n == 11:
+            secondary = boxes.pop()
+        place = (
+            "In Studio"
+            if LAB["id"] == "lab-2" or 6 <= n <= 9
+            else "Terminal 2"
+            if n == 10
+            else "Terminal 1"
+        )
         cmds = figure + "".join(boxes)
         return (
             '<li class="step" id="step-%d" data-step="%d">'
             '<div class="step-head"><span class="step-num" aria-hidden="true">%d</span>'
-            '<div><p class="step-ordinal">Step %d · %s</p><h3 tabindex="-1"><span class="sr-only">Step %d of %d: </span>%s</h3></div>'
+            '<div><p class="step-ordinal">%s</p><h3 tabindex="-1"><span class="sr-only">Step %d of %d: </span>%s</h3></div>'
             '<span class="seen-badge" hidden>Marked as seen · your note</span></div>'
             '<div class="step-body">%s%s%s'
             '<div class="see"><span class="see-label">You should see</span><p>%s</p></div>'
             '<div class="check" hidden>'
             '<button type="button" class="btn-seen" aria-pressed="false">I see this</button>'
-            '<button type="button" class="btn-else" aria-expanded="false" aria-controls="ifnot-%d">Something else happened</button>'
             "</div>"
-            '<div class="ifnot" id="ifnot-%d"><span class="see-label">If not</span><ul>%s</ul></div>'
             '<p class="cleared" role="note" hidden></p>'
-            '<p class="src">%s%s</p>'
+            '<details class="step-details"><summary>Details<span> · fixes and source</span></summary>'
+            '<div class="ifnot" id="ifnot-%d"><h4>Something else happened</h4><ul>%s</ul></div>'
+            '%s<p class="src">%s%s</p></details>'
             "</div></li>"
             % (
                 n,
                 n,
                 n,
-                n,
-                esc(LAB["track"]),
+                place,
                 n,
                 len(STEPS),
                 inline(st["title"]),
@@ -170,8 +175,8 @@ def render(data, screen_link, source_link, extra, status, looks, art):
                 after,
                 inline(st["see"]),
                 n,
-                n,
                 causes,
+                secondary,
                 screen_link(n),
                 source_link(st["source"]),
             )
@@ -295,11 +300,7 @@ def render(data, screen_link, source_link, extra, status, looks, art):
     {breadcrumb}
     <h1 id="lab-title">{title}</h1>
     <p class="goal">{goal}</p>
-    <div class="notes">
-      <p>{tested} <a href="index.html#versions">What this means →</a></p>
-      <p><strong>Private.</strong> This page makes no network requests. What you type stays in this browser.</p>
-      <p><strong>Your own notes.</strong> The guide can't see your machine. A step you mark is your own note, never a verified result.</p>
-    </div>
+    <p class="lab-evidence">{tested} <a href="index.html#versions">What this means →</a></p>
   </div>
 </section>
 {context}{layout}<div class="wrap body">
@@ -309,15 +310,12 @@ def render(data, screen_link, source_link, extra, status, looks, art):
   </section>
   <details class="card setup" id="setup">
     <summary>Your values</summary>
+    <p>Your values and checkpoint notes stay in this browser. You mark what you saw yourself.</p>
     <p class="nojs">The interactive setup needs JavaScript. The commands below use these names instead:</p>
     <ul class="nojs legend">{legend}</ul>
     <form class="fields" hidden novalidate>{rows}</form>
     <p class="store" id="store-status" role="status"></p>{reset}
   </details>
-  <section aria-labelledby="progress-h" class="progress" hidden>
-    <h2 id="progress-h" class="sr-only">Your progress</h2>
-    <p><span class="prog-text"></span> <a class="resume" href="#step-1">Resume at step 1</a></p>
-  </section>
   <section aria-labelledby="steps-h">
     <h2 id="steps-h">Steps</h2>
     <ol class="steps">{steps}</ol>
@@ -348,11 +346,6 @@ def render(data, screen_link, source_link, extra, status, looks, art):
         learned=esc(LAB["learned"]),
         extra=extra,
     )
-    if LAB["id"] == "lab-2":
-        body = body.replace(
-            '<details class="card setup" id="setup">',
-            '<details open class="card setup" id="setup">',
-        )
     return body, config
 
 

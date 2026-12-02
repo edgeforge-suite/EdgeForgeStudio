@@ -63,6 +63,19 @@ class Illustrations:
             f'alt="{escape(alt)} in Studio." width="2880" height="1800">{"".join(outlines)}</div></div>'
         )
 
+    def tour_preview(self, file, anchor):
+        image = self.images[file]
+        x, y, _, _ = image["boxes"][anchor]
+        # A readable slice of the original screen around the measured control.
+        left = min(1440 - 310, max(0, x - 16))
+        top = min(900 - 104, max(0, y - 36))
+        ident = "preview-" + anchor.replace(".", "-")
+        self.css.append(f"#{ident}{{--cx:{left};--cy:{top}}}")
+        return (
+            f'<div class="tour-image" id="{ident}"><img src="assets/screens/{file}" '
+            f'alt="{escape(self.name(file, anchor))} in Studio" width="2880" height="1800"></div>'
+        )
+
     def look(self, items, lab, step, html=True):
         groups = defaultdict(list)
         instructions = []
@@ -157,7 +170,7 @@ class Illustrations:
             elif e["kind"] in ("panel", "table", "status", "display"):
                 badge = "Display"
             else:
-                badge = "Required" if entry["required"] else "Optional"
+                badge = views.requirement(entry)
             details = [
                 ("What to enter", entry["format"]),
                 ("Example", entry["example"]),
@@ -169,7 +182,7 @@ class Illustrations:
                 f'<li><details data-capture="{file}" data-element="{eid}" id="{eid}" data-pin="{mid}"><summary><span class="row-number">{n:02}</span>'
                 f'<span><strong>{escape(name)}</strong><small>{escape(e["tip"])}</small></span><span class="chev" aria-hidden="true"></span></summary>'
                 f'<div class="control-detail"><div class="inline-crop">{self.crop(file, [(n, anchor)], compact=True)}</div>'
-                f'<p class="tags">{badge}{" · Required in Labs 1 and 2" if anchor == "project-setup.output" else ""} · {"You fill this" if entry["author"] == "user" else "Studio fills this"}</p>'
+                f'<p class="tags">{badge} · {"You fill this" if entry["author"] == "user" else "Studio fills this"}</p>'
                 f'<dl>{fields}</dl><p class="source-link">{views.sources(e["sources"], status["capture_revision"], True)}</p>'
                 '<button type="button" class="back-shot">Back to screenshot ↑</button></div></details></li>'
             )

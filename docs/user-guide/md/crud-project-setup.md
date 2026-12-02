@@ -90,14 +90,14 @@ Use the Java 17 H2 profile to run both Account labs locally.
 
 ### 5. Output Path
 
-Optional · You fill this
+Optional in Studio · required in Labs 1 and 2 · You fill this
 
 Use a writable directory for the exported package. With regeneration preview enabled, Studio confines the path to this session’s workspace.
 
 | Property | Details |
 | --- | --- |
 | Control | field |
-| What to enter | Required in Labs 1 and 2. Choose the output folder inside your session workspace. |
+| What to enter | Choose the output folder inside your session workspace. |
 | Example | /tmp/guide-demo/workspaces/SESSION/output |
 | Effect | Sets the local destination for the package and generated app. |
 

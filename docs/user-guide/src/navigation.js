@@ -257,8 +257,6 @@
       else link.removeAttribute("aria-current");
     }
   }
-  for (const menu of all(".screen-jump select"))
-    menu.addEventListener("change", () => (location.hash = menu.value));
   function revealScene(tour, file) {
     for (const scene of tour.querySelectorAll("[data-scene]"))
       scene.hidden = scene.dataset.scene !== file;
@@ -320,11 +318,8 @@
     if (!panels.length) {
       activate("labs");
       if (target?.id.startsWith("fix-")) {
-        const block = target.closest(".ifnot");
-        block.hidden = false;
-        byId("step-" + target.id.split("-")[1])
-          .querySelector(".btn-else")
-          .setAttribute("aria-expanded", "true");
+        target.closest(".step-details").open = true;
+        target.scrollIntoView({block:"center"});
       }
       return;
     }
@@ -373,7 +368,7 @@
   }
   let expanded = [];
   window.addEventListener("beforeprint", () => {
-    expanded = all("[data-page]:not([hidden]) details:not([open])");
+    expanded = all("[data-page]:not([hidden]) details:not([open]), .step-details:not([open])");
     expanded.forEach((d) => (d.open = true));
   });
   window.addEventListener("afterprint", () => {
