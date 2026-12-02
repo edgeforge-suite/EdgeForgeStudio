@@ -1,0 +1,68 @@
+[
+  {
+    "label": "Contract",
+    "forms": [
+      "contract",
+      "contracts"
+    ],
+    "definition": "A file that describes the requests, responses or records another system expects."
+  },
+  {
+    "label": "Entity",
+    "forms": [
+      "entity",
+      "entities"
+    ],
+    "definition": "A type of record your app works with, such as an Account."
+  },
+  {
+    "label": "Persistence identity",
+    "forms": [
+      "persistence identity",
+      "persistence identities"
+    ],
+    "definition": "The field used to identify a stored record, such as accountId."
+  },
+  {
+    "label": "Operation",
+    "forms": [
+      "operation",
+      "operations"
+    ],
+    "definition": "One action in a contract, such as creating an account or reading its balance."
+  },
+  {
+    "label": "Data handoff",
+    "forms": [
+      "data handoff",
+      "data handoffs"
+    ],
+    "definition": "A description of how entity fields map to columns in a staging table."
+  },
+  {
+    "label": "Downstream interface",
+    "forms": [
+      "downstream interface",
+      "downstream interfaces"
+    ],
+    "definition": "The file or service that receives data from your app, together with its expected layout."
+  },
+  {
+    "label": "Rule",
+    "forms": [
+      "rule",
+      "rules"
+    ],
+    "definition": "A check on a value, such as a required field or an allowed account status."
+  },
+  {
+    "label": "Package / manifest",
+    "forms": [
+      "package",
+      "manifest",
+      "packages",
+      "manifests"
+    ],
+    "definition": "The package holds the decisions you export. Its manifest lists what the Engine needs to validate and generate the app."
+  }
+]

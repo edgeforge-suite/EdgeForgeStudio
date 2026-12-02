@@ -5,6 +5,7 @@ historical design documents.
 
 ## Current Baseline
 
+- [Studio User Guide](user-guide/README.md) — interactive screen tours and two hands-on Account labs.
 - [One local newcomer journey](newcomer-journey.md) — a bounded author/run/change/regenerate exercise with executable preservation proof.
 - [Publication preparation](publication-preparation.md) — maintainer decisions, limitations and two unpublished starter drafts.
 - [Studio context](studio-context.md) — current package, contract, runtime-mode, capability, and planning baseline.

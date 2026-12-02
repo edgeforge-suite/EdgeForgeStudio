@@ -1,0 +1,305 @@
+{
+  "lab-1": {
+    "6": [
+      {
+        "file": "shared-shell-workspace-1.webp",
+        "region": [8, 744, 216, 146],
+        "controls": [
+          [
+            "shell.open-project",
+            "Choose Open Project and select the Account project file."
+          ]
+        ]
+      }
+    ],
+    "7": [
+      {
+        "file": "crud-project-setup-settings-1.webp",
+        "region": [282, 619, 731, 217],
+        "controls": [
+          [
+            "project-setup.runtime-profile",
+            "Choose **Spring Boot Legacy Compatible (Java 17 + H2)** (`springboot-legacy-compatible`)."
+          ],
+          [
+            "project-setup.engine",
+            "Paste the path to your Engine checkout."
+          ],
+          [
+            "project-setup.output",
+            "Paste the Output Path calculated below, then choose Save & Continue."
+          ]
+        ],
+        "compact": [
+          {
+            "anchor": "project-setup.runtime-profile",
+            "region": [287, 624, 360, 79],
+            "blank": [601, 621]
+          },
+          {
+            "anchor": "project-setup.engine",
+            "region": [287, 738, 721, 78],
+            "blank": [559, 982]
+          },
+          {
+            "anchor": "project-setup.output",
+            "region": [647, 624, 359, 79],
+            "blank": [896, 982]
+          }
+        ]
+      }
+    ],
+    "8": [
+      {
+        "file": "crud-entity-model-scope-2.webp",
+        "region": [289, 543, 300, 277],
+        "controls": [
+          [
+            "entity-model.operation",
+            "Keep only createAccount selected."
+          ],
+          [
+            "entity-model.save-selection",
+            "Save Selection if you changed the selected operations."
+          ]
+        ]
+      }
+    ],
+    "9": [
+      {
+        "file": "crud-export-build-run-package-1.webp",
+        "region": [310, 424, 285, 51],
+        "controls": [
+          [
+            "export-build-run.write",
+            "Write the package to disk."
+          ],
+          [
+            "export-build-run.validate",
+            "Validate the exported package."
+          ]
+        ]
+      },
+      {
+        "file": "crud-export-build-run-package-2.webp",
+        "region": [309, 601, 147, 56],
+        "controls": [
+          [
+            "export-build-run.generate",
+            "Generate the application with the Engine."
+          ]
+        ]
+      },
+      {
+        "file": "crud-export-build-run-built-1.webp",
+        "region": [310, 424, 168, 51],
+        "controls": [
+          [
+            "export-build-run.build",
+            "Build the generated application."
+          ],
+          [
+            "export-build-run.run",
+            "Choose Run and wait for the Local app base URL."
+          ]
+        ]
+      }
+    ],
+    "11": [
+      {
+        "file": "crud-export-build-run-running-1.webp",
+        "region": [310, 480, 247, 51],
+        "controls": [
+          [
+            "export-build-run.stop",
+            "Stop the generated app before closing Studio."
+          ]
+        ]
+      }
+    ]
+  },
+  "lab-2": {
+    "1": [
+      {
+        "file": "crud-project-setup-settings-1.webp",
+        "region": [282, 619, 731, 120],
+        "controls": [
+          [
+            "project-setup.runtime-profile",
+            "Choose Spring Boot Legacy Compatible (Java 17 + H2)."
+          ],
+          [
+            "project-setup.output",
+            "Use the calculated Output Path for this new session."
+          ]
+        ],
+        "compact": [
+          {
+            "anchor": "project-setup.runtime-profile",
+            "region": [287, 624, 360, 79],
+            "blank": [601, 621]
+          },
+          {
+            "anchor": "project-setup.output",
+            "region": [647, 624, 359, 79],
+            "blank": [896, 982]
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "file": "crud-upstream-ingest-before-1.webp",
+        "region": [305, 402, 1076, 128],
+        "controls": [
+          [
+            "upstream-ingest.source-file",
+            "Select the Account OpenAPI file from your checkout."
+          ],
+          [
+            "upstream-ingest.classify",
+            "Upload the file and inspect the classified Account schema."
+          ]
+        ],
+        "blank": [535, 1352]
+      }
+    ],
+    "3": [
+      {
+        "file": "crud-entity-model-scope-2.webp",
+        "region": [287, 766, 264, 55],
+        "controls": [
+          [
+            "entity-model.save-selection",
+            "Save Account and createAccount first. Reopen Entity Model from the rail."
+          ]
+        ]
+      },
+      {
+        "file": "crud-entity-model-scope-1.webp",
+        "region": [653, 697, 731, 83],
+        "controls": [
+          [
+            "entity-model.persistence-identity",
+            "Select accountId, then save the role decisions."
+          ]
+        ],
+        "blank": [847, 1350]
+      }
+    ],
+    "4": [
+      {
+        "file": "crud-data-handoffs-edit-1.webp",
+        "region": [1013, 578, 334, 73],
+        "controls": [
+          [
+            "data-handoffs.table",
+            "Enter account_staging as the staging table name."
+          ]
+        ],
+        "blank": [1180, 1320]
+      },
+      {
+        "file": "crud-data-handoffs-edit-2.webp",
+        "region": [682, 432, 666, 36],
+        "controls": [
+          [
+            "data-handoffs.manual-sql",
+            "Expand the override and paste the reviewed staging SQL."
+          ]
+        ],
+        "blank": [959, 1325]
+      }
+    ],
+    "5": [
+      {
+        "file": "crud-downstream-interfaces-edit-1.webp",
+        "region": [684, 492, 334, 75],
+        "controls": [
+          [
+            "downstream-interfaces.type",
+            "Choose Fixed-width file for account-eod."
+          ]
+        ],
+        "blank": [847, 981]
+      },
+      {
+        "file": "crud-downstream-interfaces-edit-2.webp",
+        "region": [684, 108, 346, 70],
+        "controls": [
+          [
+            "downstream-interfaces.field-name",
+            "Enter each field name alongside its start and length."
+          ]
+        ],
+        "blank": [850, 1005]
+      }
+    ],
+    "6": [
+      {
+        "file": "crud-rules-mappings-board-1.webp",
+        "region": [1314, 467, 75, 79],
+        "controls": [
+          [
+            "rules-mappings.edit",
+            "Open the Account rule set."
+          ]
+        ]
+      },
+      {
+        "file": "crud-rules-mappings-edit-2.webp",
+        "region": [644, 708, 224, 53],
+        "controls": [
+          [
+            "rules-mappings.save",
+            "Save all six contract-derived rules."
+          ]
+        ]
+      }
+    ],
+    "7": [
+      {
+        "file": "crud-review-completeness-1.webp",
+        "region": [506, 424, 139, 54],
+        "controls": [
+          [
+            "review.completeness-tab",
+            "Inspect remaining decisions and follow up before export."
+          ]
+        ]
+      },
+      {
+        "file": "crud-review-manifest-1.webp",
+        "region": [258, 424, 126, 54],
+        "controls": [
+          [
+            "review.manifest-tab",
+            "Read the package changes for the Account project."
+          ]
+        ]
+      }
+    ],
+    "8": [
+      {
+        "file": "crud-export-build-run-package-1.webp",
+        "region": [310, 424, 285, 51],
+        "controls": [
+          [
+            "export-build-run.write",
+            "Write the reviewed package to your session output."
+          ]
+        ]
+      },
+      {
+        "file": "crud-export-build-run-running-1.webp",
+        "region": [310, 480, 247, 51],
+        "controls": [
+          [
+            "export-build-run.stop",
+            "After the three calls and package comparison, stop the app."
+          ]
+        ]
+      }
+    ]
+  }
+}
