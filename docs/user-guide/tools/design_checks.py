@@ -99,6 +99,19 @@ def check_screen(page, start, width):
     assert 0 <= y <= 200, (width, y)
 
 
+def check_lab_returns(page, start, width):
+    for lab, illustrated in ((1, (6, 7, 8, 9, 11)), (2, range(1, 9))):
+        for step in illustrated:
+            page.goto(f"{start}lab-{lab}.html#step-{step}")
+            page.locator(f"#step-{step} a.inline-link").click()
+            back = page.locator(".lab-return:visible")
+            expect(back).to_contain_text(f"Lab {lab} · Step {step}")
+            back.click()
+            page.evaluate("document.fonts.ready")
+            y = page.locator(f"#step-{step} h3").bounding_box()["y"]
+            assert 0 <= y <= 200, (width, lab, step, y)
+
+
 def check_phone_tours(page, start):
     page.set_viewport_size({"width": 390, "height": 844})
     for key in (
@@ -176,6 +189,7 @@ def run(page, start, widths, contrast):
     checked = check_layout(page, start, widths, contrast)
     for width in (390, 1440):
         check_screen(page, start, width)
+        check_lab_returns(page, start, width)
     page.goto(start + "lab-1.html")
     for n in (5, 8):
         page.locator(f'[data-jump="{n}"]').click()

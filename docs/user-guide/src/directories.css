@@ -534,6 +534,15 @@ h3[tabindex="-1"]:focus {
   .step {
     scroll-margin-top: 135px;
   }
+  .step-head {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    align-items: start;
+  }
+  .step-head .seen-badge {
+    grid-column: 2;
+    justify-self: start;
+  }
   .scene-stack {
     position: static;
   }
