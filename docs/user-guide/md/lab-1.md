@@ -4,6 +4,8 @@
 
 Get a generated app running on your machine, then create and read an account through it.
 
+**Followed from this guide.** Ubuntu 24.04.5 LTS, independent review, 1 Dec 2026. The same flow also passed in the maintainers’ scripted runs on macOS 26.7.1 and Debian 12 in Docker. [How this lab was tested](versions.md)
+
 ## Before you start
 
 - Python 3.11, JDK 17 and Maven 3.9 or later.

@@ -75,30 +75,46 @@ def document(title, body, entries, marker_css, config=None):
 
 
 def lab_status(lab, runs):
-    runs = [run for run in runs if run["credit"] == "EdgeForge maintainers"]
-    passed = []
-    for run in runs:
-        if run["lab"] != lab or run["result"].lower() != "passed":
-            continue
-        name = directory.platform_name(run["platform"])
-        if name not in passed:
-            passed.append(name)
-    dates = sorted(
-        {
-            directory.friendly_date(run["date"])
-            for run in runs
-            if run["lab"] == lab and run["result"].lower() == "passed"
-        }
-    )
+    """Say who ran the lab and how: by following this guide, or by script before it existed."""
+    passed = [r for r in runs if r["lab"] == lab and r["result"].lower() == "passed"]
+    followed = [r for r in passed if r["guide_revision"]]
+    scripted = [r for r in passed if not r["guide_revision"]]
+
+    def names(group):
+        found = []
+        for run in group:
+            name = directory.platform_name(run["platform"])
+            if name not in found:
+                found.append(name)
+        return " and ".join(found)
+
+    def when(group):
+        return ", ".join(sorted({directory.friendly_date(r["date"]) for r in group}))
+
+    if not passed:
+        return "No run recorded", False, "No passing run is recorded for this lab yet."
+    if followed:
+        who = sorted({directory.credit_label(r["credit"]) for r in followed})
+        detail = f"{names(followed)}, {', '.join(who)}, {when(followed)}."
+        if scripted:
+            detail += f" The same flow also passed in the maintainers’ scripted runs on {names(scripted)}."
+        return "Followed from this guide", True, detail
     return (
-        "Tested by the EdgeForge maintainers on "
-        + ", ".join(dates)
-        + ": "
-        + " and ".join(passed)
-        + ". These are recorded runs, not live results."
-        if passed
-        else "No passing run recorded."
+        "Not yet followed from this guide",
+        False,
+        f"The same flow passed in the maintainers’ scripted runs on {names(scripted)}, before this guide was written.",
     )
+
+
+def lab_status_html(lab, runs):
+    label, ok, detail = lab_status(lab, runs)
+    kind = "ok" if ok else "pending"
+    return f'<span class="run-badge {kind}">{escape(label)}</span> {escape(detail)}'
+
+
+def lab_status_md(lab, runs):
+    label, _, detail = lab_status(lab, runs)
+    return f"**{label}.** {detail}"
 
 
 def lab_screen(key, n, screens):
@@ -115,6 +131,7 @@ def lab_md(key, lab, pages, citations, status, screens, looks, art):
         "# " + info["title"],
         "[Guide home](../README.md) · [Tested setups](versions.md)",
         info["goal"],
+        lab_status_md(key, status["runs"]) + " [How this lab was tested](versions.md)",
         "## Before you start",
         v.bullet(info["before"], False),
         "## Setup",
@@ -235,11 +252,27 @@ def build():
         "Showcase step order",
     )
     for pointer in pointers:
-        checks.keys(pointer, "screen title description source file anchor")
+        checks.keys(pointer, "screen title description source file anchor region")
         checks.require(
             art.images[pointer["file"]]["screen"] == pointer["screen"]
             and pointer["anchor"] in art.images[pointer["file"]]["boxes"],
             "Tour preview capture mismatch",
+        )
+        rx, ry, rw, rh = pointer["region"]
+        ax, ay, aw, ah = art.images[pointer["file"]]["boxes"][pointer["anchor"]]
+        checks.require(
+            all(isinstance(n, int) for n in pointer["region"])
+            and 0 <= rx
+            and 0 <= ry
+            and rx + rw <= 1440
+            and ry + rh <= 900
+            and 0 < rw <= 290
+            and 0 < rh <= 140
+            and rx < ax + aw
+            and ax < rx + rw
+            and ry < ay + ah
+            and ay < ry + rh,
+            "Tour preview region must be a readable slice that overlaps its anchor",
         )
         checks.citation(pointer["source"])
 
@@ -280,6 +313,9 @@ def build():
         "[Start Lab 1: run the sample →](md/lab-1.md)",
         "Python 3.11 · JDK 17 · Maven 3.9+ · macOS or Linux",
         "## Studio in seven steps",
+        "The numbers match Studio’s step rail. Step 1 is "
+        + v.mdlink("Project Setup", "md/crud-project-setup.md")
+        + ".",
         *[
             f"Step {n}. "
             + v.mdlink(p["title"], "md/" + v.slug(p["screen"]) + ".md")
@@ -288,7 +324,7 @@ def build():
             for n, p in enumerate(pointers, 2)
         ],
         "## Studio in 60 seconds",
-        "Bring contracts and a sample record. Review fields, mappings and rules. The Engine generates a standalone Spring Boot app. You add the business logic.",
+        "Bring your API contract and sample request and response bodies. Review fields, mappings and rules. The Engine generates a standalone Spring Boot app. You add the business logic.",
         "### Glossary",
         *[f"**{t['label']}** — {t['definition']}" for t in glossary],
         "[Compare the two labs](md/labs.md)",
@@ -460,7 +496,7 @@ def build():
             screen_link,
             source_link,
             extra,
-            lab_status(key, status["runs"]),
+            lab_status_html(key, status["runs"]),
             looks.get(key, {}),
             art,
         )

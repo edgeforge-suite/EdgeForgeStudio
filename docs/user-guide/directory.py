@@ -21,7 +21,7 @@ PURPOSES = {
     "labs": "Follow the Account sample from a reviewed contract to a running app.",
     "screens": "Find a Studio step, see its controls and learn what each one changes.",
     "troubleshooting": "Find the symptom you see and return to the step with a fix.",
-    "versions": "Explore the maintainers’ recorded lab runs and the checks still ahead.",
+    "versions": "See who ran each lab, how, on which setup, and what is still to test.",
     "captures": "Browse the Studio screenshots used in the guide, grouped by screen and state.",
     "search": "Find a lab step, Studio control or fix.",
 }
@@ -175,12 +175,15 @@ def labs_index(labs, descriptions, html):
         )
     if not html:
         return "\n\n".join(
-            [*cards, "[Tested setups](versions.md) · [Browse the Studio screens](screens.md)"]
+            [
+                *cards,
+                "[How these labs were tested](versions.md) · [Find a specific control in the screen tour](screens.md)",
+            ]
         )
     return (
         '<div class="lab-cards">' + "".join(cards) + '</div><p class="cross-link">'
-        '<a href="#versions">Tested by the maintainers</a> · Need a specific control? '
-        '<a href="#screens">Browse the Studio screens →</a></p>'
+        '<a href="#versions">How these labs were tested&nbsp;→</a>'
+        '<a href="#screens">Find a specific control in the screen tour&nbsp;→</a></p>'
     )
 
 
@@ -300,6 +303,14 @@ def friendly_date(value):
     return f"{d.day} {d.strftime('%b %Y')}"
 
 
+def credit_label(credit):
+    return "EdgeForge maintainers" if credit == "EdgeForge maintainers" else "independent review"
+
+
+def run_method(run):
+    return "Followed this guide" if run["guide_revision"] else "Scripted from the walkthrough"
+
+
 def platform_name(value):
     name = value.split(" (")[0].split(",")[0].replace("Debian GNU/Linux", "Debian")
     return name + (" in Docker" if ", Docker," in value else "")
@@ -330,6 +341,9 @@ def tested(status, pages, pointers, html):
         for lab in ("lab-1", "lab-2"):
             observations = [
                 clean(r["result"] + " · " + friendly_date(r["date"]))
+                + ("<br><small>" if html else " · ")
+                + clean(run_method(r))
+                + ("</small>" if html else "")
                 for r in group
                 if r["lab"] == lab
             ]
@@ -338,6 +352,19 @@ def tested(status, pages, pointers, html):
     parts = [
         views.paragraph(
             "These results come from recorded runs. Running a lab yourself does not change them. Your notes stay in your browser.",
+            html,
+        ),
+        views.bullet(
+            [
+                ("<strong>Followed this guide</strong>" if html else "**Followed this guide**")
+                + ": someone worked through the lab’s text on these pages, copying its commands.",
+                (
+                    "<strong>Scripted from the walkthrough</strong>"
+                    if html
+                    else "**Scripted from the walkthrough**"
+                )
+                + ": the maintainers drove the same flow by script from Studio’s walkthrough, before this guide existed. It shows the flow works, not that the guide’s text does.",
+            ],
             html,
         ),
         views.heading("Recorded runs", 2, html),

@@ -34,4 +34,4 @@ Contract files → 8 Studio steps → The same app
 
 [Start Lab 2 →](lab-2.md)
 
-[Tested setups](versions.md) · [Browse the Studio screens](screens.md)
+[How these labs were tested](versions.md) · [Find a specific control in the screen tour](screens.md)

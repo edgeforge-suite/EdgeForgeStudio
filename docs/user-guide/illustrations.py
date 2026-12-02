@@ -7,6 +7,9 @@ from html import escape
 import directory
 import views
 
+SPOTLIGHT_HEIGHT = 148
+SPOTLIGHT_PAD = 16
+
 
 class Illustrations:
     def __init__(self, images, screens):
@@ -63,17 +66,19 @@ class Illustrations:
             f'alt="{escape(alt)} in Studio." width="2880" height="1800">{"".join(outlines)}</div></div>'
         )
 
-    def tour_preview(self, file, anchor):
-        image = self.images[file]
-        x, y, _, _ = image["boxes"][anchor]
-        # A readable slice of the original screen around the measured control.
-        left = min(1440 - 310, max(0, x - 16))
-        top = min(900 - 104, max(0, y - 36))
+    def spotlight(self, file, anchor, region):
+        """Show one whole Studio component, scaled to the card and centred on a quiet stage."""
+        x, y, w, h = region
         ident = "preview-" + anchor.replace(".", "-")
-        self.css.append(f"#{ident}{{--cx:{left};--cy:{top}}}")
+        # Never enlarge past 1.15x or shrink below the card width; the right edge fades out.
+        cap = min(1.15, (SPOTLIGHT_HEIGHT - 2 * SPOTLIGHT_PAD) / h)
+        self.css.append(
+            f"#{ident}{{--x:{x};--y:{y};--w:{w};--h:{h};"
+            f"--u:min({cap:.4f}px,calc((100cqw - {2 * SPOTLIGHT_PAD}px) / {w}))}}"
+        )
         return (
-            f'<div class="tour-image" id="{ident}"><img src="assets/screens/{file}" '
-            f'alt="{escape(self.name(file, anchor))} in Studio" width="2880" height="1800"></div>'
+            f'<div class="tour-image" id="{ident}"><div class="tour-slice"><div class="tour-clip"><img src="assets/screens/{file}" '
+            f'alt="{escape(self.name(file, anchor))} in Studio" width="2880" height="1800"></div></div></div>'
         )
 
     def look(self, items, lab, step, html=True):

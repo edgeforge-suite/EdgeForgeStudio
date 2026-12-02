@@ -4,6 +4,8 @@
 
 Author a CRUD project from the Account contract files and compare its generated behavior with the saved sample.
 
+**Not yet followed from this guide.** The same flow passed in the maintainers’ scripted runs on macOS 26.7.1 and Debian 12 in Docker, before this guide was written. [How this lab was tested](versions.md)
+
 ## Before you start
 
 - Complete Lab 1 through setup. Start a fresh local Studio state folder as in Lab 1 step 5. Use the same tagged checkouts, JDK 17 and Maven.

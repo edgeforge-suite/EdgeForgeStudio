@@ -6,6 +6,8 @@ Python 3.11 · JDK 17 · Maven 3.9+ · macOS or Linux
 
 ## Studio in seven steps
 
+The numbers match Studio’s step rail. Step 1 is [Project Setup](md/crud-project-setup.md).
+
 Step 2. [Bring your contracts](md/crud-upstream-ingest.md) — Find the entities and operations in your OpenAPI contract.
 
 Step 3. [Shape the model](md/crud-entity-model.md) — Choose which records the app stores and how to identify them.
@@ -22,7 +24,7 @@ Step 8. [Generate and run](md/crud-export-build-run.md) — Build and start the 
 
 ## Studio in 60 seconds
 
-Bring contracts and a sample record. Review fields, mappings and rules. The Engine generates a standalone Spring Boot app. You add the business logic.
+Bring your API contract and sample request and response bodies. Review fields, mappings and rules. The Engine generates a standalone Spring Boot app. You add the business logic.
 
 ### Glossary
 

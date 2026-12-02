@@ -4,13 +4,16 @@
 
 These results come from recorded runs. Running a lab yourself does not change them. Your notes stay in your browser.
 
+- **Followed this guide**: someone worked through the lab’s text on these pages, copying its commands.
+- **Scripted from the walkthrough**: the maintainers drove the same flow by script from Studio’s walkthrough, before this guide existed. It shows the flow works, not that the guide’s text does.
+
 ## Recorded runs
 
 | Setup | Lab 1 | Lab 2 |
 | --- | --- | --- |
-| macOS 26.7.1 · EdgeForge maintainers | Passed · 1 Dec 2026 | Passed · 1 Dec 2026 |
-| Debian 12 in Docker · EdgeForge maintainers | Passed · 1 Dec 2026 | Passed · 1 Dec 2026 |
-| Ubuntu 24.04.5 LTS · Independent review run (Claude QA) | Passed · 1 Dec 2026 | No run recorded |
+| macOS 26.7.1 · EdgeForge maintainers | Passed · 1 Dec 2026 · Scripted from the walkthrough | Passed · 1 Dec 2026 · Scripted from the walkthrough |
+| Debian 12 in Docker · EdgeForge maintainers | Passed · 1 Dec 2026 · Scripted from the walkthrough | Passed · 1 Dec 2026 · Scripted from the walkthrough |
+| Ubuntu 24.04.5 LTS · Independent review run (Claude QA) | Passed · 1 Dec 2026 · Followed this guide | No run recorded |
 
 ## Tool versions
 

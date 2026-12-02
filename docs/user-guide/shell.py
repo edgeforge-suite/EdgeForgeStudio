@@ -40,10 +40,10 @@ def footer():
 def home(pages, art, docs, pointers, glossary):
     cards = []
     for number, item in enumerate(pointers, 2):
-        photo = art.tour_preview(item["file"], item["anchor"])
+        photo = art.spotlight(item["file"], item["anchor"], item["region"])
         cards.append(
             f'<li>{photo}<div><span class="overline">Step {number}</span>'
-            f'<h3><a href="#{views.slug(item["screen"])}">{escape(item["title"])} →</a></h3>'
+            f'<h3><a href="#{views.slug(item["screen"])}">{escape(item["title"])}&nbsp;→</a></h3>'
             f"<p>{escape(item['description'])}</p></div></li>"
         )
     terms = "".join(
@@ -62,11 +62,11 @@ def home(pages, art, docs, pointers, glossary):
         '<p class="prereq">Python 3.11 · JDK 17 · Maven 3.9+ · <span class="platforms">macOS or Linux</span></p></div>'
         '<img class="studio-overview" src="assets/screens/shared-shell-workspace-1.webp" width="2880" height="1800" '
         'alt="Studio with the Account project open, its step rail on the left and project settings on the right."></div></div>'
-        '<section class="seven"><h2>Studio in seven steps</h2><ol start="2">'
+        '<section class="seven"><h2>Studio in seven steps</h2><p>The numbers match Studio’s step rail. Step 1, Project Setup, is the screen above.</p><ol start="2">'
         + "".join(cards)
         + "</ol></section>"
         '<section class="basics"><h2>Studio in 60 seconds</h2>'
-        "<dl><dt>Bring</dt><dd>Your contracts and a sample record.</dd><dt>Review</dt><dd>The fields, mappings and rules in your package.</dd>"
+        "<dl><dt>Bring</dt><dd>Your API contract and sample request and response bodies.</dd><dt>Review</dt><dd>The fields, mappings and rules in your package.</dd>"
         "<dt>Run</dt><dd>The Engine generates a standalone Spring Boot app without an LLM. You add the business logic.</dd></dl>"
         '<details class="glossary"><summary>Glossary</summary><dl>'
         + terms

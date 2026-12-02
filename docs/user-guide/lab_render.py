@@ -300,7 +300,7 @@ def render(data, screen_link, source_link, extra, status, looks, art):
     {breadcrumb}
     <h1 id="lab-title">{title}</h1>
     <p class="goal">{goal}</p>
-    <p class="lab-evidence">{tested} <a href="index.html#versions">What this means →</a></p>
+    <p class="lab-evidence">{tested} <a href="index.html#versions">How this lab was tested&nbsp;→</a></p>
   </div>
 </section>
 {context}{layout}<div class="wrap body">
@@ -328,7 +328,7 @@ def render(data, screen_link, source_link, extra, status, looks, art):
 </main>""".format(
         title=esc(LAB["title"]),
         goal=esc(LAB["goal"]),
-        tested=esc(status),
+        tested=status,
         breadcrumb=directory.crumbs(
             [("Labs", "index.html#labs"), (f"Lab {LAB['number']} · " + LAB["title"], None)]
         ),
