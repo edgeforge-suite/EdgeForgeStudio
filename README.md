@@ -5,10 +5,17 @@ replacement. Open an example, inspect its API, file layout and staging table,
 then export the reviewed definition. Studio calls the EdgeForge Engine to generate
 a standalone Spring Boot project. Knowledge Assist is optional and off by default.
 
-- **Try Studio:** the [illustrated Studio Guide](https://edgeforgesuite.com/guide/) walks you through the synthetic Account sample. Lab 1 runs the saved project. Lab 2 builds it from its contracts.
-- **Change and regenerate:** the [Markdown Account walkthrough](docs/newcomer-journey.md) shows how to add your own code and verify that it survives regeneration.
-- **Try the Engine alone:** the [Workspace/Item quickstart](https://github.com/edgeforge-suite/EdgeForge/blob/main/docs/quickstart.md) generates and runs the bundled example from the command line.
-- **Assess a use case:** the [Suite website](https://edgeforgesuite.com/) explains the supported app types and what your team owns.
+- **Try Studio:** the [illustrated Studio Guide](https://edgeforgesuite.com/guide/)
+  walks you through the synthetic Account sample. Lab 1 runs the saved project.
+  Lab 2 builds it from its contracts.
+- **Change and regenerate:** the
+  [Markdown Account walkthrough](docs/newcomer-journey.md)
+  shows how to add your own code and verify that it survives regeneration.
+- **Try the Engine alone:** the
+  [Workspace/Item quickstart](https://github.com/edgeforge-suite/EdgeForge/blob/main/docs/quickstart.md)
+  generates and runs the bundled example from the command line.
+- **Assess a use case:** the [Suite website](https://edgeforgesuite.com/)
+  explains the supported app types and what your team owns.
 
 > **Accessibility known limitation:** A11y-01 remains open. In one native Safari/VoiceOver
 > desktop observation, a successful Step 5 save completed visually but its outcome was not spoken;
