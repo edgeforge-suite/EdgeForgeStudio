@@ -27,11 +27,11 @@
     <div class="card-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
       <div class="field">
         <label for="consumer-group">Consumer Group <span style="color:var(--danger)">*</span></label>
-        <input id="consumer-group" type="text" value="{{ session.kafka_config.consumer_group }}" placeholder="e.g. payment-mediation-group">
+        <input data-ef-guide="kafka-topic-ingest.consumer-group" id="consumer-group" type="text" value="{{ session.kafka_config.consumer_group }}" placeholder="e.g. payment-mediation-group">
       </div>
       <div class="field">
         <label for="concurrency">Concurrency <span style="color:var(--danger)">*</span></label>
-        <input id="concurrency" type="number" min="1" max="10" value="{{ session.kafka_config.concurrency or 1 }}">
+        <input data-ef-guide="kafka-topic-ingest.concurrency" id="concurrency" type="number" min="1" max="10" value="{{ session.kafka_config.concurrency or 1 }}">
       </div>
     </div>
 
@@ -131,7 +131,7 @@
         <h3>Topic Pairs</h3>
         <p class="text-muted text-sm">Keep the route name and the upstream/downstream topics visible first. Expand the schema payloads when you are ready to wire the contract detail.</p>
       </div>
-      <button type="button" class="btn btn-secondary btn-sm" onclick="addRouteCard()">+ Add Route</button>
+      <button data-ef-guide="kafka-topic-ingest.add-route" type="button" class="btn btn-secondary btn-sm" onclick="addRouteCard()">+ Add Route</button>
     </div>
     <div id="route-cards" class="step-stack" style="margin-top:16px"></div>
   </section>
@@ -139,7 +139,7 @@
   <div id="kafka-topics-status" class="alert hidden" style="margin-top:16px"></div>
 
   <div class="step-actions">
-    <button type="button" class="btn btn-primary" onclick="saveKafkaTopics()">Save &amp; Continue →</button>
+    <button data-ef-guide="kafka-topic-ingest.save" type="button" class="btn btn-primary" onclick="saveKafkaTopics()">Save &amp; Continue →</button>
     <a href="/" class="btn btn-secondary">Previous</a>
   </div>
 </div>
@@ -167,37 +167,37 @@ function topicCardTemplate(pair = null) {
       <div class="card-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px">
         <div class="field">
           <label>Route Name</label>
-          <input type="text" class="route-name" value="${escapeHtml(pair?.route_name || '')}" placeholder="e.g. payment-posted">
+          <input data-ef-guide="kafka-topic-ingest.route-name" type="text" class="route-name" value="${escapeHtml(pair?.route_name || '')}" placeholder="e.g. payment-posted">
         </div>
         <div class="field">
           <label>Upstream Topic</label>
-          <input type="text" class="upstream-topic" value="${escapeHtml(pair?.upstream_topic || '')}" placeholder="abc.payments.posted.v1">
+          <input data-ef-guide="kafka-topic-ingest.upstream-topic" type="text" class="upstream-topic" value="${escapeHtml(pair?.upstream_topic || '')}" placeholder="abc.payments.posted.v1">
         </div>
         <div class="field">
           <label>Upstream System</label>
-          <input type="text" class="upstream-system" value="${escapeHtml(pair?.upstream_system || '')}" placeholder="PaymentHub">
+          <input data-ef-guide="kafka-topic-ingest.upstream-system" type="text" class="upstream-system" value="${escapeHtml(pair?.upstream_system || '')}" placeholder="PaymentHub">
         </div>
       </div>
       <div class="card-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
         <div class="field">
           <label>Downstream Topic</label>
-          <input type="text" class="downstream-topic" value="${escapeHtml(pair?.downstream_topic || '')}" placeholder="xyz.ledger.entries.v1">
+          <input data-ef-guide="kafka-topic-ingest.downstream-topic" type="text" class="downstream-topic" value="${escapeHtml(pair?.downstream_topic || '')}" placeholder="xyz.ledger.entries.v1">
         </div>
         <div class="field">
           <label>Downstream System</label>
-          <input type="text" class="downstream-system" value="${escapeHtml(pair?.downstream_system || '')}" placeholder="LedgerService">
+          <input data-ef-guide="kafka-topic-ingest.downstream-system" type="text" class="downstream-system" value="${escapeHtml(pair?.downstream_system || '')}" placeholder="LedgerService">
         </div>
       </div>
       <details class="disclosure-card workflow-surface-row" style="margin-top:12px">
-        <summary>Schema payloads</summary>
+        <summary data-ef-guide="kafka-topic-ingest.schemas">Schema payloads</summary>
         <div class="disclosure-card-body">
           <div class="field">
             <label>Upstream Schema (JSON)</label>
-            <textarea class="upstream-schema-content" rows="8" placeholder='{"type":"object"}'>${escapeHtml(pair?.upstream_schema_content || '')}</textarea>
+            <textarea data-ef-guide="kafka-topic-ingest.input-schema" class="upstream-schema-content" rows="8" placeholder='{"type":"object"}'>${escapeHtml(pair?.upstream_schema_content || '')}</textarea>
           </div>
           <div class="field">
             <label>Downstream Schema (JSON)</label>
-            <textarea class="downstream-schema-content" rows="8" placeholder='{"type":"object"}'>${escapeHtml(pair?.downstream_schema_content || '')}</textarea>
+            <textarea data-ef-guide="kafka-topic-ingest.output-schema" class="downstream-schema-content" rows="8" placeholder='{"type":"object"}'>${escapeHtml(pair?.downstream_schema_content || '')}</textarea>
           </div>
         </div>
       </details>

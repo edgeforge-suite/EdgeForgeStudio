@@ -36,15 +36,15 @@
     </p>
 
     <div class="s8-action-row">
-      <button class="btn btn-secondary btn-sm" onclick="exportWrite()" {% if export_disabled %}disabled{% endif %}>
+      <button data-ef-guide="export-build-run.write" class="btn btn-secondary btn-sm" onclick="exportWrite()" {% if export_disabled %}disabled{% endif %}>
         <span id="write-spinner" class="spinner hidden"></span>
         💾 Write to Disk
       </button>
-      <button class="btn btn-secondary btn-sm" onclick="runValidate()">
+      <button data-ef-guide="export-build-run.validate" class="btn btn-secondary btn-sm" onclick="runValidate()">
         <span id="validate-spinner" class="spinner hidden"></span>
         ✅ Validate Package
       </button>
-      <button class="btn btn-secondary btn-sm" onclick="runAssess()">
+      <button data-ef-guide="export-build-run.assess" class="btn btn-secondary btn-sm" onclick="runAssess()">
         <span id="assess-spinner" class="spinner hidden"></span>
         🔍 Assess Source APIs
       </button>
@@ -65,7 +65,7 @@
     <p class="text-muted text-sm" style="margin:0 0 10px">Run all three package steps in sequence: write, validate, and assess.</p>
 
     <div class="s8-action-row">
-      <button id="btn-run-all" class="btn btn-primary" onclick="runAll()" {% if export_disabled %}disabled{% endif %}>
+      <button data-ef-guide="export-build-run.pipeline" id="btn-run-all" class="btn btn-primary" onclick="runAll()" {% if export_disabled %}disabled{% endif %}>
         <span id="run-all-spinner" class="spinner hidden"></span>
         🚀 Export &amp; Validate
       </button>
@@ -197,7 +197,7 @@
       Runs <code>appbuilder generate</code> — requires a valid exported package.
     </div>
     <div class="s8-action-row" style="margin-bottom:14px">
-      <button class="btn btn-secondary btn-sm" onclick="runGenerate()">
+      <button data-ef-guide="export-build-run.generate" class="btn btn-secondary btn-sm" onclick="runGenerate()">
         <span id="generate-spinner" class="spinner hidden"></span>
         ⚙️ Generate App
       </button>
@@ -219,22 +219,22 @@
         <div class="s8-meta-item workflow-surface-row">
           <div class="text-muted text-sm">Current state</div>
           <div class="flex gap-2">
-            <span id="build-status-badge" class="status-badge">Build: idle</span>
-            <span id="run-status-badge" class="status-badge">Run: idle</span>
+            <span data-ef-guide="export-build-run.build-status" id="build-status-badge" class="status-badge">Build: idle</span>
+            <span data-ef-guide="export-build-run.run-status" id="run-status-badge" class="status-badge">Run: idle</span>
           </div>
         </div>
       </div>
 
       <div class="s8-action-row">
-        <button id="btn-build-app" class="btn btn-secondary btn-sm" onclick="buildGeneratedApp()">
+        <button data-ef-guide="export-build-run.build" id="btn-build-app" class="btn btn-secondary btn-sm" onclick="buildGeneratedApp()">
           <span id="build-app-spinner" class="spinner hidden"></span>
           🛠️ Build
         </button>
-        <button id="btn-run-app" class="btn btn-secondary btn-sm" onclick="runGeneratedApp()" disabled>
+        <button data-ef-guide="export-build-run.run" id="btn-run-app" class="btn btn-secondary btn-sm" onclick="runGeneratedApp()" disabled>
           <span id="run-app-spinner" class="spinner hidden"></span>
           ▶️ Run
         </button>
-        <button id="btn-stop-app" class="btn btn-danger btn-sm" onclick="stopGeneratedApp()" disabled>
+        <button data-ef-guide="export-build-run.stop" id="btn-stop-app" class="btn btn-danger btn-sm" onclick="stopGeneratedApp()" disabled>
           ⏹️ Stop
         </button>
         <button id="btn-refresh-app" class="btn btn-secondary btn-sm" onclick="refreshBuildRunStatus()">
@@ -251,7 +251,7 @@
       <div class="s8-meta workflow-row-list">
         <div class="s8-meta-item workflow-surface-row">
           <div class="text-muted text-sm">Local app base URL</div>
-          <div id="app-url-wrap" class="text-sm text-muted">Not running</div>
+          <div data-ef-guide="export-build-run.address" id="app-url-wrap" class="text-sm text-muted">Not running</div>
         </div>
         <div class="s8-meta-item workflow-surface-row">
           <div class="text-muted text-sm">Health URL</div>

@@ -1,0 +1,343 @@
+{
+  "lab": {
+    "id": "lab-2",
+    "number": 2,
+    "track": "Build",
+    "title": "Build the Account project yourself",
+    "goal": "Author a CRUD project from the Account contract files and compare its generated behavior with the saved sample.",
+    "before": [
+      "Complete Lab 1 through setup. Start a fresh local Studio state folder as in Lab 1 step 5. Use the same tagged checkouts, JDK 17 and Maven.",
+      "Use synthetic or approved content only. Studio retains the uploaded contract and pasted bodies in project state and exports."
+    ],
+    "tested": "See Tested setups for the exact revisions and observed results.",
+    "learned": "You traced six fields from an OpenAPI contract through identity, mappings, a staging table and an end-of-day file, then exercised the generated app.",
+    "sources": [
+      {
+        "name": "Studio",
+        "tag": "v5.0.0",
+        "sha": "1c19275d2960640105ca28f9a7e17e247833cc61"
+      },
+      {
+        "name": "Engine",
+        "tag": "v5.0.0",
+        "sha": "57a59759e968887177e51043a2620ba08bb6858e"
+      }
+    ],
+    "journey": "Studio docs/newcomer-journey.md"
+  },
+  "setup": [
+    {
+      "key": "PLATFORM",
+      "kind": "choice",
+      "label": "Your platform",
+      "noun": "your platform",
+      "options": [
+        [
+          "mac",
+          "macOS"
+        ],
+        [
+          "linux",
+          "Linux"
+        ]
+      ],
+      "default": "mac",
+      "help": "Changes the platform-specific fixes. Commands are the same on both."
+    },
+    {
+      "key": "WORKDIR",
+      "kind": "path",
+      "label": "Folder for your checkouts",
+      "noun": "the checkouts folder",
+      "default": "$HOME/edgeforge",
+      "example": "/tmp/guide-demo/checkouts",
+      "help": "Use the checkouts folder prepared in Lab 1."
+    },
+    {
+      "key": "STUDIO_PORT",
+      "kind": "port",
+      "label": "Studio port",
+      "noun": "the Studio port",
+      "default": "8080",
+      "help": "Where Studio listens on this machine only. Change it if 8080 is taken."
+    },
+    {
+      "key": "STATE_DIR",
+      "kind": "path",
+      "label": "Studio state folder",
+      "noun": "the Studio state folder",
+      "default": "",
+      "example": "/tmp/tmp.AbC123/studio-state",
+      "help": "Use the new state folder printed when starting the fresh Studio instance."
+    },
+    {
+      "key": "APP_PORT",
+      "kind": "port",
+      "label": "App port",
+      "noun": "the app port",
+      "default": "",
+      "help": "Read the generated app port in Step 8."
+    },
+    {
+      "key": "WORKSPACE_NAME",
+      "kind": "folder",
+      "label": "Session folder name",
+      "noun": "the session folder name",
+      "default": "",
+      "help": "Paste the session folder listed in Lab 2 step 1."
+    }
+  ],
+  "derived": {
+    "ENGINE_DIR": "{{WORKDIR}}/EdgeForge",
+    "STUDIO_DIR": "{{WORKDIR}}/EdgeForgeStudio",
+    "SAMPLE_PROJECT": "{{STUDIO_DIR}}/docs/sample-packs/fs-account-servicing/project/fs-account-servicing.edgeforge-project.json",
+    "ACCOUNT_PACK": "{{STUDIO_DIR}}/docs/sample-packs/fs-account-servicing",
+    "OUTPUT_DIR": "{{STATE_DIR}}/workspaces/{{WORKSPACE_NAME}}/output"
+  },
+  "names": {
+    "WORKDIR": "your checkouts folder",
+    "ENGINE_DIR": "your Engine checkout (WORKDIR/EdgeForge)",
+    "STUDIO_DIR": "your Studio checkout (WORKDIR/EdgeForgeStudio)",
+    "SAMPLE_PROJECT": "the sample project file inside your Studio checkout",
+    "STUDIO_PORT": "Studio's port (8080 unless you change it)",
+    "STATE_DIR": "the Studio state folder printed in step 5",
+    "APP_PORT": "the generated app’s port, shown in Studio Step 8",
+    "ACCOUNT_PACK": "the Account sample pack in the released Studio checkout",
+    "WORKSPACE_NAME": "the name of your new Studio session folder",
+    "OUTPUT_DIR": "the calculated Output Path for your new Studio session"
+  },
+  "steps": [
+    {
+      "title": "Set up a fresh CRUD project",
+      "do": [
+        "Start a fresh Studio session with the command in Lab 1 Step 5. Use its loopback address and leave Open Project alone.",
+        "Choose **CRUD**, enter **Synthetic Account Servicing** and bounded context `account-servicing`. Choose `springboot-legacy-compatible` and leave Knowledge Assist off. Use `{{ENGINE_DIR}}` as the Engine path.",
+        "Paste the new state folder below. In Terminal 2, list the session folder and paste its name. Copy the calculated Output Path into Studio, then choose **Save & Continue**."
+      ],
+      "commands": [
+        {
+          "label": "Engine path for Step 1",
+          "mode": "plain",
+          "lines": [
+            "{{ENGINE_DIR}}"
+          ]
+        },
+        {
+          "label": "Terminal 2",
+          "mode": "chained",
+          "lines": [
+            "export EDGEFORGE_STUDIO_STATE_DIR={{STATE_DIR}} &&",
+            "ls \"$EDGEFORGE_STUDIO_STATE_DIR/workspaces\""
+          ],
+          "intro": "Open a second terminal. List the workspace that Studio created when you opened the project."
+        },
+        {
+          "label": "Output Path for Step 1",
+          "lines": [
+            "{{OUTPUT_DIR}}"
+          ],
+          "mode": "plain"
+        }
+      ],
+      "see": "Step 2 opens with a new upstream contract form.",
+      "ifnot": [
+        {
+          "symptom": "The header names an existing project",
+          "fix": "Use the isolated Studio instance with fresh state and the intended port."
+        }
+      ],
+      "source": "docs/newcomer-journey.md:62",
+      "needs": {
+        "steps": [],
+        "values": [
+          "WORKDIR",
+          "STATE_DIR",
+          "WORKSPACE_NAME"
+        ]
+      }
+    },
+    {
+      "title": "Upload the Account contract",
+      "do": [
+        "Choose **Upload Spec File**. Select the file below, then **Upload & Classify**. Read Classification Results and continue to Entity Model.",
+        "In the file dialog, press ⌘⇧G (macOS) or type the path (Linux), then paste."
+      ],
+      "commands": [
+        {
+          "label": "OpenAPI file",
+          "mode": "plain",
+          "lines": [
+            "{{ACCOUNT_PACK}}/contracts/account-api-spec.json"
+          ]
+        }
+      ],
+      "see": "The schema table includes Account. Step 3 lists three operations.",
+      "ifnot": [
+        {
+          "symptom": "Select a file first.",
+          "fix": "Use the file chooser before clicking Upload & Classify."
+        }
+      ],
+      "source": "app/templates/step2_upstream.html:74",
+      "needs": {
+        "steps": [
+          1
+        ],
+        "values": [
+          "WORKDIR"
+        ]
+      }
+    },
+    {
+      "title": "Save the selection, then reopen Entity Model",
+      "do": [
+        "Keep **Account**. Select only `createAccount` and assign it to `Account`. Choose **Save Selection**. Reopen Entity Model from the step rail so the saved entity appears in Identity Role Lens.",
+        "Choose `accountId` under **Persistence identity**, then **Save Role Decisions**. Expand `createAccount` under Phase 2. Paste the contents of `{{ACCOUNT_PACK}}/samples/sample-createaccount-request.json` in Request JSON and the corresponding `sample-createaccount-response.json` in Response JSON.",
+        "Expand **Field Mappings**. For request and response, verify `accountId`, `customerId`, `status`, `balance`, `currencyCode`, and `openedAt` each point to `Account.<field>`. Save & Continue to Step 4."
+      ],
+      "commands": [],
+      "see": "The interface is named `account-servicing-account-api`. Six request mappings and six response mappings are saved.",
+      "ifnot": [
+        {
+          "symptom": "The persistence identity picker is missing",
+          "fix": "Save the entity and operation selection first, then reopen Step 3."
+        }
+      ],
+      "source": "app/templates/step3_entities.html:310",
+      "needs": {
+        "steps": [
+          2
+        ],
+        "values": [
+          "WORKDIR"
+        ]
+      }
+    },
+    {
+      "title": "Author the staging handoff",
+      "do": [
+        "Choose **+ Add Data Handoff**. Set name `account-staging-table`, version `1.0`, entity `Account` and table `account_staging`. Keep type `staging-table`.",
+        "Open **Manual DDL override (advanced)** and paste the entire contents of `{{ACCOUNT_PACK}}/contracts/account-staging-table.sql`. Preserve the `staging_row_id` primary key.",
+        "Add three mappings: `Account.accountId → account_id`, `Account.customerId → customer_id`, and `Account.balance → balance`. Choose **Save New & Continue**."
+      ],
+      "commands": [],
+      "see": "The effective SQL contains the primary key and the handoff has three mappings.",
+      "ifnot": [
+        {
+          "symptom": "The primary key is missing from the preview",
+          "fix": "Paste the complete reviewed SQL into the manual override. Regenerating from columns discards that override."
+        }
+      ],
+      "source": "app/templates/step4_handoffs.html:247",
+      "needs": {
+        "steps": [
+          3
+        ],
+        "values": [
+          "WORKDIR"
+        ]
+      }
+    },
+    {
+      "title": "Author the end-of-day file",
+      "do": [
+        "Choose **+ Add Downstream Interface**. Set interface name `account-eod`, version `1.0`, type **Fixed-width file**, and canonical entity `Account`.",
+        "Use **+ Add Field** five times. Enter field name, start and length in this order: `account_id 1 12`, `customer_id 13 12`, `status 25 10`, `balance 35 15`, `opened_at 50 8`.",
+        "Add five canonical-to-contract mappings: `Account.accountId → account_id`, `Account.customerId → customer_id`, `Account.status → status`, `Account.balance → balance`, `Account.openedAt → opened_at`. Choose **Save New & Continue**."
+      ],
+      "commands": [],
+      "see": "The saved downstream layout contains five fields and five mappings.",
+      "ifnot": [
+        {
+          "symptom": "A field starts in the preceding field",
+          "fix": "Check the width and the following one-based start. The final field starts at 50."
+        }
+      ],
+      "source": "app/templates/step5_downstream.html:427",
+      "needs": {
+        "steps": [
+          4
+        ],
+        "values": []
+      }
+    },
+    {
+      "title": "Keep all six derived rules",
+      "do": [
+        "Choose **Edit** for Account. Review maximum lengths of 12 for accountId, 12 for customerId and 3 for currencyCode. Status allows OPEN, CLOSED and FROZEN. Balance and openedAt have not-null rules.",
+        "Choose **Save rule-set**. Keep these six rules for the runtime comparison."
+      ],
+      "commands": [],
+      "see": "Studio reports Rule-set saved. The fresh project has six rules.",
+      "ifnot": [
+        {
+          "symptom": "The project has only the allowed-status rule",
+          "fix": "Check whether you opened the saved sample. A fresh project derives rules when first visiting Step 6."
+        }
+      ],
+      "source": "app/templates/step6_rules.html:1524",
+      "needs": {
+        "steps": [
+          5
+        ],
+        "values": []
+      }
+    },
+    {
+      "title": "Review the package",
+      "do": [
+        "Trace Account in the Contract Trace Lens. Open **Toggle Review Drawer** if necessary. Inspect **Completeness**, **Decision History** and **Manifest Diff**. Follow any manual follow-up item to its authoring step."
+      ],
+      "commands": [],
+      "see": "There are no manual follow-up items. The manifest refers to the authored interface, staging table and end-of-day file.",
+      "ifnot": [
+        {
+          "symptom": "Manual Follow-Up lists unresolved decisions",
+          "fix": "Return to the indicated screen, save the missing contract or mapping, and review again."
+        }
+      ],
+      "source": "app/templates/step7_review.html:918",
+      "needs": {
+        "steps": [
+          6
+        ],
+        "values": []
+      }
+    },
+    {
+      "title": "Generate, compare and stop",
+      "do": [
+        "Choose **Write to Disk**, **Validate Package**, **Generate App**, **Build** and **Run**. Paste the Local app base URL below.",
+        "Run the three calls below. Compare the exported project against the expected differences below. Choose **Stop**, then stop Studio and list the temporary folder as in Lab 1 step 11.",
+        "In the two exported packages, open app-definition.yaml and follow its file references. Compare the Account fields, the selected createAccount operation, the six mappings in each direction, the staging SQL and its three mappings, and the five-field downstream layout and its five mappings. Check the allowed-status rule in both sets. Compare the three HTTP results after running each app."
+      ],
+      "commands": [
+        {
+          "label": "Terminal 2",
+          "mode": "separate",
+          "lines": [
+            "curl -i -H 'Content-Type: application/json' -d '{\"accountId\":\"ACCT-S8-001\",\"customerId\":\"CUST-INPUT\",\"status\":\"OPEN\",\"balance\":1250.0,\"currencyCode\":\"USD\",\"openedAt\":\"2026-01-15\"}' http://127.0.0.1:{{APP_PORT}}/accounts",
+            "curl -i http://127.0.0.1:{{APP_PORT}}/accounts/ACCT-S8-001",
+            "curl -i http://127.0.0.1:{{APP_PORT}}/accounts/ACCT-MISSING"
+          ]
+        }
+      ],
+      "see": "Create returns **201**, read returns **200** with the same values, and the missing record returns **404**. Studio reports the app stopped.",
+      "ifnot": [
+        {
+          "symptom": "The create call reaches Studio instead of the generated app",
+          "fix": "Use the port shown under Local app base URL. H2 starts empty after each restart."
+        }
+      ],
+      "source": "docs/newcomer-journey.md:82",
+      "needs": {
+        "steps": [
+          7
+        ],
+        "values": [
+          "APP_PORT"
+        ]
+      }
+    }
+  ]
+}

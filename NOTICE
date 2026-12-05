@@ -4,3 +4,8 @@ Copyright 2026 Santosh Hommaradi
 Licensed under the Apache License, Version 2.0. See LICENSE.
 Third-party components retain their own licenses and notices; see the dependency
 inventories in docs/handover-evidence/. This notice does not relicense them.
+
+The Studio User Guide embeds Instrument Sans, Copyright 2022 The Instrument Sans
+Project Authors, and IBM Plex Mono, Copyright © 2017 IBM Corp., with Reserved
+Font Name "Plex". Both are distributed under the SIL Open Font License 1.1.
+Licenses and font provenance accompany the originals in docs/user-guide/src/fonts/.

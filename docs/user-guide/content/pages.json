@@ -1,0 +1,119 @@
+{
+  "paths": [
+    [
+      "Run the sample",
+      "lab-1",
+      "Open the saved Account project and make three calls to its generated app."
+    ],
+    [
+      "Build your own",
+      "lab-2",
+      "Author the same Account flow from its contracts and compare your result."
+    ],
+    [
+      "Studio screens",
+      "screens",
+      "Explore the controls, their inputs and the files they affect."
+    ],
+    [
+      "Troubleshooting",
+      "troubleshooting",
+      "Look up a message or a missing result."
+    ]
+  ],
+  "differences": [
+    [
+      "Upstream interface",
+      "account-servicing-account-api",
+      "account-api",
+      "Fresh selection derives the name from bounded context and entity."
+    ],
+    [
+      "Spec path",
+      "upstream/account-api-spec.json",
+      "contracts/account-api-spec.json",
+      "Studio stores uploaded specs under upstream/."
+    ],
+    [
+      "Mapping file",
+      "upstream/account-servicing-account-api-mapping.yaml",
+      "upstream/account-api-mapping.yaml",
+      "The interface name determines the mapping file name."
+    ],
+    [
+      "Account rules",
+      "Six",
+      "One allowed-status rule",
+      "Fresh ingest derives rules from the contract. Opening the sample retains its saved set."
+    ],
+    [
+      "Upstream version",
+      "Omitted",
+      "1.0",
+      "The fresh selection left the optional interface version unset."
+    ]
+  ],
+  "untoured": [
+    [
+      "Knowledge workspace",
+      "Knowledge Assist is off by default. Enabling it in Step 1 opens an optional local document workspace for evidence-backed suggestions. Both labs leave it off."
+    ],
+    [
+      "Regeneration preview",
+      "This opt-in flow compares an edited package with its managed baseline before applying changes. It belongs to later labs."
+    ],
+    [
+      "Project-open error",
+      "Studio explains why it could not read the uploaded project. Return to the project file control and open a supported Studio JSON snapshot. Use synthetic or approved data."
+    ]
+  ],
+  "docs": [
+    [
+      "Evaluate Studio in an organization",
+      "docs/compliance-and-portability.md"
+    ],
+    [
+      "Local and shared deployment",
+      "docs/deployment-model.md"
+    ],
+    [
+      "Contribute to Studio",
+      "CONTRIBUTING.md"
+    ],
+    [
+      "Account walkthrough",
+      "docs/newcomer-journey.md"
+    ]
+  ],
+  "a11y": "Studio can save Step 5 without announcing success to someone using VoiceOver. This happened in one Safari test. Three other cases still need testing. Studio tracks this as A11y-01.",
+  "privacy": "Use synthetic or approved content only. Studio does not sanitize uploaded or pasted content. Project state and exported packages can retain the original content.",
+  "kafka": "No maintained sample; not lab-tested; values are illustrative.",
+  "lab_cards": {
+    "lab-1": {
+      "stages": [
+        "Sample project",
+        "Generated app",
+        "201 · 200 · 404"
+      ],
+      "learn": [
+        "Open a saved Account project.",
+        "Generate and run the app.",
+        "Read an account back and recognise a missing record."
+      ],
+      "before": "Have Python 3.11, JDK 17 and Maven 3.9+ on macOS or Linux."
+    },
+    "lab-2": {
+      "stages": [
+        "Contract files",
+        "8 Studio steps",
+        "The same app"
+      ],
+      "learn": [
+        "Import the Account contract.",
+        "Map its fields and review six rules.",
+        "Compare your app with the sample."
+      ],
+      "before": "Complete Lab 1 Steps 1–4 first. The files come with your Studio checkout."
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "docs/newcomer-journey.md:41": {
+    "path": "docs/newcomer-journey.md",
+    "line": 41,
+    "snippet": "Check `java -version` and `mvn --version`: **both must use Java 17**. Set"
+  },
+  "docs/newcomer-journey.md:20": {
+    "path": "docs/newcomer-journey.md",
+    "line": 20,
+    "snippet": "Use Python 3.11, JDK 17 and Maven 3.9+, with access to PyPI and Maven"
+  },
+  "docs/newcomer-journey.md:16": {
+    "path": "docs/newcomer-journey.md",
+    "line": 16,
+    "snippet": "git clone --branch v5.0.0 --depth 1 https://github.com/edgeforge-suite/EdgeForgeStudio.git"
+  },
+  "docs/newcomer-journey.md:26": {
+    "path": "docs/newcomer-journey.md",
+    "line": 26,
+    "snippet": "python3.11 -m venv --copies .venv"
+  },
+  "docs/newcomer-journey.md:49": {
+    "path": "docs/newcomer-journey.md",
+    "line": 49,
+    "snippet": "export EDGEFORGE_STUDIO_STATE_DIR=\"$(mktemp -d)/studio-state\""
+  },
+  "docs/newcomer-journey.md:57": {
+    "path": "docs/newcomer-journey.md",
+    "line": 57,
+    "snippet": "Open `http://127.0.0.1:8080` in one browser session. **Open Project** with"
+  },
+  "docs/newcomer-journey.md:62": {
+    "path": "docs/newcomer-journey.md",
+    "line": 62,
+    "snippet": "For this preview flow, output must be inside the session workspace. In a second"
+  },
+  "docs/newcomer-journey.md:69": {
+    "path": "docs/newcomer-journey.md",
+    "line": 69,
+    "snippet": "Review Steps 2-7: `Account`, selected `createAccount`, explicit request/response"
+  },
+  "docs/newcomer-journey.md:78": {
+    "path": "docs/newcomer-journey.md",
+    "line": 78,
+    "snippet": "In Step 8 choose **Export**, **Validate**, **Generate**, **Build**, then **Run**."
+  },
+  "docs/newcomer-journey.md:82": {
+    "path": "docs/newcomer-journey.md",
+    "line": 82,
+    "snippet": "curl -i -H 'Content-Type: application/json' -d '{\"accountId\":\"ACCT-S8-001\",\"customerId\":\"CUST-INPUT\",\"status\":\"OPEN\",\"balance\":1250.0,\"curre"
+  },
+  "docs/newcomer-journey.md:89": {
+    "path": "docs/newcomer-journey.md",
+    "line": 89,
+    "snippet": "Stop the app using Step 8 **Stop**."
+  },
+  "app/templates/step2_upstream.html:74": {
+    "path": "app/templates/step2_upstream.html",
+    "line": 74,
+    "snippet": "<button{% if session.app_archetype == \"passthrough-router\" %} data-ef-guide=\"passthrough-upstream.classify\"{% else %} data-ef-guide=\"upstrea"
+  },
+  "app/templates/step3_entities.html:310": {
+    "path": "app/templates/step3_entities.html",
+    "line": 310,
+    "snippet": "<select data-ef-guide=\"entity-model.persistence-identity\" id=\"uxr-persistence-picker-{{ loop.index }}\" data-uxr-persistence-picker data-enti"
+  },
+  "app/templates/step4_handoffs.html:247": {
+    "path": "app/templates/step4_handoffs.html",
+    "line": 247,
+    "snippet": "<summary data-ef-guide=\"data-handoffs.manual-sql\" style=\"cursor:pointer;font-size:0.82rem;color:#6b7280;font-weight:600\">"
+  },
+  "app/templates/step5_downstream.html:427": {
+    "path": "app/templates/step5_downstream.html",
+    "line": 427,
+    "snippet": "<strong class=\"text-sm\">Field Name</strong><strong class=\"text-sm\">Start</strong><strong class=\"text-sm\">Length</strong><strong class=\"text-"
+  },
+  "app/templates/step6_rules.html:1524": {
+    "path": "app/templates/step6_rules.html",
+    "line": 1524,
+    "snippet": "showStatus('save-status', 'Rule-set saved.', 'success');"
+  },
+  "app/templates/step7_review.html:918": {
+    "path": "app/templates/step7_review.html",
+    "line": 918,
+    "snippet": "<h5>Manual Follow-Up</h5>"
+  }
+}
