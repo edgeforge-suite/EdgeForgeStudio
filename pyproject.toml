@@ -52,7 +52,7 @@ include = ["app*"]
 
 [tool.setuptools.package-data]
 app = [
-    "templates/*.html",
+    "templates/**/*.html",
     "static/favicon.svg",
     "static/css/*.css",
     "static/js/*.js",

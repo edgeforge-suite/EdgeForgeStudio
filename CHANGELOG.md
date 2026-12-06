@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Include the rate-limit and upload-rejection pages when Studio is installed from a wheel.
+
 ## v5.0.0 — Source changes
 
 - Align Studio package/runtime metadata at 5.0.0 and prepare Org source
