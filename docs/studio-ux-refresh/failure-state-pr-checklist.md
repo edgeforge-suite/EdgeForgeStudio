@@ -71,8 +71,8 @@ invented thresholds, no universal interaction rules; the *treatment* is the surf
   unchanged. The [proposed §7.3 sequencing change](implementation-design.md#a11y-01-v5-baseline-deferral)
   remains non-operative until the Studio and Engine/Suite amendments are independently reviewed and
   merged; once active, A11y-01 alone will not block source publication, internal baselines/tags,
-  public releases, or promoted demos. A11y-01 remains an
-  [open known limitation](https://github.com/santosh-sh/EdgeForgeStudio/issues/302), and structural
+  public releases, or promoted demos. Report observations in [Studio #11](https://github.com/edgeforge-suite/EdgeForgeStudio/issues/11)
+  (original record: private Studio issue #302). The structural
   save-announcement checks remain active and mandatory.
 
 *Do not encode specific treatments here (ellipsis vs truncation, collapse thresholds, exact error codes,

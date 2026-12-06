@@ -56,7 +56,7 @@
   the single presentation.
 - Preserved the existing manifest and project schemas. This is unreleased metadata only: no `v5` tag
   or release is authorized. A11y-01 remains an
-  [open known limitation](https://github.com/santosh-sh/EdgeForgeStudio/issues/302): one native
+  open known limitation (now tracked publicly in [Studio #11](https://github.com/edgeforge-suite/EdgeForgeStudio/issues/11)), originally recorded in private Studio issue #302: one native
   desktop successful-save observation failed and three cases remain untested. In native Safari with
   VoiceOver and its Caption Panel, save a valid Step 5 downstream interface in desktop split view:
   the save may succeed without its outcome being spoken. Issue #302 is currently private and visible
@@ -64,8 +64,8 @@
   private must include this impact and reproduction summary in an audience-accessible notice; link
   issue #302 as a public contribution path only if it becomes public. The proposed policy
   making A11y-01 alone non-blocking for source publication, internal baselines/tags, public releases,
-  and promoted demos becomes operative only after [Studio PR #299](https://github.com/santosh-sh/EdgeForgeStudio/pull/299)
-  and [Engine/Suite PR #313](https://github.com/santosh-sh/EdgeForge/pull/313) are independently
+  and promoted demos becomes operative only after private Studio PR #299
+  and private Engine PR #313 are independently
   reviewed and merged. The requirement and all four native cases remain open; no complete
   accessibility, tag, release, or promoted-demo authorization is claimed here.
 

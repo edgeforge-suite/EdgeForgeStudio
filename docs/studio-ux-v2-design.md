@@ -4,8 +4,8 @@
 > It was grounded in the then-current post-Kafka/post-KS Studio baseline through PR #70.
 > For current implementation truth, use [`studio-context.md`](studio-context.md) and
 > [`studio-architecture.md`](studio-architecture.md); for current suite planning, use the
-> [Engine enterprise roadmap](https://github.com/santosh-sh/EdgeForge/blob/main/docs/enterprise-readiness-roadmap.md)
-> and its [generated tracker](https://github.com/santosh-sh/EdgeForge/tree/main/docs/tracker).
+> [Engine enterprise roadmap](https://github.com/edgeforge-suite/EdgeForge/blob/main/docs/enterprise-readiness-roadmap.md)
+> and its [dated tracker snapshot](https://github.com/edgeforge-suite/EdgeForge/tree/main/docs/tracker).
 >
 > Live app status at time of writing: **UP** (http://127.0.0.1:38081 reachable).
 > All assertions in this document are grounded in code truth (templates + routes),

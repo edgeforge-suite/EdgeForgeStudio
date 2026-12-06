@@ -30,7 +30,7 @@ requires review/re-proof.
 ## Third-Party Treatment
 
 One focused source check used Engine's merged
-[attribution account](https://github.com/santosh-sh/EdgeForge/blob/89f1030b75b6d7c877861cbf8d0ed1556d8315a5/docs/third-party-attribution.md#open-banking-specification)
+[attribution account](https://github.com/edgeforge-suite/EdgeForge/blob/26464cf0972015148bd1dd6ec640b48d26373c39/docs/third-party-attribution.md#open-banking-specification)
 and the official
 [Open Banking v4.0.1 artifact](https://github.com/OpenBankingUK/read-write-api-specs/blob/v4.0.1/dist/openapi/payment-initiation-openapi.yaml).
 Engine's full-spec identity/notice does not establish Studio's small excerpt's
