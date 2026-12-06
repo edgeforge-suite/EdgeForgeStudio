@@ -2,6 +2,14 @@
 
 ## Current release guidance
 
+The [v5.0.0 Release](https://github.com/edgeforge-suite/EdgeForgeStudio/releases/tag/v5.0.0) was published on
+23 November 2026 (US Central). It identifies the tagged source and the later
+independent review. For current reporting routes, see [SECURITY.md](../SECURITY.md).
+
+### Preparation record for v5.0.0
+
+The prerequisites and pending decisions below describe preparation before that release.
+
 The source repository is
 [edgeforge-suite/EdgeForgeStudio](https://github.com/edgeforge-suite/EdgeForgeStudio).
 The selected v5 successor sources, execution and justified reuse are recorded in

@@ -1,18 +1,21 @@
 # EdgeForge Studio
 
-> **Current implementation (5.0.0 source baseline):** Studio is the human-facing FastAPI
-> companion app for the EdgeForge suite. The current baseline includes CRUD,
-> passthrough-router, Kafka integration, file/XML/SOAP edge-contract authoring,
-> Evidence Trail metadata, shared-mode session isolation, root-constrained Engine
-> invocation, Studio L2/L4/L5 smoke harness entries, and the feature-flagged
-> regen-preview maintain flow.
+Use Studio to review how an application exchanges data before generating its
+replacement. Open an example, inspect its API, file layout and staging table,
+then export the reviewed definition. Studio calls the EdgeForge Engine to generate
+a standalone Spring Boot project. Knowledge Assist is optional and off by default.
 
-**Generate reviewed EdgeForge manifest packages without hand-authoring the manifest.**
-
-EdgeForge Studio helps an author capture intent, ingest upstream contracts,
-review Knowledge Assist suggestions, export a valid EdgeForge package, and invoke
-the EdgeForge Engine for validation/generation. Studio does **not** generate code
-itself; the Engine owns generation.
+- **Try Studio:** the [illustrated Studio Guide](https://edgeforgesuite.com/guide/)
+  walks you through the synthetic Account sample. Lab 1 runs the saved project.
+  Lab 2 builds it from its contracts.
+- **Change and regenerate:** the
+  [Markdown Account walkthrough](docs/newcomer-journey.md)
+  shows how to add your own code and verify that it survives regeneration.
+- **Try the Engine alone:** the
+  [Workspace/Item quickstart](https://github.com/edgeforge-suite/EdgeForge/blob/main/docs/quickstart.md)
+  generates and runs the bundled example from the command line.
+- **Assess a use case:** the [Suite website](https://edgeforgesuite.com/)
+  explains the supported app types and what your team owns.
 
 > **Accessibility known limitation:** A11y-01 remains open. In one native Safari/VoiceOver
 > desktop observation, a successful Step 5 save completed visually but its outcome was not spoken;
@@ -29,8 +32,7 @@ itself; the Engine owns generation.
 Studio source is licensed under [Apache-2.0](LICENSE), copyright Santosh Hommaradi;
 see [NOTICE](NOTICE) and the DCO 1.1 contribution guidance. The source repository is
 [edgeforge-suite/EdgeForgeStudio](https://github.com/edgeforge-suite/EdgeForgeStudio).
-Source-and-tags publication requires the recorded publication checks, including
-maintainer publication authorization and verified reporting routes.
+The [Studio v5.0.0 Release](https://github.com/edgeforge-suite/EdgeForgeStudio/releases/tag/v5.0.0) records the published source and its review.
 See [publication preparation](docs/publication-preparation.md) for the release requirements,
 [CONTRIBUTING.md](CONTRIBUTING.md) for contribution/review guidance, and
 [SECURITY.md](SECURITY.md) before reporting a suspected vulnerability.
@@ -70,9 +72,7 @@ Later independent approval is recorded separately. The
 retain the preceding selection's scope. Use the exact successor sources named in
 the November 14 results and [pairing guide](https://github.com/edgeforge-suite/EdgeForge/blob/e33869e6ba595e280a4631dbf11e451fb33fe2a6/docs/suite-release-pairing.md) for v5;
 documentation successors on main do not replace
-them. Tags and public Releases require separate authorization. When verified
-`v5.0.0` tags and Release records are available, use them for the published
-selection, validation and limitations; a package version alone is not a release.
+them. The Studio Release linked above identifies the published revision and its limitations.
 
 | Baseline | Meaning |
 |---|---|
@@ -365,5 +365,5 @@ non-blocking during this handover polish pass.
 - [docs/studio-context.md](docs/studio-context.md) — current implementation baseline and handoff context
 - [docs/deployment-model.md](docs/deployment-model.md) — local/shared deployment posture
 - [docs/handover-evidence/README.md](docs/handover-evidence/README.md) — enterprise handover evidence
-- [Publication preparation](docs/publication-preparation.md) — remaining maintainer decisions and unpublished starter drafts
+- [Publication preparation](docs/publication-preparation.md) — release preparation history and starter-task drafts
 - [CHANGELOG.md](CHANGELOG.md) — milestone summary

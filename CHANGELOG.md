@@ -8,8 +8,8 @@
   The entries below are promoted from the former v4.2.0 Unreleased section;
   their historical results are distinct from the completed selected-source
   [technical acceptance](docs/publication-preparation.md#current-release-guidance).
-  This section records source changes, not a release date or proof of publication;
-  publication is recorded by separately authorized tags and Release records.
+  The [Studio v5.0.0 Release](https://github.com/edgeforge-suite/EdgeForgeStudio/releases/tag/v5.0.0) was published on 23 November 2026 (US Central).
+  The entries below describe the preparation and checks leading up to it.
 
 - Clarify independent community maintenance and optional self-managed enterprise
   adoption; use neutral publication-authorization wording in preparation
