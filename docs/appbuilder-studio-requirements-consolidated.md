@@ -5,8 +5,8 @@
 > uses the coordinated manifest 2.0 contract; the manifest section below is updated to that
 > current boundary. For current implementation status, see [`studio-context.md`](studio-context.md).
 > For architecture, see [`studio-architecture.md`](studio-architecture.md). Current suite planning
-> lives in the Engine [enterprise readiness roadmap](https://github.com/santosh-sh/EdgeForge/blob/main/docs/enterprise-readiness-roadmap.md)
-> and [generated tracker](https://github.com/santosh-sh/EdgeForge/tree/main/docs/tracker).
+> lives in the Engine [enterprise readiness roadmap](https://github.com/edgeforge-suite/EdgeForge/blob/main/docs/enterprise-readiness-roadmap.md)
+> and [dated tracker snapshot](https://github.com/edgeforge-suite/EdgeForge/tree/main/docs/tracker).
 
 > This document is the corrected and enhanced version of the original Codex prompt,
 > verified against the actual EdgeForge Engine repo at

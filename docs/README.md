@@ -3,6 +3,8 @@
 This index points to the current Studio handover, architecture, operations, and
 historical design documents.
 
+Some pre-v5 reviews and run records cite private development history; those links don't open for public readers. Use the [Suite roadmap](https://github.com/edgeforge-suite/EdgeForge/blob/main/docs/enterprise-readiness-roadmap.md) for current direction and this repository's [Issues](https://github.com/edgeforge-suite/EdgeForgeStudio/issues) page to find or claim work.
+
 ## Current Baseline
 
 - [Studio User Guide](user-guide/README.md) — interactive screen tours and two hands-on Account labs.

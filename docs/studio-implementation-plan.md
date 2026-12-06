@@ -4,8 +4,8 @@
 > history. It is not current implementation or planning authority. Use
 > [`studio-context.md`](studio-context.md) and [`studio-architecture.md`](studio-architecture.md)
 > for current Studio truth. Current suite planning lives in the Engine
-> [enterprise readiness roadmap](https://github.com/santosh-sh/EdgeForge/blob/main/docs/enterprise-readiness-roadmap.md)
-> and [generated tracker](https://github.com/santosh-sh/EdgeForge/tree/main/docs/tracker).
+> [enterprise readiness roadmap](https://github.com/edgeforge-suite/EdgeForge/blob/main/docs/enterprise-readiness-roadmap.md)
+> and [dated tracker snapshot](https://github.com/edgeforge-suite/EdgeForge/tree/main/docs/tracker).
 >
 > **2026-08-22 reconciliation:** shared multi-session isolation has shipped;
 > passthrough navigation now uses `/upstream` and `/passthrough` and is regression-tested;
@@ -43,8 +43,8 @@ added the bounded field-suggestion-only KS MVP on top of that Engine MCP foundat
 
 The former backlog pointer in this plan has been superseded. Current planning uses:
 
-- [Engine enterprise readiness roadmap](https://github.com/santosh-sh/EdgeForge/blob/main/docs/enterprise-readiness-roadmap.md)
-- [Generated suite tracker](https://github.com/santosh-sh/EdgeForge/tree/main/docs/tracker)
+- [Engine enterprise readiness roadmap](https://github.com/edgeforge-suite/EdgeForge/blob/main/docs/enterprise-readiness-roadmap.md)
+- [Dated tracker snapshot](https://github.com/edgeforge-suite/EdgeForge/tree/main/docs/tracker)
 
 ## Historical Immediate Sequence
 
@@ -119,8 +119,8 @@ polish and broader future KS scope, not MVP acceptance proof.
 
 Studio work should use the current suite-level planning anchors:
 
-- [Engine enterprise readiness roadmap](https://github.com/santosh-sh/EdgeForge/blob/main/docs/enterprise-readiness-roadmap.md)
-- [Generated suite tracker](https://github.com/santosh-sh/EdgeForge/tree/main/docs/tracker)
+- [Engine enterprise readiness roadmap](https://github.com/edgeforge-suite/EdgeForge/blob/main/docs/enterprise-readiness-roadmap.md)
+- [Dated tracker snapshot](https://github.com/edgeforge-suite/EdgeForge/tree/main/docs/tracker)
 
 What that means in practice:
 

@@ -6,6 +6,8 @@ The [v5.0.0 Release](https://github.com/edgeforge-suite/EdgeForgeStudio/releases
 23 November 2026 (US Central). It identifies the tagged source and the later
 independent review. For current reporting routes, see [SECURITY.md](../SECURITY.md).
 
+For current work on XR-3 (blocking lint), see [Studio #14](https://github.com/edgeforge-suite/EdgeForgeStudio/issues/14).
+
 ### Preparation record for v5.0.0
 
 The prerequisites and pending decisions below describe preparation before that release.
@@ -201,9 +203,8 @@ a green documentation PR does not establish completion.
   cases. Existing automated checks remain binding and do not establish speech.
   The policy merged through Studio #299 and Engine #313 makes A11y-01 alone
   non-blocking; authorized public releases/demos still require an audience-accessible
-  impact/reproduction notice. [Issue #302](https://github.com/santosh-sh/EdgeForgeStudio/issues/302)
-  belongs to the private pre-v5 development archive; it is not a public
-  contribution path in this repository. This is not accessibility certification.
+  impact/reproduction notice. Report observations in [Studio #11](https://github.com/edgeforge-suite/EdgeForgeStudio/issues/11)
+  (original record: private Studio issue #302). This is not accessibility certification.
 - **Image:** the lean image lacks Java font-rendering support by default. Text
   measurement/report/PDF/spreadsheet consumers may need an explicitly extended
   and assessed image. Open findings and coverage exclusions remain visible in

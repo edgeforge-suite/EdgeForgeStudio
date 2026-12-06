@@ -142,9 +142,9 @@ host encryption, reverse-proxy policy, or adopter infrastructure controls. See
 
 Suite-wide planning is owned by the Engine repository:
 
-- [Enterprise readiness roadmap](https://github.com/santosh-sh/EdgeForge/blob/main/docs/enterprise-readiness-roadmap.md)
+- [Enterprise readiness roadmap](https://github.com/edgeforge-suite/EdgeForge/blob/main/docs/enterprise-readiness-roadmap.md)
   is the narrative source of truth.
-- [Generated suite tracker](https://github.com/santosh-sh/EdgeForge/tree/main/docs/tracker)
+- [Dated tracker snapshot](https://github.com/edgeforge-suite/EdgeForge/tree/main/docs/tracker)
   is the derived task view; its source data, not the generated page, is edited.
 
 Within Studio, this document and [Studio architecture](studio-architecture.md)
@@ -163,15 +163,13 @@ not override current code, tests, this baseline, or the suite roadmap.
   structural, keyboard-only, screen-reader navigation, live-region, and writer-to-region checks stay
   binding. A11y-01 alone no longer blocks source publication, internal
   baselines/tags, public releases, or promoted demos under the coordinated policy merged in
-  [Studio PR #299](https://github.com/santosh-sh/EdgeForgeStudio/pull/299) and the
-  [companion Engine/Suite PR #313](https://github.com/santosh-sh/EdgeForge/pull/313), following
+  private Studio PR #299 and the
+  companion private Engine PR #313, following
   independent review (merges: Studio `56354ce`, Engine `d8f50c0`). This exception applies only to
   A11y-01 and does not waive another acceptance gate or
-  support a claim of complete accessibility. [Studio issue #302](https://github.com/santosh-sh/EdgeForgeStudio/issues/302)
-  records the impact and reproduction and is publication-ready, but the private Studio repository
-  restricts access to authorized readers. Any authorized public release or promoted demo while Studio
-  remains private must carry an audience-accessible notice of the impact and reproduction; link #302
-  as a public contribution path only if it becomes public. See the
+  support a claim of complete accessibility. Record native observations in [Studio #11](https://github.com/edgeforge-suite/EdgeForgeStudio/issues/11)
+  (original record: private Studio issue #302). Authorized public releases and promoted demos
+  must carry an audience-accessible notice of the impact and reproduction steps. See the
   [amendment](studio-ux-refresh/implementation-design.md#a11y-01-v5-baseline-deferral)
   and [observation record](studio-ux-refresh/pr24a-a11y-walkthrough.md#a11y-01-v5-deferral-evidence).
 - Proxy/OIDC authentication, SSO, RBAC, and adopter identity-provider wiring are
