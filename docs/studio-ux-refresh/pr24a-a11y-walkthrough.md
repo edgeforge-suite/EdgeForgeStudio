@@ -2,7 +2,10 @@
 
 Date: 2026-07-24
 
-> **Current policy notice (revised 2026-09-21):** the July walkthrough below remains historical
+For current A11y-01 observations, follow the [reproduction steps](#current-reproduction--a11y-01)
+and report the results in [Studio issue #11](https://github.com/edgeforge-suite/EdgeForgeStudio/issues/11).
+
+> **Historical policy notice (revised 2026-09-21):** the July walkthrough below remains historical
 > evidence. The proposed [§7.3 amendment](implementation-design.md#a11y-01-v5-baseline-deferral) is
 > non-operative until the Studio and Engine/Suite amendments are independently reviewed and merged.
 > Once active, A11y-01 remains an open known limitation but alone no longer blocks source publication,
