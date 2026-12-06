@@ -13,7 +13,10 @@ from app.middleware.browser_security import (
 )
 from app.middleware.request_context import StudioRequestContextMiddleware
 from app.middleware.resource_limits import ResourceControlMiddleware
-from app.middleware.upload_request_policy import UploadRequestPolicyMiddleware
+from app.middleware.upload_request_policy import (
+    InspectionRequestLimitMiddleware,
+    UploadRequestPolicyMiddleware,
+)
 from app.paths import STATIC_DIR
 from app.routes import (
     downstream,
@@ -54,6 +57,7 @@ app = FastAPI(
 
 # Starlette wraps middleware in reverse registration order. Resource controls sit
 # after context/CSRF but before routes; upload and browser policy stay outermost.
+app.add_middleware(InspectionRequestLimitMiddleware)
 app.add_middleware(ResourceControlMiddleware)
 app.add_middleware(StudioRequestContextMiddleware)
 app.add_middleware(UploadRequestPolicyMiddleware)

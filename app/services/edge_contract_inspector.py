@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import re
 import xml.etree.ElementTree as ET
-from io import StringIO
 from typing import Any
 
 from app.services.edge_contracts import SOAP_WSDL_TYPE, XML_XSD_TYPE, clean_text
@@ -27,16 +26,24 @@ def _namespace(tag: str) -> str | None:
     return None
 
 
-def _collect_namespaces(content: str) -> dict[str, str]:
-    namespaces: dict[str, str] = {}
-    try:
-        for event, item in ET.iterparse(StringIO(content), events=("start-ns",)):
-            if event == "start-ns":
-                prefix, uri = item
-                namespaces[prefix or ""] = uri
-    except ET.ParseError:
-        return {}
-    return namespaces
+class _ForbiddenDoctype(ValueError):
+    pass
+
+
+class _InspectionTreeBuilder(ET.TreeBuilder):
+    """Reject DTDs at the XML parser boundary, after encoding detection."""
+
+    def __init__(self, namespaces: dict[str, str] | None) -> None:
+        super().__init__()
+        self.namespaces = namespaces
+
+    def start_ns(self, prefix: str, uri: str) -> None:
+        if self.namespaces is not None:
+            self.namespaces[prefix or ""] = uri
+
+    def doctype(self, name: str, pubid: str | None, system: str | None) -> None:
+        # Entity declarations require a DTD. Reject it before its subset is read.
+        raise _ForbiddenDoctype
 
 
 def _has_forbidden_xml_declaration(text: str) -> bool:
@@ -96,24 +103,21 @@ def _parse_xml(
     content: str | bytes,
     *,
     label: str,
+    namespaces: dict[str, str] | None = None,
 ) -> tuple[ET.Element | None, list[str]]:
     """Parse XML while refusing active DTD and entity declarations."""
-    if isinstance(content, bytes):
-        source: str | bytes = content
-        # Strip XML-encoding NUL padding only for the declaration guard. The
-        # original bytes still go to ElementTree so their XML declaration
-        # controls decoding just as it does when the Engine parses the file.
-        guarded = source.replace(b"\x00", b"").decode("latin-1")
-        forbidden = _has_forbidden_xml_declaration(guarded)
-    else:
-        source = clean_text(content) or ""
-        forbidden = _has_forbidden_xml_declaration(source)
+    source = content if isinstance(content, bytes) else clean_text(content) or ""
     if not source:
         return None, [f"Paste {label} content before inspection. Reference-only contracts can still export if complete."]
-    if forbidden:
-        return None, [f"{label} inspection does not allow DTD or entity declarations."]
     try:
-        return ET.fromstring(source), []
+        # Preserve the existing diagnostic for malformed declaration-like text.
+        if isinstance(source, str) and _has_forbidden_xml_declaration(source):
+            raise _ForbiddenDoctype
+        parser = ET.XMLParser(target=_InspectionTreeBuilder(namespaces))
+        parser.feed(source)
+        return parser.close(), []
+    except _ForbiddenDoctype:
+        return None, [f"{label} inspection does not allow DTD or entity declarations."]
     except ET.ParseError as exc:
         return None, [f"Malformed {label}: {exc}"]
 
@@ -250,11 +254,11 @@ def _namespace_alias(target_namespace: str | None, namespaces: dict[str, str]) -
 
 
 def inspect_xml_xsd(content: str) -> dict[str, Any]:
-    root, errors = _parse_xml(content, label="XSD")
+    namespaces: dict[str, str] = {}
+    root, errors = _parse_xml(content, label="XSD", namespaces=namespaces)
     if errors:
         return {"ok": False, "candidates": {}, "selected": {}, "warnings": [], "errors": errors}
 
-    namespaces = _collect_namespaces(content)
     target_namespace = root.attrib.get("targetNamespace") if root is not None else None
     alias = _namespace_alias(target_namespace, namespaces)
     warnings: list[str] = []

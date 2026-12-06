@@ -321,3 +321,22 @@ def test_inspect_xml_xsd_handles_very_long_text_value_without_hanging():
         f"very long text value inspection took {elapsed:.2f}s, expected a bounded result"
     )
     _assert_bounded_deterministic_result(result)
+
+
+@pytest.mark.parametrize("encoding", ["utf-16-be", "utf-16-le"])
+@pytest.mark.parametrize("label", ["XSD", "WSDL"])
+def test_byte_documents_preserve_encoding_and_reject_doctype(encoding, label):
+    from app.services.edge_contract_inspector import _parse_xml
+
+    preamble = '<?xml version="1.0" encoding="UTF-16"?>'
+    bom = b"\xfe\xff" if encoding == "utf-16-be" else b"\xff\xfe"
+
+    def encode_document(xml: str) -> bytes:
+        return bom + (preamble + xml).encode(encoding)
+
+    root, errors = _parse_xml(encode_document("<schema>résumé</schema>"), label=label)
+    assert errors == []
+    assert root is not None and root.text == "résumé"
+    root, errors = _parse_xml(encode_document("<!DOCTYPE schema><schema/>"), label=label)
+    assert root is None
+    assert errors == [f"{label} inspection does not allow DTD or entity declarations."]
