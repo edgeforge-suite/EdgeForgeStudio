@@ -310,6 +310,22 @@ def test_inspect_xml_xsd_handles_large_flat_document_without_hanging():
     _assert_bounded_deterministic_result(result)
 
 
+def test_byte_parser_rejects_empty_doctype_without_text_precheck(monkeypatch):
+    from app.services import edge_contract_inspector as inspector
+
+    # Isolate the parser decision from the preliminary text check.
+    monkeypatch.setattr(inspector, "_has_forbidden_xml_declaration", lambda _text: False)
+
+    root, errors = inspector._parse_xml("<schema/>".encode("utf-16"), label="XSD")
+    assert errors == []
+    assert root is not None and root.tag == "schema"
+
+    document = "<!DOCTYPE schema><schema/>".encode("utf-16")
+    root, errors = inspector._parse_xml(document, label="XSD")
+    assert root is None
+    assert errors == ["XSD inspection does not allow DTD or entity declarations."]
+
+
 def test_inspect_xml_xsd_handles_very_long_text_value_without_hanging():
     content = "<root><item>" + ("x" * 1_000_000) + "</item></root>"
 
