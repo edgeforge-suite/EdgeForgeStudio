@@ -17,7 +17,10 @@ from app.middleware.browser_security import (
     BROWSER_SECURITY_HEADERS,
     BrowserSecurityHeadersMiddleware,
 )
-from app.middleware.upload_request_policy import UploadRequestPolicyMiddleware
+from app.middleware.upload_request_policy import (
+    InspectionRequestLimitMiddleware,
+    UploadRequestPolicyMiddleware,
+)
 from app.services.upload_limits import (
     DEFAULT_MAX_UPLOAD_BYTES,
     KNOWLEDGE_UPLOAD_POLICY,
@@ -25,6 +28,7 @@ from app.services.upload_limits import (
     OPENAPI_UPLOAD_POLICY,
     PROJECT_UPLOAD_POLICY,
     UploadFilePolicyError,
+    max_inspection_bytes,
     multipart_request_limit_bytes,
     validate_upload_file,
 )
@@ -474,3 +478,60 @@ def test_early_rejections_keep_browser_headers(path, expected_content_type):
         }
     else:
         assert "Upload not accepted" in response.text
+
+
+@pytest.mark.parametrize("direction", ["upstream", "downstream"])
+@pytest.mark.parametrize("length", [None, b"3", b"5"])
+def test_inspection_limit_counts_real_bytes(monkeypatch, direction, length):
+    monkeypatch.setenv("EDGEFORGE_STUDIO_MAX_INSPECTION_BYTES", "4")
+    headers = [(b"content-type", b"application/json")]
+    if length is not None:
+        headers.append((b"content-length", length))
+    received = []
+    sent, calls = _run_asgi(
+        InspectionRequestLimitMiddleware(_bounded_app(received)),
+        _scope(f"/{direction}/edge-contract/inspect", headers),
+        [
+            {"type": "http.request", "body": b"123", "more_body": True},
+            {"type": "http.request", "body": b"45", "more_body": False},
+        ],
+    )
+    assert _status(sent) == 413
+    assert b"4-byte limit" in sent[-1]["body"]
+    assert calls == (0 if length == b"5" else 2)
+    assert received == []
+
+
+def test_inspection_at_limit_reaches_route(monkeypatch):
+    monkeypatch.setenv("EDGEFORGE_STUDIO_MAX_INSPECTION_BYTES", "4")
+    received = []
+    sent, _ = _run_asgi(
+        InspectionRequestLimitMiddleware(_bounded_app(received)),
+        _scope("/upstream/edge-contract/inspect", []),
+        [
+            {"type": "http.request", "body": b"12", "more_body": True},
+            {"type": "http.request", "body": b"34", "more_body": False},
+        ],
+    )
+    assert _status(sent) == 204
+    assert b"".join(message["body"] for message in received) == b"1234"
+
+
+@pytest.mark.parametrize("value", [None, "0", "-1", "invalid"])
+def test_inspection_limit_defaults_to_two_mib(monkeypatch, value):
+    if value is None:
+        monkeypatch.delenv("EDGEFORGE_STUDIO_MAX_INSPECTION_BYTES", raising=False)
+    else:
+        monkeypatch.setenv("EDGEFORGE_STUDIO_MAX_INSPECTION_BYTES", value)
+    assert max_inspection_bytes() == 2 * 1024 * 1024
+
+
+def test_inspection_limit_applies_when_studio_is_mounted(monkeypatch):
+    monkeypatch.setenv("EDGEFORGE_STUDIO_MAX_INSPECTION_BYTES", "4")
+    scope = _scope("/studio/upstream/edge-contract/inspect", [(b"content-length", b"5")])
+    scope["root_path"] = "/studio"
+    received = []
+    sent, calls = _run_asgi(InspectionRequestLimitMiddleware(_bounded_app(received)), scope, [])
+    assert _status(sent) == 413
+    assert calls == 0
+    assert received == []

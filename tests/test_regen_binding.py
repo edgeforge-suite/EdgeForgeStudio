@@ -711,6 +711,21 @@ def test_regen_status_ignores_include_text_inside_an_xml_comment(monkeypatch, tm
     assert regen_status(session) == "regenerate-ready"
 
 
+@pytest.mark.parametrize("encoding", ["utf-16-be", "utf-16-le"])
+@pytest.mark.parametrize("root_kind", ["xsd", "wsdl"])
+def test_encoded_contract_regeneration_keeps_non_ascii_include(encoding, root_kind):
+    schema = _xsd_including("types/résumé.xsd")
+    document = schema
+    if root_kind == "wsdl":
+        document = (
+            '<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">'
+            f"<wsdl:types>{schema}</wsdl:types></wsdl:definitions>"
+        )
+    bom = b"\xfe\xff" if encoding == "utf-16-be" else b"\xff\xfe"
+    content = bom + document.encode(encoding)
+    assert _xml_include_targets(content, root_kind=root_kind) == ["types/résumé.xsd"]
+
+
 def test_xml_include_targets_parses_instead_of_scanning_text():
     """Unit-level statement of the include-discovery contract."""
     # Character references decode to the real filename.

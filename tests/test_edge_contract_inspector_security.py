@@ -1,26 +1,8 @@
-"""XML/XSD and SOAP/WSDL content-inspection security acceptance tests.
+"""Security acceptance tests for XML/XSD and SOAP/WSDL inspection.
 
-Covers three properties of `app/services/edge_contract_inspector.py`:
-
-1. The DOCTYPE/ENTITY guard shared by `inspect_xml_xsd` and
-   `inspect_soap_wsdl` (via `_parse_xml`) categorically blocks XXE
-   (external-entity file-read/SSRF) and billion-laughs-style internal
-   entity expansion, because entities can only be declared inside a
-   DOCTYPE - there is no separate code path to test for "billion laughs",
-   the same regex closes both.
-2. `xs:include`/`xs:import` `schemaLocation` and `wsdl:import` `location`
-   values are only ever interpolated into a warning string - Studio never
-   opens or fetches them, so path-traversal/absolute-path/file-uri/SSRF
-   values passed there are inert (not applicable as "path traversal" in
-   the traditional sense, since these endpoints take pasted content, not
-   file paths).
-3. No depth/size bound exists anywhere in this module today. These tests
-   probe (rather than assume) what actually happens on deeply nested or
-   very large well-formed documents.
-
-This is a test-only PR: no production code is changed here. Any gap this
-suite reveals is documented in the PR description as a candidate follow-up
-[FIX] PR rather than patched inline.
+These exercise parser-level DTD rejection, inert schema references, and
+behavior on large or deeply nested documents. HTTP request-body limits
+are covered separately by the upload-policy and resource-limit tests.
 """
 
 import time
@@ -310,6 +292,22 @@ def test_inspect_xml_xsd_handles_large_flat_document_without_hanging():
     _assert_bounded_deterministic_result(result)
 
 
+def test_byte_parser_rejects_empty_doctype_without_text_precheck(monkeypatch):
+    from app.services import edge_contract_inspector as inspector
+
+    # Isolate the parser decision from the preliminary text check.
+    monkeypatch.setattr(inspector, "_has_forbidden_xml_declaration", lambda _text: False)
+
+    root, errors = inspector._parse_xml("<schema/>".encode("utf-16"), label="XSD")
+    assert errors == []
+    assert root is not None and root.tag == "schema"
+
+    document = "<!DOCTYPE schema><schema/>".encode("utf-16")
+    root, errors = inspector._parse_xml(document, label="XSD")
+    assert root is None
+    assert errors == ["XSD inspection does not allow DTD or entity declarations."]
+
+
 def test_inspect_xml_xsd_handles_very_long_text_value_without_hanging():
     content = "<root><item>" + ("x" * 1_000_000) + "</item></root>"
 
@@ -321,3 +319,48 @@ def test_inspect_xml_xsd_handles_very_long_text_value_without_hanging():
         f"very long text value inspection took {elapsed:.2f}s, expected a bounded result"
     )
     _assert_bounded_deterministic_result(result)
+
+
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-16-le", "utf-16-be"])
+def test_forbidden_declaration_aborts_native_parse_before_harmless_comment(monkeypatch, encoding):
+    from xml.parsers import expat
+
+    from app.services.edge_contract_inspector import _parse_xml
+
+    create_parser = expat.ParserCreate
+    parsers = []
+
+    def observe_parser(*args, **kwargs):
+        parser = create_parser(*args, **kwargs)
+        parsers.append(parser)
+        return parser
+
+    monkeypatch.setattr(expat, "ParserCreate", observe_parser)
+    document = "<!DOCTYPE schema [<!--marker-->]><schema/>".encode(encoding)
+    root, errors = _parse_xml(document, label="XSD")
+
+    assert root is None
+    assert errors == ["XSD inspection does not allow DTD or entity declarations."]
+    assert len(parsers) == 1
+    parser = parsers[0]
+    assert parser.ErrorCode == expat.errors.codes[expat.errors.XML_ERROR_ABORTED]
+    assert 0 <= parser.ErrorByteIndex <= document.index("<!--marker-->".encode(encoding))
+
+
+@pytest.mark.parametrize("encoding", ["utf-16-be", "utf-16-le"])
+@pytest.mark.parametrize("label", ["XSD", "WSDL"])
+def test_byte_documents_preserve_encoding_and_reject_doctype(encoding, label):
+    from app.services.edge_contract_inspector import _parse_xml
+
+    preamble = '<?xml version="1.0" encoding="UTF-16"?>'
+    bom = b"\xfe\xff" if encoding == "utf-16-be" else b"\xff\xfe"
+
+    def encode_document(xml: str) -> bytes:
+        return bom + (preamble + xml).encode(encoding)
+
+    root, errors = _parse_xml(encode_document("<schema>résumé</schema>"), label=label)
+    assert errors == []
+    assert root is not None and root.text == "résumé"
+    root, errors = _parse_xml(encode_document("<!DOCTYPE schema><schema/>"), label=label)
+    assert root is None
+    assert errors == [f"{label} inspection does not allow DTD or entity declarations."]

@@ -531,6 +531,25 @@ def test_shared_mode_toggle_after_app_import_enforces_live_settings(monkeypatch)
     assert rejected.headers["retry-after"] == "300"
 
 
+@pytest.mark.parametrize("direction", ["upstream", "downstream"])
+def test_shared_inspection_size_limit_runs_after_csrf_and_rate_checks(monkeypatch, direction):
+    monkeypatch.setenv("EDGEFORGE_STUDIO_SHARED_MODE", "true")
+    monkeypatch.setenv("EDGEFORGE_STUDIO_SESSION_SECRET", "test-shared-secret")
+    monkeypatch.setenv("EDGEFORGE_STUDIO_RATE_D_MAX", "1")
+    monkeypatch.setenv("EDGEFORGE_STUDIO_MAX_INSPECTION_BYTES", "64")
+    client = TestClient(studio_app, base_url="https://testserver")
+    token = re.search(r'name="edgeforge-csrf-token"\s+content="([^"]+)"', client.get("/").text)
+    assert token is not None
+    path = f"/{direction}/edge-contract/inspect"
+    payload = {"content": " " * 64}
+    assert client.post(path, json=payload).status_code == 403
+    headers = {"x-edgeforge-csrf-token": token.group(1)}
+    rejected = client.post(path, json=payload, headers=headers)
+    assert rejected.status_code == 413
+    assert "64-byte limit" in rejected.json()["error"]
+    assert client.post(path, json=payload, headers=headers).status_code == 429
+
+
 def test_shared_mode_classify_debug_consumes_class_d_capacity(monkeypatch):
     monkeypatch.setenv("EDGEFORGE_STUDIO_SHARED_MODE", "true")
     monkeypatch.setenv("EDGEFORGE_STUDIO_SESSION_SECRET", "test-shared-secret")

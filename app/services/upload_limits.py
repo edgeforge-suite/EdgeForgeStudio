@@ -86,15 +86,23 @@ class UploadFilePolicyError(ValueError):
     """Raised when an uploaded file's extension or declared type is not permitted."""
 
 
-def max_upload_bytes() -> int:
-    raw = os.getenv(MAX_UPLOAD_BYTES_ENV)
+def _configured_limit(name: str, default: int) -> int:
+    raw = os.getenv(name)
     if raw is None:
-        return DEFAULT_MAX_UPLOAD_BYTES
+        return default
     try:
         parsed = int(raw)
     except (TypeError, ValueError):
-        return DEFAULT_MAX_UPLOAD_BYTES
-    return parsed if parsed > 0 else DEFAULT_MAX_UPLOAD_BYTES
+        return default
+    return parsed if parsed > 0 else default
+
+
+def max_upload_bytes() -> int:
+    return _configured_limit(MAX_UPLOAD_BYTES_ENV, DEFAULT_MAX_UPLOAD_BYTES)
+
+
+def max_inspection_bytes() -> int:
+    return _configured_limit("EDGEFORGE_STUDIO_MAX_INSPECTION_BYTES", 2 * 1024 * 1024)
 
 
 def multipart_request_limit_bytes(file_limit: int | None = None) -> int:
