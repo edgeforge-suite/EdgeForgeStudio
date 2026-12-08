@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 import xml.etree.ElementTree as ET
 from typing import Any
+from xml.parsers import expat
 
 from app.services.edge_contracts import SOAP_WSDL_TYPE, XML_XSD_TYPE, clean_text
 
@@ -30,20 +31,36 @@ class _ForbiddenDoctype(ValueError):
     pass
 
 
-class _InspectionTreeBuilder(ET.TreeBuilder):
-    """Reject DTDs at the XML parser boundary, after encoding detection."""
+def _reject_doctype(name: str, system_id: str | None, public_id: str | None, has_subset: int) -> None:
+    # Raising from a pyexpat handler stops the native parse at this declaration.
+    raise _ForbiddenDoctype
 
-    def __init__(self, namespaces: dict[str, str] | None) -> None:
-        super().__init__()
-        self.namespaces = namespaces
 
-    def start_ns(self, prefix: str, uri: str) -> None:
-        if self.namespaces is not None:
-            self.namespaces[prefix or ""] = uri
+def _element_tree_name(name: str) -> str:
+    # Expat emits "uri}local" for qualified names; ElementTree uses "{uri}local".
+    return "{" + name if "}" in name else name
 
-    def doctype(self, name: str, pubid: str | None, system: str | None) -> None:
-        # Entity declarations require a DTD. Reject it before its subset is read.
-        raise _ForbiddenDoctype
+
+def _parse_inspection_tree(source: str | bytes, namespaces: dict[str, str] | None) -> ET.Element:
+    builder = ET.TreeBuilder()
+    parser = expat.ParserCreate(namespace_separator="}")
+    parser.StartDoctypeDeclHandler = _reject_doctype
+
+    def start_element(name: str, attributes: dict[str, str]) -> None:
+        expanded = {_element_tree_name(key): value for key, value in attributes.items()}
+        builder.start(_element_tree_name(name), expanded)
+
+    parser.StartElementHandler = start_element
+    parser.EndElementHandler = lambda name: builder.end(_element_tree_name(name))
+    parser.CharacterDataHandler = builder.data
+    if namespaces is not None:
+
+        def record_namespace(prefix: str | None, uri: str | None) -> None:
+            namespaces[prefix or ""] = uri or ""
+
+        parser.StartNamespaceDeclHandler = record_namespace
+    parser.Parse(source, True)
+    return builder.close()
 
 
 def _has_forbidden_xml_declaration(text: str) -> bool:
@@ -51,7 +68,7 @@ def _has_forbidden_xml_declaration(text: str) -> bool:
 
     This is intentionally a small lexical preflight, not another XML parser.
     Every search resumes after the prior region, keeping malformed inputs linear.
-    ElementTree remains responsible for reporting malformed XML.
+    The XML parser reports malformed input.
     """
     position = 0
     text_length = len(text)
@@ -113,12 +130,10 @@ def _parse_xml(
         # Preserve the existing diagnostic for malformed declaration-like text.
         if isinstance(source, str) and _has_forbidden_xml_declaration(source):
             raise _ForbiddenDoctype
-        parser = ET.XMLParser(target=_InspectionTreeBuilder(namespaces))
-        parser.feed(source)
-        return parser.close(), []
+        return _parse_inspection_tree(source, namespaces), []
     except _ForbiddenDoctype:
         return None, [f"{label} inspection does not allow DTD or entity declarations."]
-    except ET.ParseError as exc:
+    except expat.ExpatError as exc:
         return None, [f"Malformed {label}: {exc}"]
 
 
