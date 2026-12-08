@@ -8,7 +8,7 @@ Author a CRUD project from the Account contract files and compare its generated 
 
 ## Before you start
 
-- Complete Lab 1 through setup. Start a fresh local Studio state folder as in Lab 1 step 5. Use the same tagged checkouts, JDK 17 and Maven.
+- Complete Lab 1 through setup. Start a fresh local Studio state folder as in Lab 1 step 5. Use Studio v5.0.1 with Engine v5.0.0, JDK 17 and Maven. The recorded lab runs used Studio v5.0.0.
 - Use synthetic or approved content only. Studio retains the uploaded contract and pasted bodies in project state and exports.
 
 ## Setup

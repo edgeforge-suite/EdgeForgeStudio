@@ -5,17 +5,15 @@
 > implemented Studio behavior. Historical design documents are retained for
 > decision traceability, not as current planning authority.
 
-**Release-preparation update — 2026-11-07:** the current private Org repository
-prepares package/runtime metadata at 5.0.0. The October source observation above
-is historical. Final Suite source selection, acceptance, tags and publication
-remain later gates; product behavior and dependency inputs are unchanged.
+For the current setup, see the [Account walkthrough](newcomer-journey.md).
+The October source observation above and the original v5.0.0 acceptance records are historical.
 
 ## Status At A Glance
 
 | Area | Current state |
 |---|---|
-| Studio package | `5.0.0` (release preparation) |
-| Release state | **Unreleased**; no tag, release, or promoted demo baseline is authorized here |
+| Studio package | `5.0.1` (release preparation) |
+| Release state | Studio v5.0.1 is in preparation. The [v5.0.0 release](https://github.com/edgeforge-suite/EdgeForgeStudio/releases/tag/v5.0.0) records the first public release. |
 | Engine manifest dialect | `schema_version: "2.0"` only |
 | Studio project snapshot | `studio_project_schema_version: "1.4"` |
 | Runtime posture | Local single-user and shared multi-session modes both ship; shared mode is a single-replica contract |

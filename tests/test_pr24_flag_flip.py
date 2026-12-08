@@ -1,3 +1,4 @@
+import tomllib
 from pathlib import Path
 
 from app.main import app
@@ -58,6 +59,6 @@ def test_confirm_replace_seed_handlers_are_removed() -> None:
     assert "populateFixedWidthLayoutRowsFromInspection(" not in downstream
 
 
-def test_runtime_and_package_versions_match_v5_preparation() -> None:
-    assert app.version == "5.0.0"
-    assert 'version = "5.0.0"' in _source(ROOT / "pyproject.toml")
+def test_runtime_and_package_versions_match() -> None:
+    package = tomllib.loads(_source(ROOT / "pyproject.toml"))
+    assert app.version == package["project"]["version"]
