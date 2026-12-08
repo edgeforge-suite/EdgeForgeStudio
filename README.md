@@ -5,9 +5,9 @@ replacement. Open an example, inspect its API, file layout and staging table,
 then export the reviewed definition. Studio calls the EdgeForge Engine to generate
 a standalone Spring Boot project. Knowledge Assist is optional and off by default.
 
-- **Try Studio:** the [illustrated Studio Guide](https://edgeforgesuite.com/guide/)
-  walks you through the synthetic Account sample. Lab 1 runs the saved project.
-  Lab 2 builds it from its contracts.
+- **Try Studio:** follow the [Account labs in this checkout](docs/user-guide/README.md)
+  with Studio v5.0.1 and Engine v5.0.0. Lab 1 runs the saved sample and Lab 2
+  builds it from its contracts. The [hosted illustrated guide](https://edgeforgesuite.com/guide/) is also available.
 - **Change and regenerate:** the
   [Markdown Account walkthrough](docs/newcomer-journey.md)
   shows how to add your own code and verify that it survives regeneration.

@@ -10,7 +10,7 @@ Get a generated app running on your machine, then create and read an account thr
 
 - Python 3.11, JDK 17 and Maven 3.9 or later.
 - macOS or Linux. Windows, including WSL, is not yet tested.
-- Access to the tagged Studio and Engine repositories and their Python and Maven dependencies.
+- Use Studio v5.0.1 and Engine v5.0.0. The recorded lab runs used Studio v5.0.0. You need access to both repositories and their Python and Maven dependencies.
 - Two terminals and one browser session. The in-memory H2 profile needs no separate database service.
 - Paste each command box whole. A box marked **stops at the first failure** runs as one command, so a failed line can't leave the rest running in the wrong folder.
 
@@ -85,16 +85,16 @@ curl -sSI -o /dev/null -w 'Maven Central: HTTP %{http_code}\n' --max-time 20 htt
 
 <a id="step-3"></a>
 
-## 3. Get the Engine and Studio at v5.0.0
+## 3. Get Studio v5.0.1 and Engine v5.0.0
 
-The commands create the checkouts folder if needed and clone both projects at the `v5.0.0` tag. Keep the default folder or edit it under **Your values**. Check both tags afterward.
+Once the Studio v5.0.1 tag is available, these commands clone Studio v5.0.1 and Engine v5.0.0 into adjacent folders. Keep the default folder or edit it under **Your values**. Check both tags afterward.
 
 **Any terminal**
 
 ```sh
 mkdir -p {{WORKDIR}} &&
 cd {{WORKDIR}} &&
-git clone --branch v5.0.0 --depth 1 https://github.com/edgeforge-suite/EdgeForgeStudio.git &&
+git clone --branch v5.0.1 --depth 1 https://github.com/edgeforge-suite/EdgeForgeStudio.git &&
 git clone --branch v5.0.0 --depth 1 https://github.com/edgeforge-suite/EdgeForge.git
 ```
 
@@ -105,15 +105,15 @@ git -C {{ENGINE_DIR}} describe --tags --exact-match
 git -C {{STUDIO_DIR}} describe --tags --exact-match
 ```
 
-**You should see** The two checks each print `v5.0.0`. Git may say you are in a "detached HEAD" state; that is expected for a tag.
+**You should see** The Engine check prints `v5.0.0` and the Studio check prints `v5.0.1`. Git may say you are in a "detached HEAD" state; that is expected for a tag.
 
 **If not**
 
 - `Repository not found`, or a password prompt — Check the organization and repository spelling in the clone command, then check GitHub access from your terminal.
 
-- Something other than `v5.0.0` — Wrong tag or branch. From your checkouts folder, run `git -C EdgeForge checkout v5.0.0` (or `EdgeForgeStudio`), then check again.
+- A checkout shows an unexpected tag — Use a fresh checkouts folder and repeat the two clone commands to get the correct tag for each project.
 
-- `destination path ... already exists` — A checkout is already there, and the box stopped at that line. Use it if it is clean and at `v5.0.0`; if only one of the two was there, run the other `git clone` line on its own from your checkouts folder. Or choose another folder in Setup.
+- `destination path ... already exists` — A checkout is already there, and the box stopped at that line. Use it if it is clean and at the expected tag for that repository; if only one of the two was there, run the other `git clone` line on its own from your checkouts folder. Or choose another folder in Setup.
 
 - `mkdir` or `cd` fails — The box stopped before cloning anything. In Setup, use a full path to a folder you can write to.
 

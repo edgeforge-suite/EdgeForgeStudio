@@ -9,11 +9,11 @@ unsanitized uploads in project state and exports.
 
 ## Reference and prerequisites
 
-From a directory where you keep checkouts, clone the two released sources side
-by side:
+Use Studio v5.0.1 with Engine v5.0.0. Once the Studio tag is available,
+clone the two repositories side by side from your checkouts directory:
 
 ```sh
-git clone --branch v5.0.0 --depth 1 https://github.com/edgeforge-suite/EdgeForgeStudio.git
+git clone --branch v5.0.1 --depth 1 https://github.com/edgeforge-suite/EdgeForgeStudio.git
 git clone --branch v5.0.0 --depth 1 https://github.com/edgeforge-suite/EdgeForge.git
 ```
 

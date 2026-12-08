@@ -12,7 +12,7 @@
   "docs/newcomer-journey.md:16": {
     "path": "docs/newcomer-journey.md",
     "line": 16,
-    "snippet": "git clone --branch v5.0.0 --depth 1 https://github.com/edgeforge-suite/EdgeForgeStudio.git"
+    "snippet": "git clone --branch v5.0.1 --depth 1 https://github.com/edgeforge-suite/EdgeForgeStudio.git"
   },
   "docs/newcomer-journey.md:26": {
     "path": "docs/newcomer-journey.md",

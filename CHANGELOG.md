@@ -1,7 +1,18 @@
 # Changelog
 
-## Unreleased
+## v5.0.1 — Studio patch (unreleased)
 
+- Studio rejects XML document type declarations during XSD/WSDL inspection and
+  regeneration. Valid encoded contracts remain supported.
+- Upstream and downstream XSD/WSDL inspection requests have a configurable
+  2 MiB default limit in local and shared Studio. See
+  [deployment settings](docs/deployment-model.md) for the request limit and gateway guidance.
+- Use Studio v5.0.1 with Engine v5.0.0 for the Account labs. The
+  [Studio Guide](docs/user-guide/README.md) includes both labs and the walkthrough
+  adds the regeneration exercise. Knowledge Assist can stay off throughout.
+- Known accessibility limitation: a successful Step 5 save may go unannounced
+  in desktop Safari with VoiceOver. One native observation failed and three
+  remain untested. [Reproduction and status](https://github.com/edgeforge-suite/EdgeForgeStudio/issues/11).
 - Include the rate-limit and upload-rejection pages when Studio is installed from a wheel.
 
 ## v5.0.0 — Source changes
