@@ -305,6 +305,12 @@ docker build \
   -t edgeforge-studio:local .
 ```
 
+The image keeps Studio code, the bundled Engine validation runtime and empty
+checkout mount points root-owned. The non-root service account owns
+`/workspace/data` and its home directory. Bind mounts use operator-supplied
+permissions. For shared use, [mount dependency checkouts read-only and provision
+private state](docs/deployment-model.md#container-filesystem).
+
 The Compose service:
 
 - runs `uvicorn app.main:app --host 0.0.0.0 --port 8083 --reload` (the

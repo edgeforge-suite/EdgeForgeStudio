@@ -92,6 +92,47 @@ export deterministic CSV locally with `python -m app.tools.audit_export`; Studio
 no browser audit or health endpoint. Attribution remains anonymous-session-level until
 the proxy/OIDC identity adapter is wired.
 
+### Container filesystem
+
+The image runs as `appuser`. Root owns `/workspace`, the Studio tree at
+`/workspace/EdgeForgeStudio`, the bundled validation runtime at
+`/opt/EdgeForgeRuntime` and both empty dependency mount points. The service
+can read and execute code there. A bind mount supplies its own permissions.
+The image sets `PYTHONNOUSERSITE=1` so Studio and its Python subprocesses
+skip the per-user package directory in the writable home.
+Mount trusted Engine and Knowledge Server checkouts read-only at
+`/workspace/EdgeForge` and `/workspace/EdgeForgeKnowledgeServer` when used.
+The local development Compose profile mounts the source and checkouts for
+one operator. Use separate orchestration for shared Studio.
+
+Reserve Studio's writable storage for the service account and its Studio-managed
+child processes. Exclude other accounts, unrelated processes and sidecars, even
+those using the same UID. Match volume ownership to the configured
+`APP_UID` and `APP_GID` (both default to `1000`).
+
+| Location | Contents | Writer and permissions |
+|---|---|---|
+| `EDGEFORGE_STUDIO_STATE_DIR` | Session and audit SQLite files, per-session workspaces, optional KS databases and regeneration baselines | Provision for the service account with mode `0700`. Apply the same protection to a separate audit directory if configured. |
+| `<state>/workspaces/<session_id>/output` and `exports` | Reviewed packages, generated projects, reports and ZIP downloads | Studio and its Engine child, inside private state. Local Docker output defaults to `/workspace/data/GeneratedApps`. |
+| `/home/appuser` | User caches, including Maven's `.m2` for local Build & Run | Service account only, mode `0700`. Shared Build & Run stays disabled. |
+| `/tmp` | Temporary files and upload spooling | Give Studio a private container temp filesystem. Keep its root owned by `root:root` with mode `1777`. Only Studio and its children should use this filesystem. |
+
+For additional isolation, we recommend a read-only root filesystem. Add
+these flags before the image name in your shared Studio `docker run` command,
+alongside your session secret and read-only dependency mounts. This example
+uses the default IDs and **ephemeral** state. Stopping the container
+discards the sessions, audit history and outputs.
+For durable state, replace the data tmpfs with a private writable volume
+provisioned as above.
+
+```sh
+--read-only \
+--tmpfs /tmp:uid=0,gid=0,mode=1777 \
+--tmpfs /workspace/data:uid=1000,gid=1000,mode=0700 \
+--tmpfs /home/appuser:uid=1000,gid=1000,mode=0700 \
+-e EDGEFORGE_STUDIO_STATE_DIR=/workspace/data
+```
+
 ## 4. Configuration — flag matrix
 
 Defaults shown are for `EDGEFORGE_STUDIO_SHARED_MODE=true`. When shared mode is
@@ -183,6 +224,11 @@ manifest/output path resolving outside the allowed root — including `..` trave
 symlink escapes — is rejected, and the Engine install tree / cwd are never implicit
 roots. Generate is **MCP-forced** in shared mode (no env-less CLI fallback). This is the
 two-sided cross-session isolation proof (F1), covered by the L4 fail-closed smoke.
+
+These per-session checks provide logical isolation. They do not create an OS
+sandbox or guard every nested input. Static preflight cannot protect against
+concurrent host filesystem changes. Keep other writers out of the workspace
+and dependency trees. See the [boundary map](security-boundary-map.md).
 
 ## 5. Single-replica contract
 

@@ -13,6 +13,8 @@ therefore out of scope here: it is never shipped to anyone else's checkout.
 
 from __future__ import annotations
 
+import re
+import shlex
 from pathlib import Path
 
 import yaml
@@ -107,3 +109,19 @@ def test_dockerfile_runs_as_a_non_root_user_with_configurable_ids() -> None:
     assert 0 < useradd_line < user_line, (
         "USER appuser appears before the user is actually created"
     )
+
+
+def test_dockerfile_limits_service_user_write_access() -> None:
+    """Necessary but not sufficient: the image smoke checks actual write access."""
+    dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
+    # Review all ownership and mode changes, including continued RUN lines
+    # and COPY --chown/--chmod. A later chmod can undo root ownership's protection.
+    instructions = "\n".join(
+        line for line in dockerfile.splitlines() if not line.lstrip().startswith("#")
+    ).replace("\\\n", " ")
+    changes = re.findall(r"\b(?:chown|chmod)\b[^;&|\n]*", instructions)
+    assert [shlex.split(change) for change in changes] == [
+        ["chmod", "-R", "u=rwX,go=rX", "/workspace", "/opt/EdgeForgeRuntime"],
+        ["chown", "${APP_UID}:${APP_GID}", "/workspace/data"],
+        ["chmod", "0700", "/workspace/data", "/home/appuser"],
+    ]

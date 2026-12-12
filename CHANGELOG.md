@@ -1,6 +1,11 @@
 # Changelog
 
-## v5.0.1 — Studio patch (unreleased)
+## Unreleased
+
+- Keep Studio code, the bundled Engine validation runtime and empty checkout mount points read-only to the container service account.
+- Disable Python user-site loading in the Studio image and its Python subprocesses.
+
+## v5.0.1 — Studio patch
 
 - Studio rejects XML document type declarations during XSD/WSDL inspection and
   regeneration. Valid encoded contracts remain supported.
