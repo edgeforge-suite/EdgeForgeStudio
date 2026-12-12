@@ -27,6 +27,64 @@ pytestmark = pytest.mark.smoke
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 
+# Run inside the mount-free server as its configured user. Opening an existing
+# file for update tests write permission without changing its contents.
+_CHECK_IMAGE_PERMISSIONS = """
+import errno
+import os
+import pwd
+import site
+import stat
+import sys
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+assert os.geteuid() != 0
+assert os.geteuid() == pwd.getpwnam("appuser").pw_uid
+assert site.ENABLE_USER_SITE is False, "Python user-site loading must be disabled"
+assert site.getusersitepackages() not in sys.path
+workspace = Path("/workspace")
+studio = workspace / "EdgeForgeStudio"
+runtime = Path("/opt/EdgeForgeRuntime")
+
+def expect_denied(path, mode):
+    try:
+        with path.open(mode):
+            raise AssertionError(f"unexpected write access: {path}")
+    except PermissionError as error:
+        assert error.errno == errno.EACCES, error
+
+for directory in (
+    workspace, studio, studio / "app", runtime, runtime / "appbuilder",
+    workspace / "EdgeForge", workspace / "EdgeForgeKnowledgeServer",
+):
+    assert directory.stat().st_uid == 0, directory
+    expect_denied(directory / ".write-probe", "xb")
+
+for tree in (studio, runtime):
+    for path in tree.rglob("*"):
+        assert path.stat().st_uid == 0 and not os.access(path, os.W_OK), path
+
+for path in (
+    studio / "app/main.py", studio / "LICENSE", studio / "NOTICE",
+    runtime / "appbuilder/__init__.py",
+):
+    expect_denied(path, "r+b")
+
+for private in (workspace / "data", Path.home()):
+    info = private.stat()
+    assert info.st_uid == os.geteuid() and stat.S_IMODE(info.st_mode) == 0o700, private
+
+tmp = Path("/tmp")
+assert tmp.stat().st_uid == 0 and stat.S_IMODE(tmp.stat().st_mode) == 0o1777
+for directory in (
+    workspace / "data/GeneratedApps", Path.home() / ".m2", tmp / "edgeforge-studio-state", tmp,
+):
+    directory.mkdir(exist_ok=True)
+    with NamedTemporaryFile(dir=directory) as probe:
+        probe.write(b"ok")
+"""
+
 
 def _require_docker_image_dependencies() -> Path:
     if shutil.which("docker") is None:
@@ -41,6 +99,7 @@ def _require_docker_image_dependencies() -> Path:
 
 
 def test_built_image_imports_app_main_without_a_bind_mount() -> None:
+    """Check mount-free startup, Python import isolation and filesystem permissions."""
     prebuilt = os.environ.get("EDGEFORGE_STUDIO_IMAGE_PREBUILT")
     image_tag = prebuilt or f"edgeforge-studio-image-launch-smoke:{uuid.uuid4().hex}"
     if not prebuilt:
@@ -61,14 +120,14 @@ def test_built_image_imports_app_main_without_a_bind_mount() -> None:
         # Prove both the import and the actual default server command work.
         run = subprocess.run(
             ["docker", "run", "--rm", "--platform", "linux/amd64", image_tag,
-             "python", "-c", "import app.main, os; print(os.getuid())"],
+             "python", "-c", "import app.main, os; print(os.geteuid())"],
             capture_output=True, text=True, timeout=60,
         )
         assert run.returncode == 0, (
             "the built image cannot import app.main on its own, with no "
             f"Compose bind mount providing it:\n{run.stdout}\n{run.stderr}"
         )
-        assert run.stdout.strip() == "1000", "image import did not run as the non-root app user"
+        assert int(run.stdout.strip()) > 0, "image import ran as root"
 
         server = subprocess.run(
             ["docker", "run", "--detach", "--platform", "linux/amd64",
@@ -100,6 +159,11 @@ def test_built_image_imports_app_main_without_a_bind_mount() -> None:
                         )
                         pytest.fail(f"image server did not become ready: {logs.stdout}\n{logs.stderr}")
                     time.sleep(0.5)
+            permissions = subprocess.run(
+                ["docker", "exec", container_id, "python", "-c", _CHECK_IMAGE_PERMISSIONS],
+                capture_output=True, text=True, timeout=30,
+            )
+            assert permissions.returncode == 0, permissions.stderr
         finally:
             subprocess.run(["docker", "rm", "--force", container_id], capture_output=True)
     finally:
