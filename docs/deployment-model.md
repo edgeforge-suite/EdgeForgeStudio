@@ -98,6 +98,8 @@ The image runs as `appuser`. Root owns `/workspace`, the Studio tree at
 `/workspace/EdgeForgeStudio`, the bundled validation runtime at
 `/opt/EdgeForgeRuntime` and both empty dependency mount points. The service
 can read and execute code there. A bind mount supplies its own permissions.
+The image sets `PYTHONNOUSERSITE=1` so Studio and its Python subprocesses
+skip the per-user package directory in the writable home.
 Mount trusted Engine and Knowledge Server checkouts read-only at
 `/workspace/EdgeForge` and `/workspace/EdgeForgeKnowledgeServer` when used.
 The local development Compose profile mounts the source and checkouts for
@@ -116,7 +118,8 @@ those using the same UID. Match volume ownership to the configured
 | `/tmp` | Temporary files and upload spooling | Give Studio a private container temp filesystem. Keep its root owned by `root:root` with mode `1777`. Only Studio and its children should use this filesystem. |
 
 For additional isolation, we recommend a read-only root filesystem. Add
-these verified Docker flags to the shared configuration above. This example
+these flags before the image name in your shared Studio `docker run` command,
+alongside your session secret and read-only dependency mounts. This example
 uses the default IDs and **ephemeral** state. Stopping the container
 discards the sessions, audit history and outputs.
 For durable state, replace the data tmpfs with a private writable volume

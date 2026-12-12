@@ -32,11 +32,17 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 _CHECK_IMAGE_PERMISSIONS = """
 import errno
 import os
+import pwd
+import site
 import stat
+import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 assert os.geteuid() != 0
+assert os.geteuid() == pwd.getpwnam("appuser").pw_uid
+assert site.ENABLE_USER_SITE is False, "Python user-site loading must be disabled"
+assert site.getusersitepackages() not in sys.path
 workspace = Path("/workspace")
 studio = workspace / "EdgeForgeStudio"
 runtime = Path("/opt/EdgeForgeRuntime")
@@ -93,6 +99,7 @@ def _require_docker_image_dependencies() -> Path:
 
 
 def test_built_image_imports_app_main_without_a_bind_mount() -> None:
+    """Check mount-free startup, Python import isolation and filesystem permissions."""
     prebuilt = os.environ.get("EDGEFORGE_STUDIO_IMAGE_PREBUILT")
     image_tag = prebuilt or f"edgeforge-studio-image-launch-smoke:{uuid.uuid4().hex}"
     if not prebuilt:
@@ -113,14 +120,14 @@ def test_built_image_imports_app_main_without_a_bind_mount() -> None:
         # Prove both the import and the actual default server command work.
         run = subprocess.run(
             ["docker", "run", "--rm", "--platform", "linux/amd64", image_tag,
-             "python", "-c", "import app.main, os; print(os.getuid())"],
+             "python", "-c", "import app.main, os; print(os.geteuid())"],
             capture_output=True, text=True, timeout=60,
         )
         assert run.returncode == 0, (
             "the built image cannot import app.main on its own, with no "
             f"Compose bind mount providing it:\n{run.stdout}\n{run.stderr}"
         )
-        assert run.stdout.strip() == "1000", "image import did not run as the non-root app user"
+        assert int(run.stdout.strip()) > 0, "image import ran as root"
 
         server = subprocess.run(
             ["docker", "run", "--detach", "--platform", "linux/amd64",

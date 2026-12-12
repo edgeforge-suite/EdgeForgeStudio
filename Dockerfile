@@ -70,6 +70,9 @@ RUN chmod -R u=rwX,go=rX /workspace /opt/EdgeForgeRuntime \
     && chown "${APP_UID}:${APP_GID}" /workspace/data \
     && chmod 0700 /workspace/data /home/appuser
 
+# Keep Studio and its Python children from loading packages from writable home.
+ENV PYTHONNOUSERSITE=1
+
 USER appuser
 
 EXPOSE 8083

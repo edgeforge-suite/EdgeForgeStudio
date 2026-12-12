@@ -111,14 +111,17 @@ def test_dockerfile_runs_as_a_non_root_user_with_configurable_ids() -> None:
     )
 
 
-def test_dockerfile_limits_service_user_ownership_to_data() -> None:
+def test_dockerfile_limits_service_user_write_access() -> None:
     """Necessary but not sufficient: the image smoke checks actual write access."""
     dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
-    # Keep the ownership grant narrow, including across continued RUN lines.
+    # Review all ownership and mode changes, including continued RUN lines
+    # and COPY --chown/--chmod. A later chmod can undo root ownership's protection.
     instructions = "\n".join(
         line for line in dockerfile.splitlines() if not line.lstrip().startswith("#")
     ).replace("\\\n", " ")
-    grants = re.findall(r"\bchown\b[^;&|\n]*", instructions)
-    assert [shlex.split(grant) for grant in grants] == [
-        ["chown", "${APP_UID}:${APP_GID}", "/workspace/data"]
+    changes = re.findall(r"\b(?:chown|chmod)\b[^;&|\n]*", instructions)
+    assert [shlex.split(change) for change in changes] == [
+        ["chmod", "-R", "u=rwX,go=rX", "/workspace", "/opt/EdgeForgeRuntime"],
+        ["chown", "${APP_UID}:${APP_GID}", "/workspace/data"],
+        ["chmod", "0700", "/workspace/data", "/home/appuser"],
     ]
