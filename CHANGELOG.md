@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Keep Studio code, the bundled Engine validation runtime and empty checkout mount points read-only to the container service account.
+
 ## v5.0.1 — Studio patch (unreleased)
 
 - Studio rejects XML document type declarations during XSD/WSDL inspection and

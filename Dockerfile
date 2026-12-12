@@ -64,11 +64,11 @@ RUN mkdir -p /workspace/data /workspace/EdgeForge /workspace/EdgeForgeKnowledgeS
 # while preserving the user-facing /workspace/EdgeForge mount.
 COPY --from=edgeforge_engine appbuilder /opt/EdgeForgeRuntime/appbuilder
 
-# Non-root. Only image-local directories need chowning here -- the bind
-# mounts below (source tree, Engine/KS checkouts, generated-apps output) keep
-# the HOST's ownership no matter what this image does at build time; that's
-# what APP_UID/APP_GID above is for.
-RUN chown -R "${APP_UID}:${APP_GID}" /workspace /opt/EdgeForgeRuntime
+# Keep code and empty checkout mount points root-owned, even when a build
+# context supplies group-writable files. Bind mounts use the host's permissions.
+RUN chmod -R u=rwX,go=rX /workspace /opt/EdgeForgeRuntime \
+    && chown "${APP_UID}:${APP_GID}" /workspace/data \
+    && chmod 0700 /workspace/data /home/appuser
 
 USER appuser
 

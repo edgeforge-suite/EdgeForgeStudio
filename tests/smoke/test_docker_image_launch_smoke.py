@@ -27,6 +27,58 @@ pytestmark = pytest.mark.smoke
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 
+# Run inside the mount-free server as its configured user. Opening an existing
+# file for update tests write permission without changing its contents.
+_CHECK_IMAGE_PERMISSIONS = """
+import errno
+import os
+import stat
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+assert os.geteuid() != 0
+workspace = Path("/workspace")
+studio = workspace / "EdgeForgeStudio"
+runtime = Path("/opt/EdgeForgeRuntime")
+
+def expect_denied(path, mode):
+    try:
+        with path.open(mode):
+            raise AssertionError(f"unexpected write access: {path}")
+    except PermissionError as error:
+        assert error.errno == errno.EACCES, error
+
+for directory in (
+    workspace, studio, studio / "app", runtime, runtime / "appbuilder",
+    workspace / "EdgeForge", workspace / "EdgeForgeKnowledgeServer",
+):
+    assert directory.stat().st_uid == 0, directory
+    expect_denied(directory / ".write-probe", "xb")
+
+for tree in (studio, runtime):
+    for path in tree.rglob("*"):
+        assert path.stat().st_uid == 0 and not os.access(path, os.W_OK), path
+
+for path in (
+    studio / "app/main.py", studio / "LICENSE", studio / "NOTICE",
+    runtime / "appbuilder/__init__.py",
+):
+    expect_denied(path, "r+b")
+
+for private in (workspace / "data", Path.home()):
+    info = private.stat()
+    assert info.st_uid == os.geteuid() and stat.S_IMODE(info.st_mode) == 0o700, private
+
+tmp = Path("/tmp")
+assert tmp.stat().st_uid == 0 and stat.S_IMODE(tmp.stat().st_mode) == 0o1777
+for directory in (
+    workspace / "data/GeneratedApps", Path.home() / ".m2", tmp / "edgeforge-studio-state", tmp,
+):
+    directory.mkdir(exist_ok=True)
+    with NamedTemporaryFile(dir=directory) as probe:
+        probe.write(b"ok")
+"""
+
 
 def _require_docker_image_dependencies() -> Path:
     if shutil.which("docker") is None:
@@ -100,6 +152,11 @@ def test_built_image_imports_app_main_without_a_bind_mount() -> None:
                         )
                         pytest.fail(f"image server did not become ready: {logs.stdout}\n{logs.stderr}")
                     time.sleep(0.5)
+            permissions = subprocess.run(
+                ["docker", "exec", container_id, "python", "-c", _CHECK_IMAGE_PERMISSIONS],
+                capture_output=True, text=True, timeout=30,
+            )
+            assert permissions.returncode == 0, permissions.stderr
         finally:
             subprocess.run(["docker", "rm", "--force", container_id], capture_output=True)
     finally:

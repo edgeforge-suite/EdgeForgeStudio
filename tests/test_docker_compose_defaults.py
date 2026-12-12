@@ -13,6 +13,8 @@ therefore out of scope here: it is never shipped to anyone else's checkout.
 
 from __future__ import annotations
 
+import re
+import shlex
 from pathlib import Path
 
 import yaml
@@ -107,3 +109,16 @@ def test_dockerfile_runs_as_a_non_root_user_with_configurable_ids() -> None:
     assert 0 < useradd_line < user_line, (
         "USER appuser appears before the user is actually created"
     )
+
+
+def test_dockerfile_limits_service_user_ownership_to_data() -> None:
+    """Necessary but not sufficient: the image smoke checks actual write access."""
+    dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
+    # Keep the ownership grant narrow, including across continued RUN lines.
+    instructions = "\n".join(
+        line for line in dockerfile.splitlines() if not line.lstrip().startswith("#")
+    ).replace("\\\n", " ")
+    grants = re.findall(r"\bchown\b[^;&|\n]*", instructions)
+    assert [shlex.split(grant) for grant in grants] == [
+        ["chown", "${APP_UID}:${APP_GID}", "/workspace/data"]
+    ]
