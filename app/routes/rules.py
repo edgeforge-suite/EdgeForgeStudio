@@ -45,7 +45,7 @@ _FIELD_COMPARISON_OPERATORS = {"<=", "<", ">=", ">", "=="}
 _CROSS_ENTITY_FIELD_CHECK_OPERATORS = {"lt", "lte", "gt", "gte", "eq", "neq"}
 _CROSS_ENTITY_FIELD_COMPARE_OPERATORS = {"lt", "lte", "gt", "gte", "eq", "neq"}
 _NUMERIC_FIELD_TYPES = {"integer", "decimal", "number", "float", "double", "long", "int"}
-_STRING_LIKE_FIELD_TYPES = {"string"}
+_STRING_LIKE_FIELD_TYPES = {"string", "varchar"}
 _BOOLEAN_FIELD_TYPES = {"boolean", "bool"}
 _DATE_FIELD_TYPES = {"date"}
 _DATETIME_FIELD_TYPES = {"datetime"}
@@ -1225,6 +1225,7 @@ async def step6_get(request: Request, focus: str = ""):
         "canonical_entity_names": canonical_entity_names,
         "entity_rules_data": entity_rules_data,
         "entity_fields_map": entity_fields_map,
+        "string_like_field_types": sorted(_STRING_LIKE_FIELD_TYPES),
         "conflict_advisories": conflict_advisories,
         "rule_set_readiness_items": rule_set_readiness_items,
         "rule_set_board_metadata": rule_set_board_metadata,

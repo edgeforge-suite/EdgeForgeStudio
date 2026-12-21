@@ -82,6 +82,41 @@ class SuggestionDrawerViewModel:
         return asdict(self)
 
 
+def _catalog_shape_summary(payload: dict[str, Any], subject: str) -> str | None:
+    sources = []
+    for prefix in ("source_a", "source_b"):
+        source = [payload.get(f"{prefix}_{key}") for key in ("document_name", "field", "type")]
+        if any(not isinstance(value, str) or not value.strip() for value in source):
+            return None
+        document, field_name, field_type = (value.strip() for value in source)
+        # Dimensions come from the catalog columns. Drop an inline SQL size
+        # from the display type so the same dimension isn't shown twice.
+        base_type = re.sub(r"\(\s*-?\d+(?:\s*,\s*-?\d+)?\s*\)$", "", field_type).rstrip()
+        sources.append((document, field_name, base_type))
+
+    char_types = {
+        "char", "character", "character varying", "nchar", "nvarchar", "nvarchar2", "varchar", "varchar2",
+    }
+    char_length = all(field_type.lower() in char_types for _, _, field_type in sources)
+    dimensions = {}
+    for key, label in (
+        ("length", "a maximum character length of" if char_length else "length"),
+        ("precision", "precision"),
+        ("scale", "scale"),
+    ):
+        a, b = payload.get(f"source_a_{key}"), payload.get(f"source_b_{key}")
+        if type(a) is int and type(b) is int and (key == "scale" or min(a, b) > 0):
+            dimensions[label] = (a, b)
+    if not any(a != b for a, b in dimensions.values()):
+        return None
+
+    descriptions = []
+    for index, (document, field_name, field_type) in enumerate(sources):
+        values = " and ".join(f"{label} {pair[index]}" for label, pair in dimensions.items())
+        descriptions.append(f"{document} defines {field_name} as {field_type} with {values}")
+    return f"For {subject}, {' and '.join(descriptions)}."
+
+
 class AssistService:
     """Small guard layer between Studio wizard routes and Knowledge Assist."""
 
@@ -2444,6 +2479,11 @@ class AssistService:
         document_labels: list[str],
         snippets: list[str],
     ) -> str:
+        subject = ".".join(item for item in (entity, field) if item) or query
+        if difference_category == "catalog shape difference":
+            shape_summary = _catalog_shape_summary(payload, subject or "this source item")
+            if shape_summary:
+                return shape_summary
         explicit = self._first_text(
             suggestion,
             payload,
@@ -2458,7 +2498,7 @@ class AssistService:
         )
         if signal:
             return signal
-        subject = ".".join(item for item in (entity, field) if item) or query or "This source item"
+        subject = subject or "This source item"
         if normalized_mapping:
             return f"{subject} appears with mapping {normalized_mapping}; review the preferred source before finalizing."
         if len(document_labels) >= 2:

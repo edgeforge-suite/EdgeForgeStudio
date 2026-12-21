@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 
+import pytest
+
 from app.integrations.ks_integration import KSCallError, KSUnavailableError
 from app.models.project import ClassifiedEntity, ClassifiedField, ProjectSession
 from app.services.assist_service import AssistService
@@ -1429,6 +1431,100 @@ def test_conflict_resolution_drawer_includes_query_and_evidence(monkeypatch):
     assert row.payload["difference_category"] == "source alignment difference"
     assert "Status must be ACTIVE." in row.payload["snippets"]
     assert row.citation_count == 1
+
+
+def _catalog_shape_suggestion():
+    return {
+        "suggestion_id": "shape-1",
+        "suggestion_type": "conflict_resolution",
+        "payload": {
+            "entity": "Account",
+            "field": "accountNumber",
+            "difference_category": "catalog shape difference",
+            "delta_summary": (
+                "catalog shape difference: field-catalog.csv has accountNumber (VARCHAR), "
+                "while legacy.sql::Account has accountNumber (VARCHAR)."
+            ),
+            "source_a_document_name": "field-catalog.csv",
+            "source_b_document_name": "legacy.sql::Account",
+            "source_a_field": "accountNumber",
+            "source_b_field": "accountNumber",
+            "source_a_type": "VARCHAR",
+            "source_b_type": "VARCHAR",
+            "source_a_length": 20,
+            "source_b_length": 12,
+        },
+    }
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_catalog_shape_summary_pairs_lengths_with_their_sources(reverse):
+    suggestion = _catalog_shape_suggestion()
+    payload = suggestion["payload"]
+    if reverse:
+        for key in ("document_name", "field", "type", "length"):
+            a, b = f"source_a_{key}", f"source_b_{key}"
+            payload[a], payload[b] = payload[b], payload[a]
+    row = AssistService()._normalize_conflict_resolution_row(
+        suggestion=suggestion, query="Account", evidence_result=None,
+    )
+    sources = [
+        "field-catalog.csv defines accountNumber as VARCHAR with a maximum character length of 20",
+        "legacy.sql::Account defines accountNumber as VARCHAR with a maximum character length of 12",
+    ]
+    if reverse:
+        sources.reverse()
+    assert row.summary == row.payload["conflict_summary"] == f"For Account.accountNumber, {' and '.join(sources)}."
+    assert row.payload["delta_summary"] == payload["delta_summary"]
+
+
+@pytest.mark.parametrize("precision_a, precision_b", [(18, 18), (18, 12), (None, 12)])
+def test_catalog_shape_summary_formats_comparable_numeric_dimensions(precision_a, precision_b):
+    suggestion = _catalog_shape_suggestion()
+    payload = suggestion["payload"]
+    payload.update(
+        field="balance", source_a_field="balance", source_b_field="BALANCE",
+        source_a_type="NUMBER(18,0)", source_b_type="DECIMAL",
+        source_a_length=None, source_b_length=None,
+        source_a_precision=precision_a, source_b_precision=precision_b, source_a_scale=0, source_b_scale=2,
+        delta_summary="field-catalog.csv has NUMBER(18,0) and legacy.sql::Account has DECIMAL with scale 2.",
+    )
+    row = AssistService()._normalize_conflict_resolution_row(
+        suggestion=suggestion, query="Account", evidence_result=None,
+    )
+    assert row.summary == row.payload["conflict_summary"]
+    a = f"precision {precision_a} and " if precision_a is not None else ""
+    b = f"precision {precision_b} and " if precision_a is not None else ""
+    assert row.summary == (
+        f"For Account.balance, field-catalog.csv defines balance as NUMBER with {a}scale 0 "
+        f"and legacy.sql::Account defines BALANCE as DECIMAL with {b}scale 2."
+    )
+
+
+@pytest.mark.parametrize("changes", [
+    {"source_b_length": None},
+    {"source_a_length": True},
+    {"source_a_length": "20"},
+    {"source_a_document_name": {"label": "unusable"}},
+    {"difference_category": "type difference"},
+])
+def test_catalog_shape_summary_keeps_legacy_fallback(changes):
+    suggestion = _catalog_shape_suggestion()
+    suggestion["payload"].update(changes)
+    row = AssistService()._normalize_conflict_resolution_row(
+        suggestion=suggestion, query="Account", evidence_result=None,
+    )
+    assert row.summary == row.payload["conflict_summary"] == suggestion["payload"]["delta_summary"]
+
+
+def test_catalog_shape_summary_labels_non_character_length():
+    suggestion = _catalog_shape_suggestion()
+    suggestion["payload"].update(source_a_type="BINARY", source_b_type="VARBINARY")
+    row = AssistService()._normalize_conflict_resolution_row(
+        suggestion=suggestion, query="Account", evidence_result=None,
+    )
+    assert "BINARY with length 20" in row.summary
+    assert "VARBINARY with length 12" in row.summary
 
 
 def test_conflict_resolution_failure_is_quiet(monkeypatch):
