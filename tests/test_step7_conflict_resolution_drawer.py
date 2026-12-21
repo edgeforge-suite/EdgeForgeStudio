@@ -11,6 +11,7 @@ from app.integrations.ks_integration import KSUnavailableError
 from app.main import app
 from app.models.project import ClassifiedEntity, ClassifiedField, KSReviewHistoryEntry
 from tests.session_helpers import get_session, reset_session, save_session
+from tests.test_assist_service import _catalog_shape_suggestion
 from tests.test_package_writer import _full_session
 
 client = TestClient(app)
@@ -191,8 +192,7 @@ def test_step7_conflict_drawer_returns_read_only_conflict_rows(monkeypatch) -> N
                 "scope": scope,
                 "suggestions": [
                     {
-                        "suggestion_id": "conflict-1",
-                        "suggestion_type": "conflict_resolution",
+                        **_catalog_shape_suggestion(),
                         "conflict_signal": "Status conflict",
                         "summary": "Status differs between BRD and DDL.",
                         "document_names": ["BRD.pdf"],
@@ -200,7 +200,7 @@ def test_step7_conflict_drawer_returns_read_only_conflict_rows(monkeypatch) -> N
                         "citations": [{"snippet": "BRD says ACTIVE only."}],
                     },
                     {
-                        "suggestion_id": "conflict-1",
+                        "suggestion_id": "shape-1",
                         "suggestion_type": "conflict_resolution",
                         "title": "Duplicate conflict",
                     },
@@ -242,15 +242,20 @@ def test_step7_conflict_drawer_returns_read_only_conflict_rows(monkeypatch) -> N
     rows = payload["scopes"][0]["rows"]
     assert len(rows) == 1
     row = rows[0]
-    assert row["suggestion_id"] == "conflict-1"
+    assert row["suggestion_id"] == "shape-1"
     assert row["title"] == "Status conflict"
     assert row["payload"]["conflict_query"] == "Account"
     assert row["payload"]["document_labels"] == ["BRD.pdf", "brd-1", "DDL.sql"]
     assert row["payload"]["document_ids"] == ["brd-1", "ddl-1"]
     assert {"id": "brd-1", "label": "BRD.pdf"} in row["payload"]["document_options"]
     assert {"id": "ddl-1", "label": "DDL.sql"} in row["payload"]["document_options"]
-    assert row["payload"]["conflict_summary"] == "Status conflict"
-    assert row["payload"]["difference_category"] == "source alignment difference"
+    assert row["summary"] == row["payload"]["conflict_summary"]
+    assert row["summary"] == (
+        "For Account.accountNumber, field-catalog.csv defines accountNumber as VARCHAR "
+        "with a maximum character length of 20 and legacy.sql::Account defines accountNumber as VARCHAR "
+        "with a maximum character length of 12."
+    )
+    assert row["payload"]["difference_category"] == "catalog shape difference"
     assert "BRD says ACTIVE only." in row["payload"]["snippets"]
     assert "DDL allows PENDING." in row["payload"]["snippets"]
     assert calls[0] == ("conflict_resolution", "Account")
