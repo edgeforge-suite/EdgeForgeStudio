@@ -2,14 +2,19 @@
 
 from __future__ import annotations
 
+import re
+import shutil
+import subprocess
 from contextlib import contextmanager
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
 from app.models.project import ClassifiedEntity, ClassifiedField, EntityRules, RuleEntry
 from app.services import readiness_view
+from app.services.project_file_service import serialize_project, snapshot_session
 from tests.session_helpers import get_session, reset_session, save_session
 
 client = TestClient(app)
@@ -127,6 +132,170 @@ def _account_payload(*, include_prerequisite: bool = False) -> dict:
         "entity_name": "Account",
         "rules": rules,
     }
+
+
+BANKING_RELATIONSHIPS = [
+    ("Account", "customerId", "Customer", "kycStatus", "VERIFIED", "VARCHAR"),
+    ("Transaction", "accountId", "Account", "accountStatus", "ACTIVE", "vArChAr"),
+]
+
+
+def _banking_project(session):
+    session.app_name = "Synthetic Banking"
+    session.bounded_context = "banking"
+    session.target_profile = "springboot-legacy-compatible"
+    session.app_archetype = "crud"
+    session.selected_entity_names = ["Customer", "Account", "Transaction"]
+    session.classified_entities = [
+        ClassifiedEntity(name="Customer", fields=[
+            ClassifiedField(name="customerId", type="string", is_id=True),
+            ClassifiedField(name="kycStatus", type="VARCHAR"),
+            ClassifiedField(name="segment", type="custom", enum_values=["RETAIL"]),
+            ClassifiedField(name="creditLimit", type="decimal"),
+        ]),
+        ClassifiedEntity(name="Account", fields=[
+            ClassifiedField(name="accountId", type="string", is_id=True),
+            ClassifiedField(name="customerId", type="string"),
+            ClassifiedField(name="accountNumber", type="VARCHAR"),
+            ClassifiedField(name="accountStatus", type="vArChAr"),
+            ClassifiedField(name="requestedAmount", type="decimal"),
+        ]),
+        ClassifiedEntity(name="Transaction", fields=[
+            ClassifiedField(name="transactionId", type="string", is_id=True),
+            ClassifiedField(name="accountId", type="string"),
+        ]),
+    ]
+    session.entity_rules = [
+        EntityRules(entity_name="Customer", file_path="rules/customer-business-rules.yaml", rules=[
+            RuleEntry(field="kycStatus", type="allowed-values", values=["VERIFIED", "PENDING_REVIEW", "REJECTED"]),
+        ]),
+        EntityRules(entity_name="Account", file_path="rules/account-business-rules.yaml", rules=[
+            RuleEntry(field="accountStatus", type="allowed-values", values=["ACTIVE", "BLOCKED", "DORMANT", "CLOSED"]),
+        ]),
+    ]
+    session.auto_rule_merge_completed_entities = session.selected_entity_names.copy()
+    return serialize_project(snapshot_session(session))
+
+
+def _open_banking_project(content):
+    response = client.post(
+        "/project/open",
+        files={"project_file": ("studio-project.json", content, "application/json")},
+        follow_redirects=False,
+    )
+    assert response.status_code == 303
+
+
+def _save_banking_prerequisite(owner, fk, target):
+    rules = next((item.rules for item in get_session().entity_rules if item.entity_name == owner), [])
+    fk_rule = RuleEntry(field=fk, type="cross-entity-exists", target_entity=target, applied_by="openapi-spec")
+    item = {"entity_name": owner, "rules": [rule.model_dump(mode="json") for rule in [*rules, fk_rule]]}
+    response = client.post("/rules/save-one", json={"item": item, "original_name": owner})
+    assert response.status_code == 200, response.text
+    return response.json()["item"]
+
+
+@pytest.mark.parametrize("owner,fk,target,status,value,field_type", BANKING_RELATIONSHIPS)
+@pytest.mark.parametrize("kind", ["cross-entity-field-in", "cross-entity-field-check"])
+def test_save_text_target_from_existing_project(owner, fk, target, status, value, field_type, kind):
+    _open_banking_project(_banking_project(get_session()))
+    prerequisite_item = _save_banking_prerequisite(owner, fk, target)
+    allowed = next(item for item in get_session().entity_rules if item.entity_name == target)
+    dependent = {"field": fk, "type": kind, "target_entity": target, "target_field": status}
+    if kind == "cross-entity-field-in":
+        dependent["values"] = [value]
+    else:
+        dependent.update(operator="eq", expected_value=value)
+    item = {**prerequisite_item, "rules": [*prerequisite_item["rules"], dependent]}
+
+    response = client.post("/rules/save-one", json={"item": item, "original_name": owner})
+    assert response.status_code == 200, response.text
+    saved_item = response.json()["item"]
+    assert saved_item["rules"][:-1] == prerequisite_item["rules"]
+    for key, expected in dependent.items():
+        assert saved_item["rules"][-1][key] == expected
+
+    snapshot = client.post("/project/save")
+    assert snapshot.status_code == 200
+    assert snapshot.json()["studio_project_schema_version"] == "1.4"
+    _open_banking_project(snapshot.content)
+    session = get_session()
+    assert next(item for item in session.entity_rules if item.entity_name == target) == allowed
+    target_entity = next(entity for entity in session.classified_entities if entity.name == target)
+    target_field = next(field for field in target_entity.fields if field.name == status)
+    assert (target_field.type, target_field.enum_values) == (field_type, [])
+    rendered = client.get("/rules", params={"focus": owner})
+    assert rendered.status_code == 200
+    assert rendered.context["focus_rule_set"] == saved_item
+
+
+def test_bulk_text_target_validation_keeps_existing_constraints():
+    _open_banking_project(_banking_project(get_session()))
+    item = _save_banking_prerequisite("Account", "customerId", "Customer")
+    field_in = {
+        "field": "customerId", "type": "cross-entity-field-in", "target_entity": "Customer",
+        "target_field": "kycStatus", "values": ["VERIFIED"],
+    }
+    field_compare = {
+        **field_in, "type": "cross-entity-field-compare", "operator": "lte", "source_field": "requestedAmount",
+    }
+    before = get_session().entity_rules
+    for rules, error in [
+        ([field_in], "add a cross-entity-exists rule"),
+        ([*item["rules"], {**field_in, "values": []}], "requires at least one allowed value"),
+        ([*item["rules"], field_compare], "requires numeric source-field and target-field"),
+    ]:
+        response = client.post("/rules/save", json={"entity_rules": [{**item, "rules": rules}]})
+        assert response.status_code == 400
+        assert error in response.json()["errors"][0]
+        assert get_session().entity_rules == before
+
+    rules = [*item["rules"], field_in, {**field_compare, "target_field": "creditLimit"}]
+    others = [entry.model_dump(mode="json") for entry in before if entry.entity_name != "Account"]
+    response = client.post("/rules/save", json={"entity_rules": [*others, {**item, "rules": rules}]})
+    assert response.status_code == 200, response.text
+
+
+@pytest.mark.parametrize("owner,fk,target,status", [pair[:4] for pair in BANKING_RELATIONSHIPS])
+def test_new_rule_picker_options(owner, fk, target, status):
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("Node.js is required to exercise the rendered picker")
+    _open_banking_project(_banking_project(get_session()))
+    _save_banking_prerequisite(owner, fk, target)
+    response = client.get("/rules", params={"focus": owner})
+    script = re.search(r"<script>\s*(const existingRules = .*?)</script>", response.text, re.S)[1]
+    completed = subprocess.run(
+        [node, "-", owner, fk, status],
+        input="""
+const assert = require('node:assert/strict');
+const document = { addEventListener() {} };
+const escapeHtml = value => value;
+""" + script + """
+const [owner, fk, status] = process.argv.slice(2);
+const saved = existingRules.find(item => item.entity_name === owner).rules
+  .find(rule => rule.field === fk && rule.type === 'cross-entity-exists');
+const fkRow = { querySelector: selector => ({ value: saved[selector.slice(6).replaceAll('-', '_')] }) };
+const card = { dataset: { entity: owner }, querySelectorAll: () => [fkRow] };
+for (const type of ['cross-entity-field-in', 'cross-entity-field-check', 'cross-entity-field-compare']) {
+  const options = {};
+  const controls = { '.rule-type': { value: type }, '.rule-field': {}, '.rule-target-field': options };
+  const row = { closest: () => card, querySelector: selector => controls[selector] };
+  refreshCrossEntityRuleRow(row, { field: fk });
+  const available = Array.from(options.innerHTML.matchAll(/<option value="([^"]+)">/g), match => match[1]);
+  assert.equal(options.value, '');
+  if (type === 'cross-entity-field-compare') {
+    assert.deepEqual(available, [owner === 'Account' ? 'creditLimit' : 'requestedAmount']);
+  } else {
+    assert.ok(available.includes(status), `${status} missing from ${type} options: ${available}`);
+    assert.ok(available.includes(owner === 'Account' ? 'customerId' : 'accountId'));
+    if (owner === 'Account') assert.ok(available.includes('segment'));
+  }
+}
+""",
+        text=True, capture_output=True, check=False,
+    )
+    assert completed.returncode == 0, completed.stderr
 
 
 def _add_selected_widget_without_rules(session) -> None:

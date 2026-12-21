@@ -271,7 +271,7 @@ const CROSS_ENTITY_FIELD_COMPARE_OPERATORS = [
   { value: 'neq', label: '!=' },
 ];
 const NUMERIC_FIELD_TYPES = new Set(['integer', 'decimal', 'number', 'float', 'double', 'long', 'int', 'short', 'bigdecimal', 'bigint', 'int32', 'int64']);
-const STRING_LIKE_FIELD_TYPES = new Set(['string']);
+const STRING_LIKE_FIELD_TYPES = new Set({{ string_like_field_types | tojson }});
 const BOOLEAN_FIELD_TYPES = new Set(['boolean', 'bool']);
 const DATE_FIELD_TYPES = new Set(['date']);
 const DATETIME_FIELD_TYPES = new Set(['datetime']);

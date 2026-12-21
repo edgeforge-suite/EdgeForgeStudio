@@ -67,7 +67,7 @@ DYNAMIC_HTML_SINK_MANIFEST: dict[str, dict[str, str | int]] = {
     },
     "app/templates/step6_rules.html": {
         "count": 16,
-        "sha256": "46787dded772d99ad6d4d32c0f8ed5e958e0f6b96107d532a2c265685057df49",
+        "sha256": "806661d061e44569ce7c2e7b4b8f8bf4f1b359182deb8781bed0a0a086d0f58f",
     },
     "app/templates/step8_export.html": {
         "count": 10,
